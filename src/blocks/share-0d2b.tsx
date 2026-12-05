@@ -1186,7 +1186,6 @@ export default function Block() {
   return (
     <>
       <MoreFigures />
-      <Newsletter />
     </>
   );
 }

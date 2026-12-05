@@ -1298,7 +1298,7 @@ export default function Block() {
         <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
           Sources: UK Parliament (Members API, election results, Commons Votes and the Register of Members' Financial Interests), IPSA, postcodes.io (ONS postcode directory), and MHCLG for councils. Civic 10DS is independent and non-partisan.
         </p>
-        <NewsletterBox />
+        {null}
 
       </div>
     </div>
