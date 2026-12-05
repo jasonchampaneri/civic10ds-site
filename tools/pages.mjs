@@ -29,7 +29,7 @@ ${p.route === "/404" ? '<meta name="robots" content="noindex">' : `<link rel="ca
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
 ${p.route === "/404" ? `<meta name="twitter:card" content="summary">` : `<meta property="og:image" content="https://www.civic10ds.co.uk/og/page/${p.route === "/" ? "home" : p.route.slice(1)}.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">`}
-${p.bare ? head.split("<!-- Cookie banner")[0] + '<meta name="robots" content="noindex">' : head}
+${p.bare ? head + '<meta name="robots" content="noindex">' : head}
 </head>
 <body>
 <div id="root"></div>
