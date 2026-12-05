@@ -1,0 +1,8 @@
+# Cloudflare Pages settings kept in the repo
+name = "civic10ds-site"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[vars]
+# The "Civic 10DS Website Data" Apps Script web app (read-only feed + contact form). Not a secret.
+FEED_URL = "https://script.google.com/macros/s/AKfycbxNEkpde8tw3JddKplXSz_vLgL6f-dxM_1G9mdWkoh0YuROPfy1mzqXRzDPEjr8YTB6/exec"

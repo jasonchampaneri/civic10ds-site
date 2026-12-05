@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node tools/pages.mjs && vite build",
-    "dev": "node tools/pages.mjs && vite"
+    "build": "node tools/pages.mjs && VITE_DATA_BASE=/api/data/ vite build && rm -rf dist/data",
+    "dev": "node tools/pages.mjs && vite",
+    "build:snapshot": "node tools/pages.mjs && vite build"
   },
   "dependencies": {
     "@radix-ui/react-select": "^2.4.2",
