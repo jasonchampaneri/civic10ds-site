@@ -1,0 +1,561 @@
+{
+ "settings": [],
+ "dataSources": [
+  {
+   "id": "years",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "SB_Years",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Year",
+     "name": "Year",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Base people",
+     "name": "Base people",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Base boats",
+     "name": "Base boats",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Prevented (French authorities)",
+     "name": "Prevented (French authorities)",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Base to",
+     "name": "Base to",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-M-dd"
+     }
+    },
+    {
+     "id": "People",
+     "name": "People",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Boats",
+     "name": "Boats",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "People per boat",
+     "name": "People per boat",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Arrived in prevented weeks",
+     "name": "Arrived in prevented weeks",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "records",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "SB_Records",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Record",
+     "name": "Record",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Rank",
+     "name": "Rank",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Date",
+     "name": "Date",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-MM-dd"
+     }
+    },
+    {
+     "id": "People",
+     "name": "People",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Boats",
+     "name": "Boats",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "End date",
+     "name": "End date",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-MM-dd"
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "nat",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "SB_Nationality",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Nationality",
+     "name": "Nationality",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Calendar 2025",
+     "name": "Calendar 2025",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Previous year",
+     "name": "Previous year",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Latest year",
+     "name": "Latest year",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Latest label",
+     "name": "Latest label",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Previous label",
+     "name": "Previous label",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "outcomes",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "SB_Outcomes",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Year",
+     "name": "Year",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Arrivals (by arrival date)",
+     "name": "Arrivals (by arrival date)",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "With an asylum claim",
+     "name": "With an asylum claim",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Share claiming asylum",
+     "name": "Share claiming asylum",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Returns of small boat arrivals",
+     "name": "Returns of small boat arrivals",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "SB_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Item",
+     "name": "Item",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Source URL",
+     "name": "Source URL",
+     "type": "URL",
+     "options": {}
+    },
+    {
+     "id": "Data to",
+     "name": "Data to",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Source",
+     "name": "Source",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "terms",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "SB_Terms",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Type",
+     "name": "Type",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Name",
+     "name": "Name",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Party",
+     "name": "Party",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Start",
+     "name": "Start",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-MM-dd"
+     }
+    },
+    {
+     "id": "End",
+     "name": "End",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-MM-dd"
+     }
+    },
+    {
+     "id": "Base people",
+     "name": "Base people",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Base boats",
+     "name": "Base boats",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Base to",
+     "name": "Base to",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-M-dd"
+     }
+    },
+    {
+     "id": "People",
+     "name": "People",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Boats",
+     "name": "Boats",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Data to",
+     "name": "Data to",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-M-dd"
+     }
+    },
+    {
+     "id": "Days",
+     "name": "Days",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Per day",
+     "name": "Per day",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "People per boat",
+     "name": "People per boat",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Notes",
+     "name": "Notes",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Raw date (helper)",
+     "name": "Raw date (helper)",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Raw people",
+     "name": "Raw people",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Raw boats",
+     "name": "Raw boats",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  }
+ ]
+}

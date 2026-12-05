@@ -1,0 +1,7 @@
+node_modules/
+dist/
+pages/
+src/entries/
+devdata/
+tools/__pycache__/
+.env*

@@ -1,0 +1,472 @@
+{
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Small Boat Crossings at a Glance"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "People detected crossing the English Channel in small boats, from Home Office data."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Source: Home Office, Migrants detected crossing the English Channel in small boats (GOV.UK). Figures are provisional and may be revised, including downwards. Weekly figures cover the week ending Sunday."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "weekly",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Historical_crossings",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Week ending",
+     "name": "Week ending",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "dd/MM/yyyy"
+     }
+    },
+    {
+     "id": "Migrants arrived",
+     "name": "Migrants arrived",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Boats arrived",
+     "name": "Boats arrived",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Boats (Uncontrolled)",
+     "name": "Boats (Uncontrolled)",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Migrants prevented",
+     "name": "Migrants prevented",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Events prevented",
+     "name": "Events prevented",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Notes",
+     "name": "Notes",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "daily",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Small_Boats_Arrivals",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Date",
+     "name": "Date",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-M-dd"
+     }
+    },
+    {
+     "id": "Migrants arrived",
+     "name": "Migrants arrived",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Boats arrived",
+     "name": "Boats arrived",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Annual Housing + Processing Cost",
+     "name": "Annual Housing + Processing Cost",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "(Est. Annual Cost)",
+     "name": "(Est. Annual Cost)",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Est. Processing / Detention Burden",
+     "name": "Est. Processing / Detention Burden",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "headlines",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Homepage_Headlines",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Order",
+     "name": "Order",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Metric ID",
+     "name": "Metric ID",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Label",
+     "name": "Label",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Value",
+     "name": "Value",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Unit",
+     "name": "Unit",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Previous Value",
+     "name": "Previous Value",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Change",
+     "name": "Change",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Good When",
+     "name": "Good When",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Period",
+     "name": "Period",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Source",
+     "name": "Source",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Fetched At",
+     "name": "Fetched At",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-M-dd"
+     }
+    },
+    {
+     "id": "Status",
+     "name": "Status",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Link",
+     "name": "Link",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Notes",
+     "name": "Notes",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Small_boats_kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Metric",
+     "name": "Metric",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Category",
+     "name": "Category",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Current Value",
+     "name": "Current Value",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Notes",
+     "name": "Notes",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Refresh key (change to force the daily Home Office import to reload)",
+     "name": "Refresh key (change to force the daily Home Office import to reload)",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "hotels",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "asylum_hotel_spend",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Financial Year",
+     "name": "Financial Year",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Hotel Spend (\u00a3bn)",
+     "name": "Hotel Spend (\u00a3bn)",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Average Per Day (\u00a3m)",
+     "name": "Average Per Day (\u00a3m)",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Source",
+     "name": "Source",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Notes",
+     "name": "Notes",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "yearly",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Historical_Yearly_Totals",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Year",
+     "name": "Year",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Yearly Total",
+     "name": "Yearly Total",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  }
+ ]
+}

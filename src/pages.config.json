@@ -1,0 +1,4 @@
+[
+  { "route": "/small-boat-channel-crossings", "title": "Small Boat Crossings | Civic 10DS", "description": "Channel small boat arrivals by day, week and year, rebuilt automatically from the Home Office series.", "blocks": ["section-tabs", "small-boats", "share-0d2b"] },
+  { "route": "/tax-fiscal-spending-key-economic-indicators-page", "title": "Key Economic Indicators | Civic 10DS", "description": "UK inflation, growth, debt, interest rates, unemployment, pay and house prices over time, from ONS, Bank of England and HM Land Registry data.", "blocks": ["section-tabs", "kei"] }
+]

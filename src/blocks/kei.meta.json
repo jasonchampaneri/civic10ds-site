@@ -1,0 +1,355 @@
+{
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Key Economic Indicators"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Inflation, growth, debt, interest rates, jobs, pay and house prices over time. Every line comes from official statistics and updates automatically."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "macro",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Macro_History",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Series ID",
+     "name": "Series ID",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Label",
+     "name": "Label",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Unit",
+     "name": "Unit",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Frequency",
+     "name": "Frequency",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Source",
+     "name": "Source",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Latest Period",
+     "name": "Latest Period",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Latest Value",
+     "name": "Latest Value",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Tile Value",
+     "name": "Tile Value",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Check",
+     "name": "Check",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Status",
+     "name": "Status",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Fetched At",
+     "name": "Fetched At",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-M-dd"
+     }
+    },
+    {
+     "id": "Points",
+     "name": "Points",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Data (JSON)",
+     "name": "Data (JSON)",
+     "type": "LONG_TEXT",
+     "options": {
+      "type": "TEXT"
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "holders",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Debt_Holders",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Order",
+     "name": "Order",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Holder",
+     "name": "Holder",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Plain label",
+     "name": "Plain label",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Value \u00a3bn",
+     "name": "Value \u00a3bn",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Share %",
+     "name": "Share %",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Note",
+     "name": "Note",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Period",
+     "name": "Period",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Source",
+     "name": "Source",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "trend",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Debt_Holders_Trend",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Year (end March)",
+     "name": "Year (end March)",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Pension funds and insurers %",
+     "name": "Pension funds and insurers %",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Overseas %",
+     "name": "Overseas %",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "id": "Bank of England %",
+     "name": "Bank of England %",
+     "type": "NUMBER",
+     "options": {
+      "precision": null,
+      "min": null,
+      "max": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  },
+  {
+   "id": "pms",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "PM_Terms",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   },
+   "name": "Jason (jasonchampaneri@gmail.com) #1",
+   "primaryFieldId": "TODO_placeholder",
+   "fields": [
+    {
+     "id": "Prime Minister",
+     "name": "Prime Minister",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Party",
+     "name": "Party",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    },
+    {
+     "id": "Took Office",
+     "name": "Took Office",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-MM-dd"
+     }
+    },
+    {
+     "id": "Left Office",
+     "name": "Left Office",
+     "type": "DATETIME",
+     "options": {
+      "precision": "DATE",
+      "useRelativeDatetimeFormat": false,
+      "timezoneType": "FIXED",
+      "timezone": "DEFAULT",
+      "format": "yyyy-MM-dd"
+     }
+    },
+    {
+     "id": "Note",
+     "name": "Note",
+     "type": "SINGLE_LINE_TEXT",
+     "options": {
+      "minLength": null,
+      "maxLength": null
+     }
+    }
+   ],
+   "fieldReferenceKey": "name"
+  }
+ ]
+}
