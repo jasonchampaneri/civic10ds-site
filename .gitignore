@@ -6,3 +6,5 @@ devdata/
 tools/__pycache__/
 .env*
 public/data/
+public/sitemap.xml
+public/robots.txt

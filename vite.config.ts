@@ -9,7 +9,7 @@ function htmlInputs(dir: string, out: Record<string, string> = {}) {
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
     const p = path.join(dir, f);
     if (fs.statSync(p).isDirectory()) htmlInputs(p, out);
-    else if (f === "index.html") out[path.relative("pages", path.dirname(p)) || "home"] = path.resolve(p);
+    else if (f.endsWith(".html")) out[f.replace(/\.html$/, "")] = path.resolve(p);
   }
   return out;
 }

@@ -351,5 +351,13 @@
    "b-7689152e",
    "b-c6dd60f3"
   ]
+ },
+ {
+  "route": "/404",
+  "title": "Page not found | Civic 10DS",
+  "description": "This page could not be found.",
+  "blocks": [
+   "notfound"
+  ]
  }
 ]
