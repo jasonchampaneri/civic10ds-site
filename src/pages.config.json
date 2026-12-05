@@ -45,7 +45,8 @@
   "title": "For journalists | Civic 10DS",
   "description": "Official UK and council figures for your story, in plain English and with every source linked. Free charts, same-day help. Independent and non-partisan.",
   "blocks": [
-   "b-482a64c8"
+   "b-482a64c8",
+   "embed-picker"
   ]
  },
  {
@@ -353,5 +354,22 @@
   "blocks": [
    "notfound"
   ]
+ },
+ {
+  "route": "/data",
+  "title": "Open Data Downloads | Civic 10DS",
+  "description": "Download every table behind Civic 10DS as CSV or JSON, free under the Open Government Licence. Inflation, NHS, crime, small boats, councils, MPs' interests and more.",
+  "blocks": [
+   "data-downloads"
+  ]
+ },
+ {
+  "route": "/embed",
+  "title": "Live figure | Civic 10DS",
+  "description": "A live official figure from Civic 10DS.",
+  "blocks": [
+   "embed-figure"
+  ],
+  "bare": true
  }
 ]

@@ -9,3 +9,4 @@ public/data/
 public/sitemap.xml
 public/robots.txt
 .wrangler/
+src/data-catalogue.json

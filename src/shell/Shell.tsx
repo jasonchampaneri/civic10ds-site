@@ -13,7 +13,7 @@ const MENU: Item[] = [
 const FOOTER: [string, string][] = [
   ["Get the iPhone App", "https://apps.apple.com/gb/app/civic-10ds/id6826836419"],
   ["About Civic 10DS", "/about-civic10ds"], ["Get in Touch", "/get-in-touch"], ["Privacy Policy", "/privacy-policy"],
-  ["Terms and Conditions", "/terms-and-conditions"], ["For Journalists", "/for-journalists"],
+  ["Terms and Conditions", "/terms-and-conditions"], ["For Journalists", "/for-journalists"], ["Open Data", "/data"],
   ["How AI Is Used", "/how-ai-is-used"], ["Corrections", "/corrections"], ["Accessibility", "/accessibility"], ["Glossary", "/glossary"],
 ];
 

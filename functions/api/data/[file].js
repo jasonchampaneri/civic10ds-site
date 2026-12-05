@@ -51,11 +51,11 @@ export async function onRequestGet({ params, env, request, waitUntil }) {
     else if (out && out.error === "unknown tab") return new Response("Not found", { status: 404 });
   } catch (e) {}
   if (body) {
-    const res = (age) => new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + age } });
+    const res = (age) => new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + age, "Access-Control-Allow-Origin": "*" } });
     waitUntil(Promise.all([cache.put(freshKey, res(FRESH)), cache.put(staleKey, res(STALE))]));
-    return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } });
+    return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", "Access-Control-Allow-Origin": "*" } });
   }
   const old = await cache.match(staleKey);
-  if (old) return new Response(old.body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
+  if (old) return new Response(old.body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60", "Access-Control-Allow-Origin": "*" } });
   return new Response("[]", { status: 503, headers: { "Content-Type": "application/json" } });
 }
