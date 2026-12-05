@@ -25,16 +25,21 @@ const PAGE_FIGURE = {
   "/major-capital-projects": "gmpp_red",
 };
 
-function card({ kicker, title, figure, figureLabel, foot }) {
+function card(s) {
+  // the image renderer treats spaces between tags as text, so the markup is kept on one line
+  return cardHtml(s).replace(/>\s+</g, "><").replace(/<div style="(?!display:flex)/g, '<div style="display:flex;').trim();
+}
+function cardHtml({ kicker, title, figure, figureLabel, text, foot }) {
   const big = figure ? `<div style="display:flex;flex-direction:column;margin-top:28px"><div style="font-size:${figure.length > 10 ? 96 : 120}px;font-weight:800;color:${GREEN};letter-spacing:-3px;line-height:1">${esc(figure)}</div><div style="font-size:30px;color:${MUTED};margin-top:12px">${esc(figureLabel)}</div></div>` : "";
   return `<div style="display:flex;flex-direction:column;justify-content:space-between;width:1200px;height:630px;background:${CREAM};padding:64px 72px;font-family:Inter">
   <div style="display:flex;flex-direction:column">
     <div style="font-size:24px;font-weight:700;color:${GREEN};text-transform:uppercase;letter-spacing:3px">${esc(kicker)}</div>
     <div style="font-size:${title.length > 60 ? 46 : 58}px;font-weight:800;color:${INK};margin-top:18px;line-height:1.1;letter-spacing:-1px">${esc(title)}</div>
     ${big}
+    ${text ? `<div style="font-size:32px;color:${MUTED};margin-top:24px;line-height:1.4">${esc(text)}</div>` : ""}
   </div>
   <div style="display:flex;align-items:center;justify-content:space-between;border-top:2px solid rgba(0,0,0,0.1);padding-top:24px">
-    <div style="display:flex;align-items:center"><div style="display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;background:${GREEN};color:#fff;font-size:28px;font-weight:800">10</div><div style="font-size:30px;font-weight:700;color:${INK};margin-left:16px">Civic 10DS</div></div>
+    <div style="display:flex;align-items:center"><div style="display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;background:${GREEN};color:#fff;font-size:28px;font-weight:800">10</div><div style="display:flex;font-size:30px;font-weight:700;color:${INK};margin-left:16px">Civic 10DS</div></div>
     <div style="font-size:22px;color:${MUTED};max-width:700px;text-align:right">${esc(foot)}</div>
   </div>
 </div>`;
@@ -71,27 +76,33 @@ async function spec(request, kind, name) {
   if (kind === "mp") {
     const m = (await rows(request, "MP_Dossier_Master")).find((x) => slug(x["Constituency"]) === name);
     if (!m) return null;
-    const v = m["Total Declared Value (£)"];
-    return { kicker: "MP for " + m["Constituency"], title: m["MP Name"] + " (" + m["Party"] + ")", figure: v && v !== "£0" ? v : "", figureLabel: v && v !== "£0" ? "declared in the Register of Members' Financial Interests" : "", foot: "Votes, interests and local figures" };
+    const since = m["Member Since"] ? new Date(m["Member Since"]).getFullYear() : "";
+    return { kicker: "MP for " + m["Constituency"], title: m["MP Name"], text: m["Party"] + (since ? " · MP since " + since : ""), foot: "How the seat was won, votes, interests and local figures" };
   }
   if (kind === "glossary") {
     const t = TERMS.find((x) => x.id === name);
     if (!t) return null;
-    return { kicker: "Glossary", title: "What is " + t.term.replace(/\s*\(.*\)$/, "") + "?", figure: "", figureLabel: "", foot: t.def.length > 150 ? t.def.slice(0, 147) + "..." : t.def };
+    return { kicker: "Glossary", title: "What is " + t.term.replace(/\s*\(.*\)$/, "") + "?", text: t.def.length > 240 ? t.def.slice(0, 237) + "..." : t.def, foot: "Plain-English meanings of the terms behind official figures" };
   }
   return null;
 }
 
 export async function onRequestGet({ request, params, waitUntil }) {
   const cache = caches.default;
-  const hit = await cache.match(request);
+  const key = new Request(new URL(request.url).origin + "/__og/v3" + new URL(request.url).pathname);   // bump v3 when the design changes
+  const hit = await cache.match(key);
   if (hit) return hit;
   const kind = String(params.kind || ""), name = String(params.file || "").replace(/\.png$/, "");
   const s = await spec(request, kind, name).catch(() => null);
   if (!s) return new Response("Not found", { status: 404 });
-  const img = new ImageResponse(card(s), { width: 1200, height: 630, fonts: await getFonts() });
-  const body = await img.arrayBuffer();
+  const make = async () => new ImageResponse(card(s), { width: 1200, height: 630, fonts: await getFonts() }).arrayBuffer();
+  let body;
+  try { body = await make(); } catch (e) {
+    // two images started at the same moment can race to set up the renderer; the second try finds it ready
+    await new Promise((r) => setTimeout(r, 300));
+    body = await make();
+  }
   const res = new Response(body, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=3600" } });
-  waitUntil(cache.put(request, res.clone()));
+  waitUntil(cache.put(key, res.clone()));
   return res;
 }

@@ -7,8 +7,7 @@ export async function onRequestGet({ request, env, params }) {
   const m = list.find((x) => slug(x["Constituency"]) === want);
   if (!m) return env.ASSETS.fetch(new URL("/404", request.url)).then((r) => new Response(r.body, { status: 404, headers: r.headers }));
   const since = m["Member Since"] ? new Date(m["Member Since"]).getFullYear() : "";
-  const declared = m["Total Declared Value (£)"] && m["Total Declared Value (£)"] !== "£0" ? `, ${m["Total Declared Value (£)"]} declared in the Register of Interests` : "";
-  const description = `${m["MP Name"]} (${m["Party"]}) is the MP for ${m["Constituency"]}${since ? ", an MP since " + since : ""}${declared}. See how they were elected, their latest votes and the local council's figures.`;
+  const description = `${m["MP Name"]} (${m["Party"]}) is the MP for ${m["Constituency"]}${since ? ", an MP since " + since : ""}. See how the seat was won, their latest votes, what they have declared and the local council's figures.`;
   return servePage({
     request, env, base: "/your-mp",
     path: "/mp/" + want,
