@@ -142,7 +142,8 @@
   "blocks": [
    "b-5a5cc95c",
    "b-76a6b49e",
-   "b-ee6dba69"
+   "b-ee6dba69",
+   "council-index"
   ]
  },
  {
@@ -231,7 +232,8 @@
   "description": "Type your postcode to see your MP, how they were elected, their latest votes, what they have declared and your council's figures. Every figure from an official source.",
   "blocks": [
    "b-7af3fd7e",
-   "b-f5b29728"
+   "b-f5b29728",
+   "mp-index"
   ]
  },
  {
