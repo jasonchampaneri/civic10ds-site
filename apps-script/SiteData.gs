@@ -43,7 +43,7 @@ var SD_TABS = [
   "World_Compare", "World_Meta", "asylum_hotel_spend", "parliamentary_bills"
 ];
 var SD_WRITE_TAB = 'Get in Touch';
-var SD_WRITE_FIELDS = { name: 1000, email: 320, message: 5000 };
+var SD_WRITE_FIELDS = { 'full name': 1000, name: 1000, email: 320, message: 5000 };   // by column heading, lower case
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
