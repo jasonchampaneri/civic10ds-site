@@ -31,8 +31,6 @@ const SECTIONS = [
     b: [
       [
         "To read and reply to your message, and to fix errors you report (legitimate interests, and steps you ask us to take).",
-        "To run your account, if you have one (performing our agreement with you).",
-        "To send you our weekly newsletter, only if you subscribe and confirm your email address (your consent). You can withdraw consent at any time using the unsubscribe link in every email.",
         "To keep the site secure and working properly (legitimate interests).",
         "To meet legal obligations where they apply.",
       ],
@@ -93,7 +91,7 @@ const SECTIONS = [
 
 const SUMMARY = [
   "Civic 10DS is a free, read-only site built from official public data. There are no adverts and we never sell your information.",
-  "The only personal information we collect is what you choose to give us: a message through Get in Touch, your email address if you subscribe to the newsletter, or account details if you sign up.",
+  "The only personal information we collect is what you choose to give us: a message through Get in Touch.",
   "You can ask to see, correct or delete your information at any time.",
 ];
 
