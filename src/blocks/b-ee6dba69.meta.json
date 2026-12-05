@@ -1,0 +1,15 @@
+{
+ "block": "ee6dba69-7b2a-41bd-a175-2b0c3c04c469",
+ "title": "Council tax rises by party (live data)",
+ "settings": [],
+ "dataSources": [
+  {
+   "id": "ctax",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Ctax_Party_Summary",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

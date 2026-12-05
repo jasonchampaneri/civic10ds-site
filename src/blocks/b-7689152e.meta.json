@@ -1,0 +1,66 @@
+{
+ "block": "7689152e-e21c-478a-b55c-bdb64f4d12fa",
+ "title": "Tax dashboard",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "What the Government Collects in Tax"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Every figure here is the money HMRC received, taken from its own published statistics. All amounts are cash amounts, not adjusted for inflation."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tax_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "years",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tax_Years",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "taxes",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tax_Taxes",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "annual",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tax_Annual",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "monthly",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tax_Monthly",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tax_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

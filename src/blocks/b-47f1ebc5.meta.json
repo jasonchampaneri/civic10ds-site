@@ -1,0 +1,63 @@
+{
+ "block": "47f1ebc5-cb38-4323-9518-3fbcc57af579",
+ "title": "Civil Service size (live data)",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "The Size of the Civil Service"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "How many people work in the Civil Service, how that has changed, and which departments they work in. Official figures from the Cabinet Office and the Office for National Statistics."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Sources: Cabinet Office, Civil Service Statistics (annual, headcount at 31 March; Table 11); Office for National Statistics, Public sector employment (quarterly, seasonally adjusted, rounded to the nearest thousand). Descriptions are each organisation's own wording on GOV.UK. Headcount counts people; full-time equivalent (FTE) counts working time. Departments are shown as structured today: earlier years move each organisation into the department it belongs to now, matched by name, and organisations that later merged into a department or closed are counted with it, so reorganisations are not shown as job gains or losses. Where a department was created or split up, its history starts from the first year that is comparable. Responsibilities that moved between existing departments (for example digital policy leaving the Department for Culture, Media and Sport in 2023) are not adjusted for, so those departments' changes are not fully like for like. Civil servants working for the Scottish and Welsh Governments are included in the official Civil Service total. Annual figures are rounded to the nearest 5."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "CS_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "trend",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "CS_Trend",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "summary",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "CS_Dept_Summary",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "history",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "CS_Dept_History",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "orgs",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "CS_Departments",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

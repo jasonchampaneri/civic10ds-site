@@ -39,5 +39,317 @@
   "blocks": [
    "about"
   ]
+ },
+ {
+  "route": "/for-journalists",
+  "title": "For journalists | Civic 10DS",
+  "description": "Official UK and council figures for your story, in plain English and with every source linked. Free charts, same-day help. Independent and non-partisan.",
+  "blocks": [
+   "b-482a64c8"
+  ]
+ },
+ {
+  "route": "/regional-profiles-page",
+  "title": "Regional Profiles | Civic 10DS",
+  "description": "Compare UK regions on pay, jobs, health and more, using official statistics.",
+  "blocks": [
+   "b-512a9dd8",
+   "b-48a34d98"
+  ]
+ },
+ {
+  "route": "/labour-welfare-unemployment-living-standards",
+  "title": "Jobs, Pay & Prices | Civic 10DS",
+  "description": "Unemployment, pay and the cost of living across the UK and its regions, from ONS data.",
+  "blocks": [
+   "b-14c9626c",
+   "b-0238668c"
+  ]
+ },
+ {
+  "route": "/transport-infrastructure-page",
+  "title": "Transport | Civic 10DS",
+  "description": "Road safety, rail, buses, airports and vehicles in Britain, from Department for Transport and ORR data.",
+  "blocks": [
+   "b-a4854db9",
+   "b-18189b7b"
+  ]
+ },
+ {
+  "route": "/coming-up",
+  "title": "Coming up: official release calendar | Civic 10DS",
+  "description": "When the next UK figures are due: inflation, jobs, GDP, debt, immigration, crime, NHS and more, from the official release calendar.",
+  "blocks": [
+   "b-0cd26430"
+  ]
+ },
+ {
+  "route": "/how-topics-are-chosen",
+  "title": "How topics are chosen | Civic 10DS",
+  "description": "Every topic on Civic 10DS, why it is covered, how often its official source updates, and what is not covered yet.",
+  "blocks": [
+   "b-4c2147d6"
+  ]
+ },
+ {
+  "route": "/uk-vs-the-world",
+  "title": "UK vs the World | Civic 10DS",
+  "description": "How the UK compares with the US, Canada, France, Germany, Italy, Japan, China and India on growth, inflation, jobs, debt, tax and spending, from IMF data.",
+  "blocks": [
+   "b-ffe26955",
+   "b-511604b5"
+  ]
+ },
+ {
+  "route": "/major-capital-projects",
+  "title": "Major Government Projects | Civic 10DS",
+  "description": "The government's biggest capital projects: cost, timescale and delivery rating.",
+  "blocks": [
+   "b-f4151a6a",
+   "b-5f1aab8a"
+  ]
+ },
+ {
+  "route": "/immigration",
+  "title": "Immigration | Civic 10DS",
+  "description": "Net migration, visas, asylum and returns in the UK, from Home Office and ONS figures, in plain English.",
+  "blocks": [
+   "b-11434a37",
+   "b-83824f96"
+  ]
+ },
+ {
+  "route": "/education-schools-page",
+  "title": "Education & Schools | Civic 10DS",
+  "description": "School results, absence and pupil numbers from the Department for Education.",
+  "blocks": [
+   "b-200369f9",
+   "b-6910ef8c"
+  ]
+ },
+ {
+  "route": "/how-ai-is-used",
+  "title": "How AI is used | Civic 10DS",
+  "description": "What AI does and doesn't do at Civic 10DS, how its work is checked against the official sources, and what happens if the AI service stops working.",
+  "blocks": [
+   "b-96ca646b"
+  ]
+ },
+ {
+  "route": "/councils",
+  "title": "Your Council | Civic 10DS",
+  "description": "Council finances, crime, party control and local figures, council by council.",
+  "blocks": [
+   "b-5a5cc95c",
+   "b-76a6b49e",
+   "b-ee6dba69"
+  ]
+ },
+ {
+  "route": "/defence-resilience-page",
+  "title": "Defence | Civic 10DS",
+  "description": "UK defence spending, armed forces numbers and allies' commitments, drawn from official sources.",
+  "blocks": [
+   "b-1ec18689",
+   "b-92a66447"
+  ]
+ },
+ {
+  "route": "/daily-number",
+  "title": "The daily question | Civic 10DS",
+  "description": "How well do you know the UK? One question a day, answered with the latest official figures and their source.",
+  "blocks": [
+   "b-4ccaebb5"
+  ]
+ },
+ {
+  "route": "/privacy-policy",
+  "title": "Privacy Policy | Civic 10DS",
+  "description": "How Civic 10DS handles personal data.",
+  "blocks": [
+   "b-40483562"
+  ]
+ },
+ {
+  "route": "/cost-of-living-by-capital",
+  "title": "Cost of Living by Capital | Civic 10DS",
+  "description": "Compare take-home pay, tax and prices across 37 capital cities, in US dollars. One official source, the OECD.",
+  "blocks": [
+   "b-46f2424d",
+   "b-027fe4fa"
+  ]
+ },
+ {
+  "route": "/get-in-touch",
+  "title": "Get in Touch | Civic 10DS",
+  "description": "Questions, corrections or ideas for Civic 10DS? Contact us here.",
+  "blocks": [
+   "b-b726d31f"
+  ]
+ },
+ {
+  "route": "/business-page",
+  "title": "Business | Civic 10DS",
+  "description": "How many UK businesses there are, which sectors they work in, foreign investment, and company start-ups and closures.",
+  "blocks": [
+   "b-6b3fdabe",
+   "b-be5549a0",
+   "b-22a5a6ea"
+  ]
+ },
+ {
+  "route": "/foreign-nationals-and-crime",
+  "title": "Foreign nationals and crime | Civic 10DS",
+  "description": "Official figures on foreign nationals in prison, the courts and returns from the UK, in plain English, with what they do and do not show.",
+  "blocks": [
+   "b-a0fc8744",
+   "b-92b79c48"
+  ]
+ },
+ {
+  "route": "/accessibility",
+  "title": "Accessibility Statement | Civic 10DS",
+  "description": "How accessible the Civic 10DS website is, what has been checked, what is not yet right, and how to report a problem.",
+  "blocks": [
+   "b-ff5a1fb5"
+  ]
+ },
+ {
+  "route": "/mp-financial-interests-disclosures-page",
+  "title": "MP Financial Interests | Civic 10DS",
+  "description": "What MPs have declared in the Register of Members' Financial Interests.",
+  "blocks": [
+   "b-fb40c680",
+   "b-78cadd0d",
+   "b-cc0e48e8",
+   "b-fb60ba39"
+  ]
+ },
+ {
+  "route": "/your-mp",
+  "title": "Find your MP | Civic 10DS",
+  "description": "Type your postcode to see your MP, how they were elected, their latest votes, what they have declared and your council's figures. Every figure from an official source.",
+  "blocks": [
+   "b-7af3fd7e",
+   "b-f5b29728"
+  ]
+ },
+ {
+  "route": "/nhs-adult-social-care",
+  "title": "NHS & Adult Social Care | Civic 10DS",
+  "description": "NHS waiting lists, performance and adult social care figures from NHS England and official sources.",
+  "blocks": [
+   "b-ad623569",
+   "b-c83028da",
+   "b-972fe102"
+  ]
+ },
+ {
+  "route": "/spending-page",
+  "title": "Government Spending | Civic 10DS",
+  "description": "Where UK public money goes, by department and function, from official government spending data.",
+  "blocks": [
+   "b-3c4615e4",
+   "b-bf047030"
+  ]
+ },
+ {
+  "route": "/corrections",
+  "title": "Corrections | Civic 10DS",
+  "description": "Every correction made on Civic 10DS, how corrections work, and how to challenge a figure or how it is shown.",
+  "blocks": [
+   "b-63f8c68b"
+  ]
+ },
+ {
+  "route": "/donate",
+  "title": "Support Civic 10DS | Civic 10DS",
+  "description": "Civic 10DS is free and independent. Give once or monthly to help keep the data accurate, automated and open to everyone.",
+  "blocks": [
+   "b-86981832"
+  ]
+ },
+ {
+  "route": "/justice-policing",
+  "title": "Justice & Policing | Civic 10DS",
+  "description": "Crime, courts, prisons and policing in England and Wales from official statistics.",
+  "blocks": [
+   "b-f4b88e2a",
+   "b-090cba87"
+  ]
+ },
+ {
+  "route": "/small-boats-archive",
+  "title": "UK Small Boats Channel Crossings | Civic 10DS",
+  "description": "Weekly time-series data documenting small boat arrivals, vessel counts, and French maritime interdictions since official logging began in 2018.",
+  "blocks": [
+   "b-376232a1"
+  ]
+ },
+ {
+  "route": "/terms-and-conditions",
+  "title": "Terms and Conditions | Civic 10DS",
+  "description": "The terms for using Civic 10DS.",
+  "blocks": [
+   "b-96edb536"
+  ]
+ },
+ {
+  "route": "/welfare-benefits",
+  "title": "Welfare & Benefits | Civic 10DS",
+  "description": "What the UK spends on benefits and how many people claim them, from DWP and OBR data.",
+  "blocks": [
+   "b-6133be94",
+   "b-d9e8a851"
+  ]
+ },
+ {
+  "route": "/glossary",
+  "title": "Glossary: what the terms mean | Civic 10DS",
+  "description": "Plain-English meanings of the words used with UK official figures, from CPI and seasonally adjusted to net migration, remand and the NHS waiting list.",
+  "blocks": [
+   "b-28348e37"
+  ]
+ },
+ {
+  "route": "/international-aid-overseas-spend",
+  "title": "Foreign Aid | Civic 10DS",
+  "description": "What the UK spends on overseas aid, by country and year, from official FCDO and ONS statistics.",
+  "blocks": [
+   "b-b0328078",
+   "b-ef5f6e0d"
+  ]
+ },
+ {
+  "route": "/parliament-polling-legislation-tracker-page",
+  "title": "Parliament & Polling | Civic 10DS",
+  "description": "Seats, polling and legislation in the UK Parliament, from official and published sources.",
+  "blocks": [
+   "b-a31a9eb3",
+   "b-f69da2fc",
+   "b-39d45ca3",
+   "b-5f8b9fe6",
+   "b-0032e7d1"
+  ]
+ },
+ {
+  "route": "/civil-service-headcount-page",
+  "title": "Civil Service Headcount | Civic 10DS",
+  "description": "How many people work in the UK civil service, by department, from official headcount statistics.",
+  "blocks": [
+   "b-d46326fd",
+   "b-47f1ebc5",
+   "b-661c8a55"
+  ]
+ },
+ {
+  "route": "/tax-page",
+  "title": "Tax Receipts | Civic 10DS",
+  "description": "How much tax HMRC collects, by type and year, with every figure taken from HMRC's own statistics.",
+  "blocks": [
+   "b-8c88895a",
+   "b-7689152e",
+   "b-c6dd60f3"
+  ]
  }
 ]

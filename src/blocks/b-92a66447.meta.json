@@ -1,0 +1,95 @@
+{
+ "block": "92a66447-26b1-4400-9b15-4e53fe289d82",
+ "title": "Defence data",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "UK Defence at a Glance"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "People, equipment and spending across the UK's armed forces and the Ministry of Defence, from the MOD's official statistics."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Sources: Ministry of Defence, Quarterly service personnel statistics (July 2026); UK armed forces equipment and formations (2026); Defence departmental resources (2025); MOD regional expenditure with industry (2025/26); NATO, Defence Investment of NATO Countries (2014-2026), where 2025 and 2026 are estimates; Cabinet Office, National Risk Register 2025. Personnel are counted at the quarter shown; equipment is counted at 1 April. 'In service' is the MOD's own measure; the gap between in service and total is the nearest official indication of equipment that is not available, and the MOD does not publish how many items are in maintenance at any moment. The MOD does not publish where forces are deployed, nor an overall readiness score, so none is shown here. Spending figures are the latest audited outturn (2024/25) and are in current prices unless stated. The cost of operations is a cost figure and says nothing about the number of people deployed."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "personnel",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Personnel",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "flows",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Flows",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "harmony",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Harmony",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "equipment",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Equipment",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "spend",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Spend",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "industry",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Industry",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "nato",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Nato",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "risks",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Risks",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

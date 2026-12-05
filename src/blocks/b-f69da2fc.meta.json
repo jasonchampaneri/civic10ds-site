@@ -1,0 +1,55 @@
+{
+ "block": "f69da2fc-01c0-4da0-b6f6-b730c75c1804",
+ "title": "Parliament at a glance",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Parliament at a Glance"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Who holds the 650 seats in the House of Commons right now, and what that means for the Government's ability to pass its plans."
+  },
+  {
+   "name": "note",
+   "type": "text",
+   "value": "Seats come from Parliament's own daily record of the state of the parties. The Speaker and Sinn F\u00e9in (who do not take their seats) do not vote, so the working majority counts only the MPs who can. A working majority is the Government's seats minus every other voting MP."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Parliament_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "parties",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Parliament_Parties",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "mps",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MP_Dossier_Master",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "polls",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Parliament_polling",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

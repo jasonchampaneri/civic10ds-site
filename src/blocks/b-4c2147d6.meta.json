@@ -1,0 +1,31 @@
+{
+ "block": "4c2147d6-5f8b-45b8-b0c9-f4a1b1e56638",
+ "title": "How topics are chosen",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "How I Choose What to Cover"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "Every topic on Civic 10DS, why it is here and how often its source publishes new figures. Civic 10DS is run by one person, Jason, so this is how I decide what goes on the site."
+  },
+  {
+   "name": "page-updated",
+   "type": "text",
+   "value": "Last updated 5 December 2026"
+  },
+  {
+   "name": "contact-link",
+   "type": "navigation",
+   "value": {
+    "action": "OPEN_PAGE",
+    "destination": "/get-in-touch",
+    "openIn": "SELF"
+   }
+  }
+ ],
+ "dataSources": []
+}

@@ -1,0 +1,31 @@
+{
+ "block": "5f8b9fe6-17f6-44d8-bcc5-d456c93f2625",
+ "title": "Legislation tracker",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Legislation Tracker"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Every bill in the current parliamentary session, and exactly where it has got to. Open a bill to read its official description and follow it on Parliament's website."
+  },
+  {
+   "name": "note",
+   "type": "text",
+   "value": "Most bills begin in one House, pass through several stages (first reading, second reading, committee, report and third reading) and then go to the other House, before receiving Royal Assent and becoming law. Government bills have the best chance of passing. Many Private Members' Bills, put forward by individual MPs and peers, never get beyond an early stage."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "bills",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "parliamentary_bills",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "block": "96edb536-c6df-45cf-b463-84975aed1616",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "Terms and Conditions"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "The rules for using Civic 10DS, in plain English."
+  },
+  {
+   "name": "page-updated",
+   "type": "text",
+   "value": "Last updated 10 November 2026"
+  },
+  {
+   "name": "contact-link",
+   "type": "navigation",
+   "value": {
+    "action": "OPEN_PAGE",
+    "destination": "/get-in-touch",
+    "openIn": "SELF"
+   }
+  }
+ ],
+ "dataSources": []
+}

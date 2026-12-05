@@ -1,0 +1,56 @@
+{
+ "block": "5f1aab8a-216e-42f6-b289-272c2be4df19",
+ "title": "Major projects explorer",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "The Government's Biggest Projects, and How They Are Going"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Every project in the Government Major Projects Portfolio (GMPP): what it is, who is responsible, what it costs and how confident the government is that it will be delivered. Official data from the National Infrastructure and Service Transformation Authority (NISTA)."
+  },
+  {
+   "name": "headline-total",
+   "type": "text",
+   "value": "\u00a3924.2bn"
+  },
+  {
+   "name": "headline-note",
+   "type": "text",
+   "value": "NISTA's official total for the whole portfolio. It includes projects whose individual costs are withheld from the published data, so it is larger than the sum of the costs shown below."
+  },
+  {
+   "name": "red-note",
+   "type": "text",
+   "value": "Up 3 on the previous year (NISTA)"
+  },
+  {
+   "name": "rating-guide",
+   "type": "text",
+   "value": "Each project gets a Delivery Confidence Assessment. Green: delivery on time and to budget appears highly likely. Amber: delivery looks feasible, but there are issues that need management attention. Red: major issues are not yet resolved and delivery is at significant risk. NISTA stresses that a red rating does not mean failure. Some ratings are withheld (exempt) for security or commercial reasons."
+  },
+  {
+   "name": "reset-note",
+   "type": "text",
+   "value": "From 1 April 2026 the portfolio was reset to a shorter list of about 80 nationally significant projects, and HS2, Sizewell C and Dreadnought were classed as 'mega projects'. The figures here describe the 189 projects in the portfolio at the end of March 2026."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Source: NISTA Major Projects Annual Report 2025-26 data (published 13 July 2026; position at the end of March 2026), loaded directly from GOV.UK. Money is in \u00a3 millions in 2024/25 real prices, so it is not directly comparable with earlier reports. Whole-life cost is the departmentally agreed total cost over the life of the project. Where a department withholds a figure, it is shown as 'not published' and left out of totals. Ratings are snapshots of delivery risk, not final judgements."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "gmpp",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "GMPP_Projects",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

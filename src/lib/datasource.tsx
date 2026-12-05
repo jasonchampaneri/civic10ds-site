@@ -109,13 +109,16 @@ export function useRecords(args: Args) {
   }, [mapped, pagesLoaded, count]);
 
   const hasNextPage = !!mapped && pagesLoaded * count < total;
-  const fetchNextPage = useCallback(() => { setPagesLoaded((p) => p + 1); return Promise.resolve(); }, []);
+  // react-query flips isFetching true then false around each page; blocks that load every page in an effect rely on that flip
+  const [fetching, setFetching] = useState(false);
+  useEffect(() => { if (fetching) { const t = setTimeout(() => setFetching(false), 0); return () => clearTimeout(t); } }, [fetching, pagesLoaded]);
+  const fetchNextPage = useCallback(() => { setFetching(true); setPagesLoaded((p) => p + 1); return Promise.resolve(); }, []);
   const refetch = useCallback(() => { cache.delete(tab); setN((x) => x + 1); return Promise.resolve(); }, [tab]);
   const status: "pending" | "success" | "error" = error ? "error" : mapped ? "success" : "pending";
   return {
     data: mapped ? { pages, pageParams: pages.map((_, i) => i) } : undefined,
     status, error, isLoading: status === "pending", isPending: status === "pending", isSuccess: status === "success", isError: status === "error",
-    fetchNextPage, hasNextPage, isFetching: false, isFetchingNextPage: false, refetch, isRefetching: false, isRefetchError: false,
+    fetchNextPage, hasNextPage, isFetching: fetching, isFetchingNextPage: fetching, refetch, isRefetching: false, isRefetchError: false,
   } as any;
 }
 

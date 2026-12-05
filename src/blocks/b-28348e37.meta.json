@@ -1,0 +1,22 @@
+{
+ "block": "28348e37-dae6-42e6-b5ae-c10e834be130",
+ "title": "Glossary",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "Glossary"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "What the words used with official figures mean, in plain English. Each term links to a page where you can see it in use."
+  },
+  {
+   "name": "page-updated",
+   "type": "text",
+   "value": "Last updated 30 November 2026"
+  }
+ ],
+ "dataSources": []
+}

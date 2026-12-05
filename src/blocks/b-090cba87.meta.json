@@ -1,0 +1,138 @@
+{
+ "block": "090cba87-d84b-4641-8605-2cc289c3f88f",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Justice and Policing in England and Wales"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Crime, police numbers, the courts, prisons and probation, from official sources. All figures are for England and Wales unless a chart says otherwise."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "csew",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_CSEW",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "rec",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Recorded",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "pol",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Police",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "poll",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_PoliceLong",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "courts",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Courts",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "cct",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_CCTrials",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ccw",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_CCWait",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "cco",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_CCOpen",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "pris",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Prison",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "prisoff",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_PrisonOffence",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "rel",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Releases",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "prob",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Probation",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "reo",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Reoffending",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

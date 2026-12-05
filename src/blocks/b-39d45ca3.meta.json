@@ -1,0 +1,88 @@
+{
+ "block": "39d45ca3-962d-4970-bd5c-8bb5c13d0553",
+ "title": "Polling, votes and by-elections",
+ "settings": [
+  {
+   "name": "poll-title",
+   "type": "text",
+   "value": "Voting Intention: The Polling Average"
+  },
+  {
+   "name": "poll-sub",
+   "type": "text",
+   "value": "How Britain would vote if there were a general election tomorrow, averaged across the major pollsters. Updated daily."
+  },
+  {
+   "name": "poll-how",
+   "type": "text",
+   "value": "We take the most recent poll from each pollster in the last 14 days and average them, party by party. Using one poll per pollster stops firms that publish weekly from counting more than the rest. The change compares the same calculation a week earlier. 'Others' is everything left over (including Plaid Cymru, Restore Britain and Your Party). Polls are a snapshot of opinion, not a forecast, and each carries a margin of error of a few points."
+  },
+  {
+   "name": "votes-title",
+   "type": "text",
+   "value": "Recent Votes in the House of Commons"
+  },
+  {
+   "name": "votes-sub",
+   "type": "text",
+   "value": "The latest recorded votes (divisions), with routine procedural votes left out. 'Rebels' are MPs from the governing party who voted against their own party's majority. Where MPs were given a free vote, no rebellion is counted."
+  },
+  {
+   "name": "bye-title",
+   "type": "text",
+   "value": "By-Elections in This Parliament"
+  },
+  {
+   "name": "bye-sub",
+   "type": "text",
+   "value": "Every Commons by-election since the 2024 general election, with the party that held the seat before. Results come from Parliament's own records."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Sources: Parliament's Commons Votes service (votes), Parliament's Members service (seats and by-elections) and published opinion polls as compiled by Wikipedia's UK opinion polling table (polling). All updated automatically."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "polling",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Parliament_polling",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "votes",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Parliament_Divisions",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "byelections",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Parliament_Byelections",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "pollhist",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Polling_History",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "polllatest",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Polling_Latest",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

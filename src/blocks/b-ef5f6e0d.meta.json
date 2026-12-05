@@ -1,0 +1,78 @@
+{
+ "block": "ef5f6e0d-88fb-4301-9f35-7ecb88b8843f",
+ "title": "UK aid explorer",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Where UK Aid Goes, and What It Is Spent On"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Every pound of UK Official Development Assistance (ODA), by country, purpose, year and government department. Official statistics, 2017 to 2025."
+  },
+  {
+   "name": "gni-now",
+   "type": "text",
+   "value": "0.44%"
+  },
+  {
+   "name": "gni-prev",
+   "type": "text",
+   "value": "0.50%"
+  },
+  {
+   "name": "policy-note",
+   "type": "text",
+   "value": "The Government has decided to reduce UK aid to 0.3% of national income (GNI) by 2027 to fund higher defence spending, so these figures are expected to fall further."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Source: Statistics on International Development: Final UK ODA Spend 2025 (FCDO, published 17 September 2026) and its project-level data for 2017 to 2025. Figures are net ODA spend in \u00a3 millions, calendar years, as published. 'Aid' here means ODA as defined by the OECD, which includes some money spent inside the UK (such as support for refugees). Spend shown against a region covers programmes for that region as a whole. Small countries receiving under \u00a35m in 2025 are grouped in the sector breakdown. Totals may not add exactly because of rounding."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "cy",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Aid_Country_Year",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "cs",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Aid_Country_Sector_2025",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "sy",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Aid_Sector_Year",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "dy",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Aid_Dept_Year",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ty",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Aid_Type_Year",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

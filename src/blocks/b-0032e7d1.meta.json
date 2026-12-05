@@ -1,0 +1,17 @@
+{
+ "block": "0032e7d1-fecf-4eee-b792-c79d13e5fa44",
+ "title": "Laws passed this Parliament (live data)",
+ "settings": [
+  {
+   "name": "acts-title",
+   "type": "text",
+   "value": "Laws Passed This Parliament"
+  },
+  {
+   "name": "acts-subtitle",
+   "type": "text",
+   "value": "Every bill that has become law since the Parliament elected on 4 July 2024 first met, newest first. Each description is the Act's official long title, as published by Parliament."
+  }
+ ],
+ "dataSources": []
+}

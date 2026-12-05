@@ -1,0 +1,39 @@
+{
+ "block": "48a34d98-bc48-468b-9a39-0776897571aa",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Regional Profiles"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "A snapshot of who lives where in the UK, from the 2021 Census and the latest official labour market figures. Pick an area to see how it compares."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Sources: Office for National Statistics. Population, age, birthplace, ethnicity, qualifications, health, unpaid care and housing come from the 2021 Census (21 March 2021) for England and Wales; the census is held every ten years and Scotland and Northern Ireland publish their own, so those two areas show labour market figures only for now. Work figures are seasonally adjusted Labour Force Survey estimates (employment, unemployment and inactivity, rolling three months) and the claimant count. Comparisons are against England and Wales for census figures and the UK for work figures."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "profiles",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Regional_Profiles",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "work",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Labour_Regions",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

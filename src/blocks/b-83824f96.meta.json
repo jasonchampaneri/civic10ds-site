@@ -1,0 +1,82 @@
+{
+ "block": "83824f96-756e-4877-8af9-a67d31fa1a54",
+ "title": "Immigration (live data)",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Immigration to the UK"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "How many people move to the UK and how many leave, why they come, the visas granted and how the asylum system is working. Every figure comes from the Office for National Statistics or the Home Office and updates itself when new figures are published."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "visas",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Imm_Visas",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "asylum",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Imm_Asylum",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "nat",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Imm_AsyNat",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "returns",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Imm_Returns",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Imm_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Imm_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "net",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Imm_Net",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "reason",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Imm_Reason",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

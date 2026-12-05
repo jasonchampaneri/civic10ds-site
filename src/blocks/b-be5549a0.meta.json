@@ -1,0 +1,17 @@
+{
+ "block": "be5549a0-f353-4ced-89a1-ba07e3d4e11f",
+ "title": "Centered",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Business"
+  },
+  {
+   "name": "description",
+   "type": "text",
+   "value": "The UK's businesses: how many there are, how they are doing and how they are changing."
+  }
+ ],
+ "dataSources": []
+}

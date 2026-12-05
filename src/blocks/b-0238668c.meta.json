@@ -1,0 +1,71 @@
+{
+ "block": "0238668c-8e4f-4cb3-8750-7a3ea136c9eb",
+ "title": "Labour market (live data)",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Jobs, Pay and Prices"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Official Office for National Statistics figures on work, earnings and inflation, updated automatically."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Source: Office for National Statistics (Labour Force Survey, claimant count, Average Weekly Earnings and Consumer Price Index). Employment, unemployment and inactivity (including by age) are seasonally adjusted estimates for a rolling three-month period from a survey, so small differences between areas, age groups or months are within the margin of error. The ONS advises caution when drawing conclusions from short-term changes and recommends looking at long-term movements, alongside its other labour market figures (workforce jobs, the claimant count and PAYE payroll counts). The claimant count is an administrative count of people claiming unemployment-related benefits, not a survey. Average weekly pay is whole-economy total pay excluding arrears; the latest month is provisional and is usually revised the following month. Pay growth is the ONS headline measure: average pay over three months compared with the same three months a year earlier. Pay growth after inflation is the ONS real-terms measure on the same basis, which adjusts for prices using CPIH (CPI plus owner occupiers' housing costs), so it can differ slightly from pay growth minus CPI."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Labour_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "regions",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Labour_Regions",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "trend",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Labour_Trend",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "pay",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Labour_Pay",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ages",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Labour_Ages",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "paye",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Labour_Paye",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "block": "22a5a6ea-9a4b-43c3-9399-3ff7911931ff",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "The UK Business Landscape"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Official figures on the UK's businesses, from the Department for Business and Trade, the Insolvency Service and Companies House. Turnover is a business's sales, not its profit."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ind",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_Industries",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "size",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_Size",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ts",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_Timeseries",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ins",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_Insolvency",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "insind",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_InsIndustry",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "reg",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_Register",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "regl",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_RegisterLong",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "fdi",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_FDI",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "fdid",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_FDI_Detail",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

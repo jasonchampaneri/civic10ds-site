@@ -1,0 +1,31 @@
+{
+ "block": "63f8c68b-9a97-48bd-9101-aedac8d4ce9d",
+ "title": "Corrections",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "Corrections"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "What happens when a figure on Civic 10DS is wrong, how to challenge one, and every correction made so far."
+  },
+  {
+   "name": "page-updated",
+   "type": "text",
+   "value": "Last updated 11 November 2026"
+  },
+  {
+   "name": "contact-link",
+   "type": "navigation",
+   "value": {
+    "action": "OPEN_PAGE",
+    "destination": "/get-in-touch",
+    "openIn": "SELF"
+   }
+  }
+ ],
+ "dataSources": []
+}

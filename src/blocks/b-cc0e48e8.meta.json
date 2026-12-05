@@ -1,0 +1,63 @@
+{
+ "block": "cc0e48e8-f273-4d8b-bec7-2e760bb051ad",
+ "title": "More from the register (live data)",
+ "settings": [],
+ "dataSources": [
+  {
+   "id": "work",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Work",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "land",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Landlords",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "countries",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Countries",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "payers",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Payers",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "mps",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MP_Dossier_Master",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ids",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Ids",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

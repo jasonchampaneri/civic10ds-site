@@ -1,0 +1,71 @@
+{
+ "block": "ad623569-df03-420a-9ac3-cd79dec8958f",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "NHS Performance"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "How the NHS in England is performing against its own published standards, straight from NHS England's monthly statistics."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Sources: NHS England statistical work areas: Referral to Treatment waiting times, A&E and diagnostics (acute provider time series), Cancer Waiting Times, Ambulance Quality Indicators, Bed Availability and Occupancy (KH03) and the acute discharge situation report. All figures are for England. The waiting list includes NHS England's estimates for trusts that did not submit data. A&E and ambulance figures for the latest month, and cancer figures, are provisional and can be revised. Standards are those published by NHS England; where none is shown, no standard has been set for that measure. This page is updated automatically when NHS England publishes (usually the second Thursday of each month)."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "NHS_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "trend",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "NHS_Trend",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "amb",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "NHS_Ambulance",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "beds",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "NHS_Beds",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "discharge",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "NHS_Discharge",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "reasons",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "NHS_Delay_Reasons",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

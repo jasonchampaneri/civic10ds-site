@@ -1,0 +1,47 @@
+{
+ "block": "d9e8a851-f0f3-4162-a295-07afcfd49914",
+ "title": "Welfare and benefits (live data)",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Welfare and Benefits"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "What the UK spends on welfare, which benefits cost the most and how many people claim them, from the Department for Work and Pensions."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Source: Department for Work and Pensions, Benefit expenditure and caseload tables. Years marked forecast are DWP forecasts consistent with the Office for Budget Responsibility's Economic and fiscal outlook, not outturn. Benefit figures for DWP benefits cover Great Britain (disability benefits in Scotland are devolved and excluded from the point of devolution); UK totals add Northern Ireland, tax credits, Child Benefit and other HMRC-paid support. 'In 2026/27 prices' removes the effect of inflation using the GDP deflator. Caseloads are averages over the financial year, rounded to the nearest thousand, and cannot be added together because many people receive more than one benefit. Benefit groups are Civic 10DS's own simple grouping for readability, not an official DWP classification. Some benefits are being replaced by Universal Credit, so falling spending on legacy benefits (such as Employment and Support Allowance, Housing Benefit and Income Support) is partly a move to Universal Credit."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "totals",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Welfare_Totals",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "benefits",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Welfare_Benefits",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Welfare_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

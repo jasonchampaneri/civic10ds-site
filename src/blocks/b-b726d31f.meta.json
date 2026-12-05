@@ -1,0 +1,39 @@
+{
+ "block": "b726d31f-4e62-4538-a8c7-9e8cee53c0e9",
+ "title": "Centered",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Get in Touch"
+  },
+  {
+   "name": "description",
+   "type": "text",
+   "value": "Questions, corrections or ideas for Civic 10DS? Send us a message."
+  },
+  {
+   "name": "privacy-note",
+   "type": "text",
+   "value": "We only use your details to reply to your message."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "messages",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Get in Touch",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "398bd120-1ac3-401f-a57b-db83acf3c317",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Get in Touch",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

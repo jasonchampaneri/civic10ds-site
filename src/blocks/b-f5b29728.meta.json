@@ -1,0 +1,39 @@
+{
+ "block": "f5b29728-58e5-4505-a51a-2c95a32b4b7c",
+ "title": "Your MP (postcode search)",
+ "settings": [],
+ "dataSources": [
+  {
+   "id": "mps",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MP_Dossier_Master",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ipsa",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_IpsaAll",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "councils",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Councils",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

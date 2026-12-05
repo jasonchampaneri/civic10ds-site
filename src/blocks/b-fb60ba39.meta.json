@@ -1,0 +1,111 @@
+{
+ "block": "fb60ba39-d28b-4693-8d85-8e40b95e67cf",
+ "title": "More from the register, part 2 (live data)",
+ "settings": [],
+ "dataSources": [
+  {
+   "id": "shares",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Shares",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "family",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Family",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "monthly",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Monthly",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ipsacats",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_IpsaCats",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ipsa",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Ipsa",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ministers",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Ministers",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "hosts",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Hosts",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "partydon",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_PartyDon",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "donors",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Donors",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "mps",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MP_Dossier_Master",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ids",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Ids",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "land",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Landlords",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

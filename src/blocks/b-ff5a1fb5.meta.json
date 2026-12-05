@@ -1,0 +1,31 @@
+{
+ "block": "ff5a1fb5-527a-4727-acb2-372d1420f122",
+ "title": "Accessibility Statement",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "Accessibility Statement"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "Civic 10DS should be usable by everyone. This page explains how accessible the website is, what has been checked, what is not yet right, and how to tell me about a problem."
+  },
+  {
+   "name": "page-updated",
+   "type": "text",
+   "value": "Last reviewed 30 November 2026"
+  },
+  {
+   "name": "contact-link",
+   "type": "navigation",
+   "value": {
+    "action": "OPEN_PAGE",
+    "destination": "/get-in-touch",
+    "openIn": "SELF"
+   }
+  }
+ ],
+ "dataSources": []
+}

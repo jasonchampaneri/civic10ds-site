@@ -1,0 +1,15 @@
+{
+ "block": "4ccaebb5-b05b-4ea1-a99b-3ed406e1fbb7",
+ "title": "The Daily Number (game)",
+ "settings": [],
+ "dataSources": [
+  {
+   "id": "questions",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Daily_Number",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

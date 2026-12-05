@@ -1,0 +1,31 @@
+{
+ "block": "40483562-ebd0-4cae-8b64-8fb355553955",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "Privacy Policy"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "What personal information Civic 10DS collects, why, and your rights over it."
+  },
+  {
+   "name": "page-updated",
+   "type": "text",
+   "value": "Last updated 14 November 2026"
+  },
+  {
+   "name": "contact-link",
+   "type": "navigation",
+   "value": {
+    "action": "OPEN_PAGE",
+    "destination": "/get-in-touch",
+    "openIn": "SELF"
+   }
+  }
+ ],
+ "dataSources": []
+}

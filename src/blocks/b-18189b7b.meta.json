@@ -1,0 +1,159 @@
+{
+ "block": "18189b7b-8022-4745-94c3-900905c4df2e",
+ "title": "Transport data (live)",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Transport and Infrastructure at a Glance"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Roads, rail, buses, flying and vehicles in Great Britain and the UK, from official statistics. Where no official figure exists, this page says so."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Sources: Department for Transport (DfT) road traffic estimates, reported road casualties, road conditions in England, local road maintenance ratings, vehicle licensing statistics, bus statistics, daily domestic transport use by mode and Transport Statistics Great Britain (public expenditure); Office of Rail and Road (ORR) passenger rail usage and performance tables; Civil Aviation Authority UK airport data; Home Office police powers and procedures (roads policing); Transport for London ULEZ Key Fact Sheet (April to June 2026). Road traffic, casualty and road-condition figures cover Great Britain or England as labelled. Casualty figures are DfT's final results unless marked provisional (DfT publishes provisional results for the latest year each May and final results in the autumn). Speeding figures cover England and Wales excluding the Metropolitan Police and are labelled Official Statistics in Development. Rail periods are 13 four-week periods a year. Spending is public expenditure on transport by all levels of government in cash terms unless a chart says real terms; the year shown is the financial year ending in that year. The ULEZ figures are copied by hand from TfL's published fact sheet and updated when TfL publishes a new one."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "traffic",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Traffic",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "cas",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Casualties",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "rc",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Road_Condition",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "rating",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Road_Rating",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "rj",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Rail_Journeys",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "rp",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Rail_Perf",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "rcx",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Rail_Cancel",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "air",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Aviation",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "daily",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Daily_Use",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "spend",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Spend",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "spendT",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Spend_Total",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "veh",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Vehicles",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ulev",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Ulev",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "bus",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Bus",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "busS",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Bus_Support",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "speed",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Speeding",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

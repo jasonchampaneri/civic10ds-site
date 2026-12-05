@@ -1,0 +1,58 @@
+{
+ "block": "76a6b49e-1fe4-4c69-998e-20873ac5229b",
+ "title": "Council ledger",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "Councils"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "Search your council to see who runs it, who your MP is, what it spends and how it is paid for. Covers every council in England."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "councils",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Councils",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "crime",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Crime",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "jobs",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Jobs",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "schools",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Schools",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "budget",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Council_Budget",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

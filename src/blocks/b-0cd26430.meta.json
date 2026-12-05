@@ -1,0 +1,26 @@
+{
+ "block": "0cd26430-ef1d-46cc-b5c4-4fcebcd39fb7",
+ "title": "Coming up (release calendar)",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "Coming Up"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "When the official figures behind Civic 10DS are next due, taken from the government's own release calendar and updated every morning."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "calendar",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Release_Calendar",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

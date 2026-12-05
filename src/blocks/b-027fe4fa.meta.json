@@ -1,0 +1,34 @@
+{
+ "block": "027fe4fa-4227-4061-8cb0-58ffb16230b7",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Cost of Living by Capital"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "What an average worker earns, pays in tax and takes home in each country's capital city, in US dollars, and how prices compare with the United States. All figures are from the OECD, so they can be compared."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "cap",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Capitals_Compare",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Capitals_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

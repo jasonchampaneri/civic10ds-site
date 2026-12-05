@@ -1,0 +1,47 @@
+{
+ "block": "c83028da-79d6-437b-aadd-1c2d1a8e7f42",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Adult Social Care"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Care and support arranged by councils in England for adults. These are annual official figures, published once a year by the Department of Health and Social Care."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Source: Department of Health and Social Care, Adult social care activity report, England (official statistics; published each autumn, with the next report due around late November 2026). The data cover requests for support, short-term support and long-term support arranged or funded by councils; people who arrange and pay for all of their own care are largely not counted. Figures are rounded by DHSC to the nearest 5. Requests and short-term support figures are not comparable with years before 2023 to 2024 because the data source changed. Regional rates are per 100,000 of all residents (Census 2021) and are not adjusted for age, so regions with older populations will show higher rates. Previous-year comparisons appear once a second year of data is held."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "ASC_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "breakdown",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "ASC_Breakdown",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "regions",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "ASC_Regions",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

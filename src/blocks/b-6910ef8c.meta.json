@@ -1,0 +1,55 @@
+{
+ "block": "6910ef8c-b7d1-47db-988e-486b3a83f4d4",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Schools in England"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Pupils, results, attendance, teachers and funding in England's schools, from the Department for Education's official statistics."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Sources: Department for Education, Explore education statistics (schools, pupils and their characteristics; special educational needs; key stage 2 and key stage 4 performance; phonics screening check; pupil absence; school workforce; school funding statistics) and the DfE's PISA 2025 national report for England. Education is a devolved matter: these figures cover England only. Gaps in a line are years with no comparable published figure; GCSE results for 2019/20 and 2020/21 were based on teacher-assessed grades and are not comparable with other years. Absence figures are for the full 2024/25 school year, the latest in the DfE's data feed. Disadvantaged pupils are those eligible for free school meals in the last six years or looked after by a local authority. Teacher and funding figures are taken from the DfE's published releases and are updated by hand when a new release appears."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Ed_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "trend",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Ed_Trend",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "sourced",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Ed_Sourced",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "pisa",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Ed_Pisa",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

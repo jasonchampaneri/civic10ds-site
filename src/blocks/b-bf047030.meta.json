@@ -1,0 +1,58 @@
+{
+ "block": "bf047030-acce-40ae-8027-025cb29a5bc4",
+ "title": "Tax dashboard",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Where the Government's Money Goes"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Every figure here comes from the Treasury's Public Expenditure Statistical Analyses. Amounts are cash amounts unless you choose today's prices or share of GDP."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Spend_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Spend_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "totals",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Spend_Totals",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "funcs",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Spend_Functions",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "latest",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Spend_Latest",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

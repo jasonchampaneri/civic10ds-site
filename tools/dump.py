@@ -10,7 +10,8 @@ def dump(page, block, meta_path, out_dir):
             body = json.dumps({"options": {"timeZone": "UTC", "userLocale": "en-US"}, "pageContext": None, "filterCriteria": {}, "pagingOption": {"offset": offset, "count": 100}}).encode()
             url = f'https://www.civic10ds.co.uk/v1/datasource/applications/{APP}/pages/{page}/blocks/{block}/datasources/{ds["id"]}/records'
             req = urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json'})
-            j = json.load(urllib.request.urlopen(req, timeout=60))
+            try: j = json.load(urllib.request.urlopen(req, timeout=60))
+            except Exception as e: print('SKIP', tab, e); j = {'items': []}
             items += j['items']
             if j.get('offset') in (None, '') or not j['items']: break
             offset = j['offset']

@@ -1,0 +1,31 @@
+{
+ "block": "96ca646b-c847-492a-ad13-b37ab8a7deed",
+ "title": "How AI is used",
+ "settings": [
+  {
+   "name": "page-title",
+   "type": "text",
+   "value": "How AI Is Used at Civic 10DS"
+  },
+  {
+   "name": "page-subtitle",
+   "type": "text",
+   "value": "Civic 10DS is run by one person with help from an AI assistant, Claude, made by Anthropic. This page explains what the AI does, what it doesn't do and how its work is checked."
+  },
+  {
+   "name": "page-updated",
+   "type": "text",
+   "value": "Last updated 19 November 2026"
+  },
+  {
+   "name": "contact-link",
+   "type": "navigation",
+   "value": {
+    "action": "OPEN_PAGE",
+    "destination": "/get-in-touch",
+    "openIn": "SELF"
+   }
+  }
+ ],
+ "dataSources": []
+}

@@ -1,0 +1,39 @@
+{
+ "block": "661c8a55-1186-4291-8c13-2038d4eeb5b6",
+ "title": "Civil Service trajectory (sourced)",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Where It's Heading"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "There is no published forecast of how big the Civil Service will be. What exists is a set of commitments to cut running costs and move jobs out of London, plus statements and outside estimates. Here is what has been said, by whom, and how it compares with what has actually happened."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Every item links to its source. Commitments are made by the government and can change; statements and outside estimates are not forecasts. Bars show the size of each figure for comparison only: they are not all measured the same way (people leaving, people moving out of London, and a change in total headcount are different things). This page does not project future headcount. It is reviewed when new official plans are published, for example the Cabinet Office's strategic workforce plan or the next Spending Review."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "commitments",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "CS_Commitments",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "CS_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

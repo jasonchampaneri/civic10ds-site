@@ -1,0 +1,44 @@
+{
+ "block": "78cadd0d-a3dc-4eaf-8d92-a3df171a4bcc",
+ "title": "MP register explorer",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Who Declares What: Every MP's Registered Financial Interests"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Every sitting MP in the House of Commons, with their party, constituency, years served and the interests they have declared on the Parliament register."
+  },
+  {
+   "name": "salary-note",
+   "type": "text",
+   "value": "Every MP is paid a basic salary of \u00a398,599 (IPSA, from 1 April 2026). Ministerial and other parliamentary pay is set separately and is not part of this register, so the figures below are interests declared on top of that salary."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Source: UK Parliament Register of Members' Financial Interests, via the Parliament Members API. Figures are the sum of the amounts shown on each MP's current register entries, so they can span several years. Where an entry gives a rate (for example per year or per quarter), one period's figure is counted. 'Donations & support' covers money and help given to support an MP's activities, such as staff and office costs or all-party group secretariats, and is not personal income. Where an entry says the earnings were donated to charity, the amount is noted beside the figure but not deducted from it. 'Years' is the total time the MP has spent in the House of Commons across all their terms; 'current term began' is the date they were last elected to their present seat. Amounts are as declared, not independently audited."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "mps",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MP_Dossier_Master",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ids",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "MPX_Ids",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

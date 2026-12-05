@@ -1,0 +1,58 @@
+{
+ "block": "511604b5-e46a-4fc4-a30e-84c64c80e015",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "UK vs the World"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "How the UK compares with the other G7 economies, China and India on growth, prices, jobs, debt, tax and spending. All figures come from one source, the International Monetary Fund, so they are comparable."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "world",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "World_Compare",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "meta",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "World_Meta",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "g7",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "G7_Summary",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "g7q",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "G7_Growth",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "pms",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "PM_Terms",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}
