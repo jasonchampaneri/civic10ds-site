@@ -4,7 +4,7 @@
  *
  * GET  ?tab=<Sheet tab>   rows of one tab, read-only, only for the tabs listed in SD_TABS.
  *                         Shape: { tab, updated, items: [ { id, fields: { Column: value } } ] }
- *                         Dates come out as yyyy-mm-dd, numbers as numbers, blank cells as null.
+ *                         Blank cells are null. Dates and formatted numbers are [kind, value, shown text] (see sdCell_).
  * POST {tab, fields}      adds one row to the Get in Touch tab (the website contact form). Nothing else can be written.
  *
  * Deploy: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.
@@ -85,12 +85,17 @@ function sdRead_(tab) {
 }
 
 function sdCell_(v, shown) {
+  // Dates and numbers also carry the text shown in the sheet, so the website can use whichever its column expects:
+  // ["D", "yyyy-mm-dd", shown] for dates, ["N", number, shown] when the number is formatted (e.g. 35%, 1,234).
   if (v === '' || v === null || v === undefined) return null;
   if (v instanceof Date) {
     var hasTime = v.getHours() || v.getMinutes() || v.getSeconds();
-    return Utilities.formatDate(v, SD_TZ, hasTime ? "yyyy-MM-dd'T'HH:mm:ss" : 'yyyy-MM-dd');
+    return ['D', Utilities.formatDate(v, SD_TZ, hasTime ? "yyyy-MM-dd'T'HH:mm:ss" : 'yyyy-MM-dd'), String(shown)];
   }
-  if (typeof v === 'number') return isFinite(v) ? v : String(shown);
+  if (typeof v === 'number') {
+    if (!isFinite(v)) return String(shown);
+    return String(shown) === String(v) ? v : ['N', v, String(shown)];
+  }
   if (typeof v === 'boolean') return v;
   return String(v);
 }
