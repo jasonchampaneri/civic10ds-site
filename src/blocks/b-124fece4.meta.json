@@ -1,0 +1,36 @@
+{
+ "block": "124fece4-d867-4a23-97ea-4be40288c9c4",
+ "title": "Vibe coding block",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "UK vs the World"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "How the UK compares with the other G7 economies, China and India, from one source so the figures are comparable."
+  },
+  {
+   "name": "linkText",
+   "type": "text",
+   "value": "See the full comparison"
+  },
+  {
+   "name": "linkUrl",
+   "type": "text",
+   "value": "/uk-vs-the-world"
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "world",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "World_Compare",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

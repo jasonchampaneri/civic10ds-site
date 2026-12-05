@@ -1,0 +1,90 @@
+{
+ "block": "02029a50-b043-4c1b-aaa0-ae97fb964d9b",
+ "title": "Explore by topic (live data)",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "Explore by Topic"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Pick a topic to see its key figures. Every topic has a full page."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "tax",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tax_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "biz",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Biz_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "cs",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "CS_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "def",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "nato",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Def_Nato",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "just",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Just_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "ed",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Ed_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "pisa",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Ed_Pisa",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "tr",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Tr_Kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

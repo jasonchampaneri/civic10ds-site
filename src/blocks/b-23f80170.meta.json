@@ -1,0 +1,95 @@
+{
+ "block": "23f80170-4bb7-4a3c-9ce9-83e89f6b8981",
+ "title": "Hero, search and latest updates (live data)",
+ "settings": [
+  {
+   "name": "heading",
+   "type": "text",
+   "value": "The Figures, Without the Spin"
+  },
+  {
+   "name": "intro",
+   "type": "text",
+   "value": "Official figures on the UK and your council, in plain English. Every number links to its source, so you can see for yourself."
+  },
+  {
+   "name": "introShort",
+   "type": "text",
+   "value": "Official figures on the UK and your council, in plain English."
+  },
+  {
+   "name": "placeholder",
+   "type": "text",
+   "value": "Ask a question about the UK"
+  },
+  {
+   "name": "councilText",
+   "type": "text",
+   "value": "Find Your Council"
+  },
+  {
+   "name": "councilUrl",
+   "type": "text",
+   "value": "/councils"
+  },
+  {
+   "name": "suggestions",
+   "type": "text",
+   "value": "Small boats, Tax, NHS, Schools, Crime, Inflation, House prices, Debt, Foreign aid, MPs, Cost of living"
+  },
+  {
+   "name": "askTitle",
+   "type": "text",
+   "value": "People Are Asking"
+  },
+  {
+   "name": "updTitle",
+   "type": "text",
+   "value": "Latest Updates"
+  },
+  {
+   "name": "statusLine",
+   "type": "text",
+   "value": "Independent \u00b7 Non-partisan \u00b7 Free \u00b7 Not a government site"
+  },
+  {
+   "name": "whyText",
+   "type": "text",
+   "value": "Why It Matters"
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "search",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Site_Search",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "updates",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Site_Updates",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "audits",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Audit_Log",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "calendar",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Release_Calendar",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

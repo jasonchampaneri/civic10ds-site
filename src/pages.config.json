@@ -1,5 +1,19 @@
 [
  {
+  "route": "/",
+  "title": "Civic 10DS | The figures, without the spin",
+  "description": "Official figures on the UK and your council, in plain English. Tax, the NHS, schools, crime, small boats and every council in England. Every number links to its source, so you can see for yourself.",
+  "blocks": [
+   "b-23f80170",
+   "b-9c1ca45d",
+   "b-02029a50",
+   "b-56b57dc9",
+   "b-f15fc1b4",
+   "b-124fece4",
+   "b-d1c8091d"
+  ]
+ },
+ {
   "route": "/small-boat-channel-crossings",
   "title": "Small Boat Crossings | Civic 10DS",
   "description": "Channel small boat arrivals by day, week and year, rebuilt automatically from the Home Office series.",

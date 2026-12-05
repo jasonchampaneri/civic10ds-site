@@ -1,0 +1,63 @@
+{
+ "block": "9c1ca45d-cd25-4821-9325-bea33759eb8e",
+ "title": "UK at a glance, compact (live data)",
+ "settings": [
+  {
+   "name": "title",
+   "type": "text",
+   "value": "The UK at a Glance"
+  },
+  {
+   "name": "subtitle",
+   "type": "text",
+   "value": "Headline figures from official sources, updated automatically."
+  },
+  {
+   "name": "footnote",
+   "type": "text",
+   "value": "Sources: HM Treasury, Office for National Statistics, Bank of England, DESNZ, NHS England, Department of Health and Social Care, Home Office, FCDO, NISTA. Each card shows the period it covers and when it was last updated."
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "headlines",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Homepage_Headlines",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "weekly",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Historical_crossings",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "daily",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Small_Boats_Arrivals",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "kpis",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Small_boats_kpis",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "g7",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "G7_Summary",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}

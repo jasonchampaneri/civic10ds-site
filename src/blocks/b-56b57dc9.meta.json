@@ -1,0 +1,49 @@
+{
+ "block": "56b57dc9-cd10-4c7c-b52a-47c69cc55ae1",
+ "title": "Polls and money (live data)",
+ "settings": [
+  {
+   "name": "pollTitle",
+   "type": "text",
+   "value": "Voting Intention"
+  },
+  {
+   "name": "pollLinkText",
+   "type": "text",
+   "value": "Full polling tracker"
+  },
+  {
+   "name": "pollLinkUrl",
+   "type": "text",
+   "value": "/parliament-polling-legislation-tracker-page"
+  },
+  {
+   "name": "moneyTitle",
+   "type": "text",
+   "value": "Where the Money Goes"
+  },
+  {
+   "name": "moneyLinkUrl",
+   "type": "text",
+   "value": "/spending-page"
+  }
+ ],
+ "dataSources": [
+  {
+   "id": "polling",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Parliament_polling",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  },
+  {
+   "id": "spending",
+   "type": "GOOGLE_SHEET",
+   "resourceIdentifier": {
+    "sheet": "Spend_Latest",
+    "spreadsheetID": "1BWmcZxvI4hU5Ax5ohxGqbellXuQuQQ5dB8ZUQKvu3bA"
+   }
+  }
+ ]
+}
