@@ -83,6 +83,33 @@ const Social = () => (
   </div>
 );
 
+/** Breadcrumb and one-line intro for pages served under their own address (council, MP and glossary pages). */
+export function Crumbs() {
+  const m = (window as any).__c10meta as { crumbs: { label: string; href?: string }[]; intro: string } | undefined;
+  const [path] = useState(() => window.location.pathname);
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    // picking another council or MP changes the address without reloading; the breadcrumb no longer applies then
+    const t = setInterval(() => { if (window.location.pathname !== path) setMoved(true); }, 500);
+    return () => clearInterval(t);
+  }, [path]);
+  if (!m || moved) return null;
+  return (
+    <div className="container">
+      <nav aria-label="Breadcrumb" className="content pt-4 text-[13px] text-[#4B4F4D]">
+        <ol className="flex flex-wrap items-center gap-1.5">
+          {m.crumbs.map((c, i) => (
+            <li key={i} className="flex items-center gap-1.5">
+              {i > 0 ? <span aria-hidden="true">›</span> : null}
+              {c.href ? <a href={c.href} className="font-medium text-[#0B5D3B] no-underline hover:underline">{c.label}</a> : <span aria-current="page" className="font-medium text-[#1F2421]">{c.label}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="mt-10 border-t border-black/5">

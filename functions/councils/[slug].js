@@ -17,7 +17,7 @@ export async function onRequestGet({ request, env, params }) {
   return servePage({
     request, env, base: "/councils",
     path: "/councils/" + want,
-    title: `${name} Council: Council Tax, Spending and Local Figures | Civic 10DS`,
+    title: `${/council$/i.test(name) ? name : name + (/county/i.test(c["Type"] || "") ? " County Council" : " Council")}: Council Tax, Spending and Local Figures | Civic 10DS`,
     description,
     preset: { council: c["ONS Code"] },
     crumbs: [{ label: "Councils", href: "/councils" }, { label: name }],

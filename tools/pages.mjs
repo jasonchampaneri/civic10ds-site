@@ -10,7 +10,7 @@ for (const p of pages) {
   const slug = p.route === "/" ? "home" : p.route.replace(/^\//, "").replace(/[^a-z0-9-]/gi, "-");
   const imports = p.blocks.map((b, i) => `import B${i} from "@/blocks/${b}";\nimport M${i} from "@/blocks/${b}.meta.json";`).join("\n");
   const body = p.blocks.map((b, i) => `      <BlockHost name="${b}" meta={M${i} as any} Block={B${i}} />`).join("\n");
-  fs.writeFileSync(`src/entries/${slug}.tsx`, `import "@/index.css";\nimport { createRoot } from "react-dom/client";\nimport { Header, Footer } from "@/shell/Shell";\nimport { BlockHost } from "@/BlockHost";\n${imports}\n\ncreateRoot(document.getElementById("root")!).render(\n  <>\n    <Header />\n    <main>\n${body}\n    </main>\n    <Footer />\n  </>\n);\n`);
+  fs.writeFileSync(`src/entries/${slug}.tsx`, `import "@/index.css";\nimport { createRoot } from "react-dom/client";\nimport { Header, Footer, Crumbs } from "@/shell/Shell";\nimport { BlockHost } from "@/BlockHost";\n${imports}\n\ncreateRoot(document.getElementById("root")!).render(\n  <>\n    <Header />\n    <Crumbs />\n    <main>\n${body}\n    </main>\n    <Footer />\n  </>\n);\n`);
   // one file per page at the same address as on Softr, with no trailing slash: /about-civic10ds -> pages/about-civic10ds.html
   const file = p.route === "/" ? "pages/index.html" : `pages${p.route}.html`;
   fs.mkdirSync("pages", { recursive: true });

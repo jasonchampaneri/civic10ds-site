@@ -25,13 +25,15 @@ export async function servePage({ request, env, base, title, description, path, 
     .on('meta[name="twitter:card"]', set("content", img ? "summary_large_image" : "summary"))
     .on("head", {
       element(e) {
-        e.append(`<script>window.__c10q=${JSON.stringify(preset || {}).replace(/</g, "\\u003c")};</script>`, { html: true });
+        e.append(`<script>window.__c10q=${JSON.stringify(preset || {}).replace(/</g, "\\u003c")};window.__c10meta=${JSON.stringify({ crumbs, intro }).replace(/</g, "\\u003c")};</script>`, { html: true });
         if (img) e.append(`<meta property="og:image" content="${esc(img)}"><meta name="twitter:image" content="${esc(img)}">`, { html: true });
       },
     })
     .on("#root", {
+      // inside #root: shown as-is before the page script runs (search engines, link previews), then the page
+      // replaces it and draws the breadcrumb under the header from window.__c10meta
       element(e) {
-        e.before(`<nav aria-label="Breadcrumb" class="c10-crumbs" style="max-width:1140px;margin:0 auto;padding:12px 16px 0;font:500 13px/1.5 Inter,system-ui,sans-serif;color:#4B4F4D">${crumbHtml}<p style="margin:4px 0 0;font-weight:400;color:#4B4F4D">${esc(intro)}</p></nav>`, { html: true });
+        e.prepend(`<nav aria-label="Breadcrumb" style="max-width:1140px;margin:0 auto;padding:12px 16px 0;font:500 13px/1.5 Inter,system-ui,sans-serif;color:#4B4F4D">${crumbHtml}<p style="margin:4px 0 0;font-weight:400">${esc(intro)}</p></nav>`, { html: true });
       },
     })
     .transform(new Response(res.body, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } }));
