@@ -2,6 +2,7 @@
 // static file with its own title, description and share card (good for Google and link previews).
 import fs from "node:fs";
 const pages = JSON.parse(fs.readFileSync("src/pages.config.json", "utf8"));
+fs.writeFileSync("functions/_pages.json", JSON.stringify(pages.map(({ route, title, description }) => ({ route, title, description }))));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 fs.rmSync("pages", { recursive: true, force: true }); fs.rmSync("src/entries", { recursive: true, force: true });
 fs.mkdirSync("src/entries", { recursive: true });
@@ -27,7 +28,7 @@ ${p.route === "/404" ? '<meta name="robots" content="noindex">' : `<link rel="ca
 <meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
-${p.image ? `<meta property="og:image" content="${esc(p.image)}">\n<meta name="twitter:card" content="summary_large_image">` : `<meta name="twitter:card" content="summary">`}
+${p.route === "/404" ? `<meta name="twitter:card" content="summary">` : `<meta property="og:image" content="https://www.civic10ds.co.uk/og/page/${p.route === "/" ? "home" : p.route.slice(1)}.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">`}
 ${head}
 </head>
 <body>

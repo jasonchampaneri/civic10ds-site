@@ -22,11 +22,10 @@ export async function servePage({ request, env, base, title, description, path, 
     .on('meta[property="og:description"]', set("content", description))
     .on('meta[property="og:url"]', set("content", url))
     .on('link[rel="canonical"]', set("href", url))
-    .on('meta[name="twitter:card"]', set("content", img ? "summary_large_image" : "summary"))
+    .on('meta[property="og:image"]', set("content", img || "https://www.civic10ds.co.uk/og/page/home.png"))
     .on("head", {
       element(e) {
         e.append(`<script>window.__c10q=${JSON.stringify(preset || {}).replace(/</g, "\\u003c")};window.__c10meta=${JSON.stringify({ crumbs, intro }).replace(/</g, "\\u003c")};</script>`, { html: true });
-        if (img) e.append(`<meta property="og:image" content="${esc(img)}"><meta name="twitter:image" content="${esc(img)}">`, { html: true });
       },
     })
     .on("#root", {
