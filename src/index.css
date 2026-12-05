@@ -41,7 +41,7 @@
 @layer base {
   * { border-color: var(--border); outline-color: color-mix(in oklab, var(--ring) 50%, transparent); }
   html { font-family: var(--font-family-sans); }
-  body { background-color: var(--background); color: var(--foreground); }
+  body { background-color: var(--background); color: var(--foreground); overflow-x: clip; }  /* nothing can push the page sideways on a phone */
   button:not(:disabled), [role="button"]:not(:disabled):not([aria-disabled="true"]) { cursor: pointer; }
   p { white-space: pre-line; }
 }
