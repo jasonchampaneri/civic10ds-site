@@ -733,13 +733,13 @@ export default function Block() {
   // Open a shared link: ?pc=SW1A0AA or ?c=<constituency id>
   useEffect(() => {
     try {
-      document.title = "Find Your MP | Civic 10DS";
+      if (!(window as any).__c10q) document.title = "Find Your MP | Civic 10DS";
     } catch {}
     try {
       const sp = new URLSearchParams(window.location.search);
       const pc = sp.get("pc");
       const c = sp.get("c");
-      const con = sp.get("con");
+      const con = sp.get("con") || ((window as any).__c10q || {}).con;
       if (con) {
         findCon(con)
           .then((id) => (id ? load(id, null) : load(4165, null, true)))

@@ -13,7 +13,7 @@ const TQV = [
     lead: "Independent and open about how we work.",
     points: [
       "Civic 10DS is independent. It is not linked to any political party, campaign or government department.",
-      "It is kept free by voluntary donations. Donors have no say over what we publish or how figures are presented.",
+      "It is run and paid for by its founder. No one else has a say over what we publish or how figures are presented.",
       "We publish official figures as they were released. We do not adjust them to tell a story, and we treat every party and position the same way.",
       "If you report an error, we check it against the source and fix confirmed mistakes promptly.",
     ],
@@ -106,7 +106,6 @@ export default function Block() {
   const title = useTextSetting({ name: "page-title", label: "Title", initialValue: "About Civic 10DS", required: true });
   const subtitle = useTextSetting({ name: "page-subtitle", label: "Subtitle", initialValue: "" });
   const contactLink = useNavigationSetting({ name: "contact-link", label: "Contact button link", initialValue: { destination: "/get-in-touch", openIn: "SELF" } });
-  const donateLink = useNavigationSetting({ name: "donate-link", label: "Donate button link", initialValue: { destination: "/donate", openIn: "SELF" } });
 
   return (
     <div className="container py-8 md:py-10">
@@ -234,9 +233,8 @@ export default function Block() {
               <p className="text-lg font-semibold text-foreground">How Civic 10DS Is Funded</p>
               <div className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
                 <p>Civic 10DS is run and paid for by its founder, Jason Champaneri. The running costs are the website platform, the domain, the app developer account, email and the software tools used to build and check the site. They come out of his own pocket.</p>
-                <p>The only other income is voluntary donations from people who use the site. Donations are optional, and they don't buy anything: no say over which topics are covered, how figures are shown or what is said about them.</p>
                 <p>Civic 10DS takes no money from political parties, campaigns, lobby groups or government, and has no advertising or sponsors.</p>
-                <p>If that changes, for example if paid data access for organisations goes ahead, this section will be updated the same day. The same rule will apply: no customer, donor or partner can influence what is published or how. The figures on the website and in the app will stay free.</p>
+                <p>If that changes, for example if paid data access for organisations goes ahead, this section will be updated the same day. The same rule will apply: no customer or partner can influence what is published or how. The figures on the website and in the app will stay free.</p>
               </div>
               <p className="mt-3 text-xs text-muted-foreground">Last updated 19 November 2026</p>
             </div>
@@ -264,12 +262,11 @@ export default function Block() {
         <section className="rounded-2xl border bg-card p-6 md:p-8 shadow-sm">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="space-y-1 max-w-xl">
-              <h3 className="text-xl font-semibold text-foreground">Spotted something wrong, or want to help?</h3>
-              <p className="text-sm text-muted-foreground">Send us a correction or an idea, or give a little to keep the facts free for everyone.</p>
+              <h3 className="text-xl font-semibold text-foreground">Spotted something wrong, or have an idea?</h3>
+              <p className="text-sm text-muted-foreground">Send us a correction or an idea. We read every message.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button asChild><NavigationAction navigation={contactLink}>Get in Touch</NavigationAction></Button>
-              <Button variant="outline" asChild><NavigationAction navigation={donateLink}>Donate</NavigationAction></Button>
             </div>
           </div>
         </section>

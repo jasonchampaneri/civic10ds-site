@@ -82,7 +82,7 @@ export default function Block() {
   useEffect(() => {
     // the block sits inside a shadow root, so look for the term inside this block, not the page document
     const go = () => {
-      const id = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+      const id = decodeURIComponent((window.location.hash || "").replace(/^#/, "")) || (((window as any).__c10q || {}).term || "");
       if (!id || !/^[a-z0-9-]+$/.test(id)) return false;
       const el = rootRef.current?.querySelector<HTMLElement>('[id="' + id + '"]');
       if (!el) return false;

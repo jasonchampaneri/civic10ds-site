@@ -5,6 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Search, MapPin, Info, X, ChevronDown, Share2, Link2, Image as ImageIcon } from "lucide-react";
 
+// Council pages have their own address (/councils/<name>); the page sets window.__c10q.council before this runs.
+const c10Preset = (k: string): string => {
+  try { const w: any = window; return (w.__c10q && w.__c10q[k]) || new URLSearchParams(window.location.search).get(k) || ""; } catch (e) { return ""; }
+};
+const c10Slug = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const ds = datasource.define({ councils: "councils", crime: "crime", jobs: "jobs", schools: "schools", budget: "budget" });
 const budgetSelect = q.select({
   code: "ONS Code", status: "Status",
@@ -812,7 +817,7 @@ function ShareMenu({ spec }: { spec: () => ShareSpec }) {
   const linkFor = (id: string) => {
     let cp = "";
     try {
-      cp = new URLSearchParams(window.location.search).get("council") || "";
+      cp = c10Preset("council") || "";
     } catch (e) {}
     return window.location.origin + window.location.pathname + "?" + (cp ? "council=" + encodeURIComponent(cp) + "&" : "") + "ref=share#" + id;
   };
@@ -1146,7 +1151,7 @@ export default function Block() {
   const [open, setOpen] = useState(false);
   const [selCode, setSelCode] = useState<string>(() => {
     try {
-      return new URLSearchParams(window.location.search).get("council") || "";
+      return c10Preset("council") || "";
     } catch (e) {
       return "";
     }
@@ -1155,7 +1160,7 @@ export default function Block() {
 
   useEffect(() => {
     try {
-      const p = new URLSearchParams(window.location.search).get("council");
+      const p = c10Preset("council");
       if (p) setSelCode(p);
     } catch (e) {}
   }, []);
@@ -1176,7 +1181,9 @@ export default function Block() {
     setOpen(false);
     try {
       const u = new URL(window.location.href);
-      u.searchParams.set("council", c.code);
+      u.searchParams.delete("council");
+      u.pathname = "/councils/" + c10Slug(c.name);
+      (window as any).__c10q = { council: c.code };
       window.history.replaceState({}, "", u.toString());
     } catch (e) {}
   }
@@ -1186,6 +1193,8 @@ export default function Block() {
     try {
       const u = new URL(window.location.href);
       u.searchParams.delete("council");
+      u.pathname = "/councils";
+      (window as any).__c10q = {};
       window.history.replaceState({}, "", u.toString());
     } catch (e) {}
   }

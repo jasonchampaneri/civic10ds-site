@@ -262,14 +262,6 @@
   ]
  },
  {
-  "route": "/donate",
-  "title": "Support Civic 10DS | Civic 10DS",
-  "description": "Civic 10DS is free and independent. Give once or monthly to help keep the data accurate, automated and open to everyone.",
-  "blocks": [
-   "b-86981832"
-  ]
- },
- {
   "route": "/justice-policing",
   "title": "Justice & Policing | Civic 10DS",
   "description": "Crime, courts, prisons and policing in England and Wales from official statistics.",

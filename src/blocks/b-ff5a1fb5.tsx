@@ -19,7 +19,7 @@ const DONE = [
 const LIMITS = [
   { t: "Charts", d: "Charts are drawn on screen. Each chart has its key figures written out in the text or table next to it, but some charts do not yet have a full text description." },
   { t: "Long tables", d: "Some tables, such as the MP interests and council tables, are long. They can be searched and sorted, but may be slow to read with a screen reader." },
-  { t: "Things made by other companies", d: "The cookie banner (Iubenda) and the donation pages (Stripe) are run by other companies, and their accessibility is outside Civic 10DS's control." },
+  { t: "Things made by other companies", d: "The cookie banner (Iubenda) is run by another company, and its accessibility is outside Civic 10DS's control." },
   { t: "Keyboard details", d: "The logo link at the top of each page does not show a clear outline when it is reached with the keyboard. Share menus close when you move away or click elsewhere, but not with the Escape key. Many buttons are simply called Share this, so a screen reader does not say which figure each one shares." },
   { t: "Testing by hand", d: "Keyboard use has been tested by hand. Testing with a screen reader is planned, and this page will be updated with the results." },
 ];

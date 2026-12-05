@@ -45,12 +45,6 @@ const SECTIONS = [
     ],
   },
   {
-    t: "Donations",
-    b: [
-      "Donations are voluntary and help cover the costs of running the site. They are made through Stripe, which handles your payment. A donation does not buy any product, service or special access. If something goes wrong with a donation, contact us as described in section 3. If you change your mind, tell us within 14 days and we will refund it in full. You can cancel a monthly donation at any time, and no further payments will be taken.",
-    ],
-  },
-  {
     t: "Content and licences",
     b: [
       "Much of the data shown is published by government bodies under the Open Government Licence v3.0 or similar licences, and keeps its original licence and copyright. We credit the source on each page.",

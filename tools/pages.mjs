@@ -37,9 +37,35 @@ ${head}
 </html>
 `);
 }
+// glossary terms for /glossary/<term> pages, read from the glossary block itself so there is one list
+import vm from "node:vm";
+const gsrc = fs.readFileSync("src/blocks/b-28348e37.tsx", "utf8");
+const gstart = gsrc.indexOf("const TERMS: Term[] = ") + "const TERMS: Term[] = ".length;
+const gend = gsrc.indexOf("\n];", gstart) + 2;
+const TERMS = vm.runInNewContext("(" + gsrc.slice(gstart, gend) + ")");
+fs.writeFileSync("functions/_glossary.json", JSON.stringify(TERMS.map(({ id, term, group, def }) => ({ id, term, group, def }))));
+
+// councils and MPs for the sitemap (and share images): live from the feed, or the local copy when offline
+const slug = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const FEED = (fs.readFileSync("wrangler.toml", "utf8").match(/FEED_URL = "([^"]+)"/) || [])[1];
+async function tab(name) {
+  try {
+    const r = await fetch(FEED + "?tab=" + encodeURIComponent(name));
+    const j = await r.json();
+    if (Array.isArray(j.items)) return j.items.map((i) => i.fields);
+  } catch (e) {}
+  try { return JSON.parse(fs.readFileSync(`devdata/${name}.json`, "utf8")).map((i) => i.fields); } catch (e) { return []; }
+}
+const councils = (await tab("Councils")).filter((c) => c["Council"]);
+const mps = (await tab("MP_Dossier_Master")).filter((m) => m["Constituency"]);
+console.log("councils:", councils.length, "mps:", mps.length, "glossary:", TERMS.length);
+
 // sitemap and robots for search engines (every page except the not-found page)
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  pages.filter((p) => p.route !== "/404").map((p) => `  <url><loc>https://www.civic10ds.co.uk${p.route}</loc><lastmod>${today}</lastmod></url>`).join("\n") + "\n</urlset>\n");
+  [...pages.filter((p) => p.route !== "/404").map((p) => p.route),
+   ...councils.map((c) => "/councils/" + slug(c["Council"])),
+   ...mps.map((m) => "/mp/" + slug(m["Constituency"])),
+   ...TERMS.map((t) => "/glossary/" + t.id)].map((r) => `  <url><loc>https://www.civic10ds.co.uk${r}</loc><lastmod>${today}</lastmod></url>`).join("\n") + "\n</urlset>\n");
 fs.writeFileSync("public/robots.txt", "User-agent: *\nAllow: /\nSitemap: https://www.civic10ds.co.uk/sitemap.xml\n");
 console.log("pages:", pages.length);

@@ -9,12 +9,11 @@ const MENU: Item[] = [
   { label: "Immigration", children: [{ label: "Immigration", href: "/immigration" }, { label: "Small Boats", href: "/small-boat-channel-crossings" }] },
   { label: "Politics", children: [{ label: "Parliament", href: "/parliament-polling-legislation-tracker-page" }, { label: "Your MP and Council", href: "/your-mp" }] },
   { label: "Daily Question", href: "/daily-number" },
-  { label: "Donate", href: "/donate" },
 ];
 const FOOTER: [string, string][] = [
   ["Get the iPhone App", "https://apps.apple.com/gb/app/civic-10ds/id6826836419"],
   ["About Civic 10DS", "/about-civic10ds"], ["Get in Touch", "/get-in-touch"], ["Privacy Policy", "/privacy-policy"],
-  ["Terms and Conditions", "/terms-and-conditions"], ["Keep the facts free: give from £3 a month", "/donate"], ["For Journalists", "/for-journalists"],
+  ["Terms and Conditions", "/terms-and-conditions"], ["For Journalists", "/for-journalists"],
   ["How AI Is Used", "/how-ai-is-used"], ["Corrections", "/corrections"], ["Accessibility", "/accessibility"], ["Glossary", "/glossary"],
 ];
 

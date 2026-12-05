@@ -1,6 +1,1 @@
-{"settings":[
-{"name":"page-title","type":"text","value":"About Civic 10DS"},
-{"name":"page-subtitle","type":"text","value":"Civic 10 Downing Street (Civic 10DS) gives you the official figures about the UK and your council in one place, in plain English, with no political spin. It's independent, free and not a government site."},
-{"name":"contact-link","type":"navigation","value":{"action":"OPEN_PAGE","destination":"/get-in-touch","openIn":"SELF"}},
-{"name":"donate-link","type":"navigation","value":{"openIn":"TAB","action":"OPEN_PAGE","destination":"/donate"}}
-],"dataSources":[]}
+{"settings": [{"name": "page-title", "type": "text", "value": "About Civic 10DS"}, {"name": "page-subtitle", "type": "text", "value": "Civic 10 Downing Street (Civic 10DS) gives you the official figures about the UK and your council in one place, in plain English, with no political spin. It's independent, free and not a government site."}, {"name": "contact-link", "type": "navigation", "value": {"action": "OPEN_PAGE", "destination": "/get-in-touch", "openIn": "SELF"}}], "dataSources": []}
