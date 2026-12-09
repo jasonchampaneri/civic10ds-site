@@ -122,8 +122,8 @@ function formatChange(r: Row): { dir: -1 | 0 | 1; text: string } | null {
   return { dir, text };
 }
 
-const GREEN = "#0B5D3B";
-const BRASS = "#C9A227";
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-signal)";
 
 // ---------- Share a card: a branded image drawn from the same data (design v2), or a link that jumps to the card ----------
 type ShareBar = { label: string; value: number; text: string; hi?: boolean; color?: string };
@@ -285,7 +285,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -863,7 +863,7 @@ function Tile({ r, i }: { r: Row; i: number }) {
   };
 
   const inner = (
-    <div className="flex h-full flex-col gap-[3px] rounded-xl border border-t-[3px] border-t-[#0B5D3B] bg-card px-3 py-[11px] text-card-foreground transition-shadow hover:shadow-md md:gap-1 md:rounded-[14px] md:px-4 md:py-3.5">
+    <div className="flex h-full flex-col gap-[3px] rounded-xl border border-t-[3px] border-t-[var(--c-ink)] bg-card px-3 py-[11px] text-card-foreground transition-shadow hover:shadow-md md:gap-1 md:rounded-[14px] md:px-4 md:py-3.5">
       <p className="min-h-[28px] pr-7 text-[11px] font-semibold normal-case leading-tight tracking-normal md:uppercase text-muted-foreground md:min-h-0 md:text-[11px] md:tracking-[0.06em]">
         {r.label}
       </p>
@@ -891,7 +891,7 @@ function Tile({ r, i }: { r: Row; i: number }) {
         {updated ? <span className="block">Updated {updated}</span> : null}
       </p>
       {stale ? (
-        <p className="mt-1 inline-block self-start rounded-full bg-[#F6EFD9] px-2 py-0.5 text-[10px] font-medium text-[#1F2421]">Update pending</p>
+        <p className="mt-1 inline-block self-start rounded-full bg-[var(--c-raised)] px-2 py-0.5 text-[10px] font-medium text-[var(--c-ink)]">Update pending</p>
       ) : null}
     </div>
   );
@@ -942,12 +942,12 @@ function G7Card({ g }: { g: Record<string, string> }) {
   const spec = (): ShareSpec => ({ id: "g7-growth", title: "G7 economic growth, " + label, topic: "UK vs the world", date: label,
     headline: "The UK economy grew " + g7pct(uk.q) + " in " + label + ", the " + (joint ? "joint " : "") + g7ord(pos) + " fastest in the G7",
     subtitle: "Growth on the previous three months, real GDP, seasonally adjusted. The UK is in gold.",
-    bars: ranking.map((r) => ({ label: G7_SHORT[r.code] || r.code, value: r.q, text: g7pct(r.q), hi: r.code === "GBR", color: r.code === "GBR" ? BRASS : "#A9ADA6" })),
+    bars: ranking.map((r) => ({ label: G7_SHORT[r.code] || r.code, value: r.q, text: g7pct(r.q), hi: r.code === "GBR", color: r.code === "GBR" ? BRASS : "var(--c-comp)" })),
     foot: "Source: OECD Quarterly National Accounts · " + label });
   return (
     <div className="relative">
     <div className="absolute right-2 top-2 z-10" onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}><ShareMenu small align="right" spec={spec} /></div>
-    <a href="/uk-vs-the-world" data-share-id="g7-growth" className="block rounded-xl border border-t-[3px] border-t-[#0B5D3B] bg-card px-4 py-4 text-card-foreground no-underline transition-shadow hover:shadow-md md:rounded-[14px] md:px-5">
+    <a href="/uk-vs-the-world" data-share-id="g7-growth" className="block rounded-xl border border-t-[3px] border-t-[var(--c-ink)] bg-card px-4 py-4 text-card-foreground no-underline transition-shadow hover:shadow-md md:rounded-[14px] md:px-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
         <div className="min-w-0 md:max-w-[46%]">
           <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">UK in the G7 · {label}</p>
@@ -957,14 +957,14 @@ function G7Card({ g }: { g: Record<string, string> }) {
             {hist.length ? "The UK was fastest in " + fastestN + " of the last " + hist.length + " quarters. " : ""}
             {imfRank ? "The IMF forecasts the UK " + (imfJoint ? "joint " : "") + g7ord(imfRank) + " for " + (g["IMF Year"] || "this year") + "." : ""}
           </p>
-          <p className="mt-2.5 text-sm font-semibold text-[#0B5D3B]">See how the G7 compares →</p>
+          <p className="mt-2.5 text-sm font-semibold text-[var(--c-ink)]">See how the G7 compares →</p>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex h-24 items-end gap-1.5 md:h-28 md:gap-2" role="img" aria-label={"Growth on the previous quarter, " + label + ": " + ranking.map((r) => G7_SHORT[r.code] + " " + g7pct(r.q)).join(", ")}>
             {ranking.map((r) => (
               <div key={r.code} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
                 <span className={"text-[10px] tabular-nums md:text-[11px] " + (r.code === "GBR" ? "font-bold text-foreground" : "text-muted-foreground")}>{g7pct(r.q)}</span>
-                <div className="w-full rounded-t-[3px]" style={{ height: Math.max(2, (Math.abs(r.q) / max) * 64) + "px", backgroundColor: r.code === "GBR" ? BRASS : "#A9ADA6" }} />
+                <div className="w-full rounded-t-[3px]" style={{ height: Math.max(2, (Math.abs(r.q) / max) * 64) + "px", backgroundColor: r.code === "GBR" ? BRASS : "var(--c-comp)" }} />
               </div>
             ))}
           </div>
@@ -1133,7 +1133,7 @@ export default function Block() {
             <button
               type="button"
               onClick={() => setAll(!all)}
-              className="hidden h-10 items-center rounded-full border-[1.5px] border-[#0B5D3B] bg-card px-4 text-sm font-semibold text-[#0B5D3B] hover:bg-[#0B5D3B] hover:text-white md:inline-flex"
+              className="hidden h-10 items-center rounded-full border-[1.5px] border-[var(--c-ink)] bg-card px-4 text-sm font-semibold text-[var(--c-ink)] hover:bg-[var(--c-ink)] hover:text-white md:inline-flex"
             >
               {toggleLabel}
             </button>
@@ -1163,7 +1163,7 @@ export default function Block() {
               <button
                 type="button"
                 onClick={() => setAll(!all)}
-                className="h-11 rounded-xl border-[1.5px] border-[#0B5D3B] bg-card text-[15px] font-semibold text-[#0B5D3B] md:hidden"
+                className="h-11 rounded-xl border-[1.5px] border-[var(--c-ink)] bg-card text-[15px] font-semibold text-[var(--c-ink)] md:hidden"
               >
                 {toggleLabel}
               </button>

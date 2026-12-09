@@ -8,7 +8,7 @@ const LINK = "font-medium text-foreground underline underline-offset-2";
 function Brand() {
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium normal-case tracking-normal text-muted-foreground" aria-label="Civic 10DS">
-      <span className="inline-grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold leading-none text-white" style={{ backgroundColor: "#0B5D3B" }} aria-hidden="true">10</span>
+      <span className="inline-grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold leading-none text-white" style={{ backgroundColor: "var(--c-ink)" }} aria-hidden="true">10</span>
       <span aria-hidden="true">civic10ds.co.uk</span>
     </span>
   );
@@ -265,7 +265,7 @@ function Section({ title, intro, children, closed, ids }: { title: string; intro
         </div>
         {closed ? (
           <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border bg-card px-4 text-sm font-semibold shadow-sm hover:bg-muted/40" style={{ color: "#0B5D3B" }}>
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border bg-card px-4 text-sm font-semibold shadow-sm hover:bg-muted/40" style={{ color: "var(--c-ink)" }}>
             {open ? "Hide charts" : "Show charts"}
             <ChevronDown className={"h-4 w-4 transition-transform " + (open ? "rotate-180" : "")} />
           </button>
@@ -314,7 +314,7 @@ function Pill({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 }
 
 /* ---------- justice page ---------- */
-const C = { green: "#0B5D3B", blue: "#0B5D3B", red: "#0B5D3B", yellow: "#0B5D3B", teal: "#0B5D3B", purple: "#0B5D3B", orange: "#0B5D3B", grey: "#A9ADA6", slate: "#0B5D3B", brown: "#0B5D3B", pink: "#0B5D3B", charcoal: "#1F2421", sage: "#5E9479", warn: "#B42318" };
+const C = { green: "var(--c-ink)", blue: "var(--c-ink)", red: "var(--c-ink)", yellow: "var(--c-ink)", teal: "var(--c-ink)", purple: "var(--c-ink)", orange: "var(--c-ink)", grey: "var(--c-comp)", slate: "var(--c-ink)", brown: "var(--c-ink)", pink: "var(--c-ink)", charcoal: "var(--c-ink)", sage: "var(--c-s2)", warn: "var(--c-warn)" };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const pctF = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + nf(1, 1).format(Math.abs(v)) + "%";
@@ -324,16 +324,16 @@ const chg = (now: number | null, before: number | null) => (now !== null && befo
 const tailLabel = (p: string) => { const m = /\bto\s+(.*)$/.exec(p); return m ? "Year to " + m[1] : p; };
 const dKey = (s: string) => { const y = /(\d{4})/.exec(s); const m = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.exec(s); return (y ? parseInt(y[1], 10) : 0) * 12 + (m ? MON.findIndex((x) => x.toLowerCase() === m[1].toLowerCase()) : 0); };
 const isoLabel = (d: string) => { const m = /^(\d{4})-(\d{2})/.exec(d); return m ? MON[parseInt(m[2], 10) - 1] + " " + m[1] : d; };
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const C10_CSS = ".c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-lead .text-muted-foreground{color:#CFE3D8 !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:#fff !important}.c10-lead button{color:#CFE3D8}.c10-lead .bg-card.shadow-lg{color:#1F2421}.c10-lead .bg-card.shadow-lg button{color:#1F2421 !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:#0B5D3B !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:#F1F0EC !important}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const C10_CSS = ".c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "#0B5D3B" }}>
+    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--c-ink)" }}>
       <span className="inline-block h-[3px] w-5 rounded" style={{ background: MINT }} />
       {children}
     </div>
@@ -344,10 +344,10 @@ function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -523,7 +523,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -1335,10 +1335,10 @@ export default function Block() {
           ) : null}
         </Section>
 
-        <a href="/foreign-nationals-and-crime" className="flex items-center gap-4 rounded-[22px] bg-white p-5 md:p-6 no-underline" style={{ border: "1px solid #E7E3D8", color: "#16201B" }}>
+        <a href="/foreign-nationals-and-crime" className="flex items-center gap-4 rounded-[22px] bg-white p-5 md:p-6 no-underline" style={{ border: "1px solid var(--c-raised)", color: "var(--c-ink)" }}>
           <span className="min-w-0 flex-1">
             <span className="block text-[17px] font-extrabold">Foreign Nationals and Crime</span>
-            <span className="block text-sm" style={{ color: "#5C6660" }}>Foreign nationals in prison, cautions and convictions, and offenders returned from the UK, with what the figures do and do not show.</span>
+            <span className="block text-sm" style={{ color: "var(--c-muted)" }}>Foreign nationals in prison, cautions and convictions, and offenders returned from the UK, with what the figures do and do not show.</span>
           </span>
           <span className="text-2xl">›</span>
         </a>

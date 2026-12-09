@@ -115,7 +115,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -326,19 +326,19 @@ function ShareMenu({ spec }: { spec: () => ShareSpec }) {
 }
 
 // ---------- Council tax rises by party in control ----------
-const GREEN = "#0B5D3B";
+const GREEN = "var(--c-ink)";
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const C10_CSS = ".c10-strip .text-muted-foreground{color:#B5D2C4 !important}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const C10_CSS = ".c10-strip .text-muted-foreground{color:var(--c-comp) !important}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 /** Green footer on every card: the 10 mark, the name, and where the figures come from. pad matches the card's own padding. */
 function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React.ReactNode; pad?: "p4" | "p4s" | "p5" | "p5s" | "none"; dark?: boolean; compact?: boolean }) {
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact && children ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -350,7 +350,7 @@ const PARTY_COLOURS: Record<string, string> = {
   "Reform UK": "#12B6CF",
   Green: "#02A95B",
   Other: "#9CA3AF",
-  "No overall control": "#A9ADA6",
+  "No overall control": "var(--c-comp)",
 };
 const SHARE_PARTIES = ["Conservative", "Labour", "Liberal Democrat", "Reform UK", "No overall control"];
 const ds = datasource.define({ ctax: "ctax" });
@@ -406,16 +406,16 @@ export default function Block() {
   }, []);
   return (
     <>
-      <div className="container" style={{ background: "#F7F6F2" }}>
+      <div className="container" style={{ background: "var(--c-bg)" }}>
         <div className="content py-2" id={open ? undefined : MD_ANCHOR || undefined} style={{ scrollMarginTop: 80 }}>
           <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
             className="flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition-colors hover:bg-black/[0.03]"
-            style={{ borderColor: "#E4E2DA", color: "#1F2421" }}>
+            style={{ borderColor: "var(--c-line)", color: "var(--c-ink)" }}>
             <span className="min-w-0">
               <span className="block text-base font-bold">{MD_TITLE}</span>
-              <span className="block text-sm" style={{ color: "#5C6660" }}>{MD_SUB}</span>
+              <span className="block text-sm" style={{ color: "var(--c-muted)" }}>{MD_SUB}</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
               {open ? "Hide" : "Show"}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M6 9l6 6 6-6" /></svg>
             </span>
@@ -485,7 +485,7 @@ function BlockInner() {
       <style>{C10_CSS}</style>
       <div className="content space-y-6">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0B5D3B]">Council tax</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--c-ink)]">Council tax</p>
           <h2 className="mt-1 text-2xl font-bold tracking-tight md:text-3xl">Council Tax Rises by Party in Control, 2026-27</h2>
           <p className="mt-2 text-muted-foreground">
             How much each council raised its own share of Band D council tax, grouped by the party running it when the budget was set. Parties make claims
@@ -526,7 +526,7 @@ function BlockInner() {
                     <tr key={r.party} className="border-b align-top">
                       <td className="py-2.5 pr-2 font-medium">
                         <span className="flex items-center gap-2">
-                          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: PARTY_COLOURS[r.party] || "#A9ADA6" }} />
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: PARTY_COLOURS[r.party] || "var(--c-comp)" }} />
                           {r.party}
                         </span>
                       </td>
@@ -542,7 +542,7 @@ function BlockInner() {
                     </tr>
                   ))}
                   {total ? (
-                    <tr className="bg-[#E6F0EA] align-top font-semibold">
+                    <tr className="bg-[var(--c-raised)] align-top font-semibold">
                       <td className="py-2.5 pl-2 pr-2">All councils in England</td>
                       <td className="py-2.5 pr-2 text-right">
                         <Cell v={total.davg} n={total.dn} />
@@ -570,14 +570,14 @@ function BlockInner() {
                 key={t}
                 type="button"
                 onClick={() => setWeighted(w)}
-                className={`rounded-full border px-3 py-1 font-semibold ${weighted === w ? "border-[#0B5D3B] bg-[#0B5D3B] text-white" : "bg-card text-foreground hover:border-[#0B5D3B]"}`}
+                className={`rounded-full border px-3 py-1 font-semibold ${weighted === w ? "border-[var(--c-ink)] bg-[var(--c-ink)] text-white" : "bg-card text-foreground hover:border-[var(--c-ink)]"}`}
               >
                 {t}
               </button>
             ))}
           </div>
 
-          <div className="mt-5 rounded-xl bg-[#F7F6F2] p-4 text-sm leading-relaxed">
+          <div className="mt-5 rounded-xl bg-[var(--c-bg)] p-4 text-sm leading-relaxed">
             <p className="font-semibold">Why the type of council matters</p>
             <p className="mt-1 text-muted-foreground">
               Without a local referendum, district councils could raise their share by up to 3% (or £5 if that is more). Councils that run social care

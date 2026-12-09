@@ -161,19 +161,19 @@ const PARTIES: { key: string; label: string; color: string }[] = [
 ];
 
 const SERVICES: { key: string; label: string; color: string }[] = [
-  { key: "edu", label: "Education", color: "#0B5D3B" },
-  { key: "asc", label: "Adult social care", color: "#0B5D3B" },
-  { key: "csc", label: "Children's social care", color: "#0B5D3B" },
-  { key: "roads", label: "Roads and transport", color: "#0B5D3B" },
-  { key: "ph", label: "Public health", color: "#0B5D3B" },
-  { key: "housing", label: "Housing", color: "#0B5D3B" },
-  { key: "env", label: "Bins, environment and regulation", color: "#0B5D3B" },
-  { key: "plan", label: "Planning and development", color: "#0B5D3B" },
-  { key: "culture", label: "Culture, parks and leisure", color: "#0B5D3B" },
-  { key: "police", label: "Police", color: "#0B5D3B" },
-  { key: "fire", label: "Fire and rescue", color: "#0B5D3B" },
-  { key: "central", label: "Central and support services", color: "#0B5D3B" },
-  { key: "other", label: "Other services", color: "#0B5D3B" },
+  { key: "edu", label: "Education", color: "var(--c-ink)" },
+  { key: "asc", label: "Adult social care", color: "var(--c-ink)" },
+  { key: "csc", label: "Children's social care", color: "var(--c-ink)" },
+  { key: "roads", label: "Roads and transport", color: "var(--c-ink)" },
+  { key: "ph", label: "Public health", color: "var(--c-ink)" },
+  { key: "housing", label: "Housing", color: "var(--c-ink)" },
+  { key: "env", label: "Bins, environment and regulation", color: "var(--c-ink)" },
+  { key: "plan", label: "Planning and development", color: "var(--c-ink)" },
+  { key: "culture", label: "Culture, parks and leisure", color: "var(--c-ink)" },
+  { key: "police", label: "Police", color: "var(--c-ink)" },
+  { key: "fire", label: "Fire and rescue", color: "var(--c-ink)" },
+  { key: "central", label: "Central and support services", color: "var(--c-ink)" },
+  { key: "other", label: "Other services", color: "var(--c-ink)" },
 ];
 
 const SERVICE_INFO: Record<string, string> = {
@@ -198,16 +198,16 @@ const SRC_JOBS = "https://www.nomisweb.co.uk/";
 const SRC_SCHOOLS = "https://explore-education-statistics.service.gov.uk/";
 const SITE_PATH = "civic10ds.co.uk/councils";
 const nf = (min: number, max: number) => new Intl.NumberFormat("en-GB", { minimumFractionDigits: min, maximumFractionDigits: max });
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const C10_CSS = ".c10-lead .c10-strip{background:#08442B !important}.c10-lead .c10-strip span[style]{color:#0B5D3B !important}.c10-lead .c10-strip a{color:#B5D2C4 !important}.c10-strip .text-muted-foreground{color:#B5D2C4 !important}.c10-strip .text-foreground{color:#fff !important}.c10-strip svg{color:#B5D2C4}.c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const C10_CSS = ".c10-lead .c10-strip{background:var(--c-ink) !important}.c10-lead .c10-strip span[style]{color:var(--c-ink) !important}.c10-lead .c10-strip a{color:var(--c-comp) !important}.c10-strip .text-muted-foreground{color:var(--c-comp) !important}.c10-strip .text-foreground{color:var(--c-card) !important}.c10-strip svg{color:var(--c-comp)}.c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "#0B5D3B" }}>
+    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--c-ink)" }}>
       <span className="inline-block h-[3px] w-5 rounded" style={{ background: MINT }} />
       {children}
     </div>
@@ -218,10 +218,10 @@ function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact && children ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -387,7 +387,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -1364,7 +1364,7 @@ export default function Block() {
 
         {selected && isExample && (
           <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <span className="rounded-full bg-[#E6F0EA] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#0B5D3B]">Example</span>
+            <span className="rounded-full bg-[var(--c-raised)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--c-ink)]">Example</span>
             Below is {selected.name}, to show what you'll see. Use the search box above for your own council.
           </p>
         )}
@@ -1482,7 +1482,7 @@ function CrimeSection({ c, crime, loading }: { c: C; crime: any; loading: boolea
   if (KENT_GAP.includes(c.code) || (crime.rate !== null && crime.rate !== undefined && crime.rate < 5)) {
     return (
       <Section title="Crime and safety" note={"Offences recorded by the police, " + String(crime.period || "").replace(/\bmarch\b/i, "March").replace(/^Year/, "year") + "."}>
-        <div className="flex gap-2 rounded-xl bg-[#FEF3E2] p-3 text-sm text-[#8A4B08]">
+        <div className="flex gap-2 rounded-xl bg-[var(--c-raised)] p-3 text-sm text-[var(--c-signal-text)]">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
           <p>Crime figures for {c.name} are incomplete in this period. Kent Police could not assign about 68,600 recorded crimes to a council area because of an IT problem, so the official tables undercount crime in Maidstone, Medway, Tonbridge and Malling, Tunbridge Wells and Kent as a whole. Across the whole Kent Police area, 154,163 crimes were recorded. We will show figures for {c.name} again when the official tables can be compared.</p>
         </div>
@@ -1556,7 +1556,7 @@ function CrimeSection({ c, crime, loading }: { c: C; crime: any; loading: boolea
       </div>
 
       {hasNote && (
-        <div className="flex gap-2 rounded-xl bg-[#FEF3E2] p-3 text-sm text-[#8A4B08]">
+        <div className="flex gap-2 rounded-xl bg-[var(--c-raised)] p-3 text-sm text-[var(--c-signal-text)]">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
           <p>{crime.note}</p>
         </div>
@@ -1945,7 +1945,7 @@ function BudgetSection({ c }: { c: C }) {
             <li key={s.key} className="py-2">
               <button type="button" onClick={() => setOpen((o) => (o === s.key ? null : s.key))} aria-expanded={isOpen} className="flex w-full items-baseline justify-between gap-3 text-left text-sm">
                 <span className="flex items-center gap-1.5 text-foreground">{s.label}<ChevronDown className={"h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform " + (isOpen ? "rotate-180" : "")} /></span>
-                <span className="tabular-nums font-semibold" style={{ color: Math.abs(sd) < 500 ? undefined : sd > 0 ? "#8A4B08" : GREEN }}>{Math.abs(sd) < 500 ? "As planned" : (sd > 0 ? "+" : "-") + money(Math.abs(sd))}</span>
+                <span className="tabular-nums font-semibold" style={{ color: Math.abs(sd) < 500 ? undefined : sd > 0 ? "var(--c-signal-text)" : GREEN }}>{Math.abs(sd) < 500 ? "As planned" : (sd > 0 ? "+" : "-") + money(Math.abs(sd))}</span>
               </button>
               {isOpen ? (
                 <div className="mt-2 rounded-xl bg-muted/50 p-3 text-sm text-muted-foreground">
@@ -2002,9 +2002,9 @@ function Profile({ c, peers, onClear, crime, crimeLoading, jobs, jobsLoading, sc
   const sumPos = positive.reduce((a, s) => a + (s.v as number), 0) || 1;
 
   const fund = [
-    { label: "Council tax", v: c.fCt, color: "#0B5D3B" },
-    { label: "Business rates kept locally", v: c.fRates, color: "#1F2421" },
-    { label: "Revenue Support Grant", v: c.fRsg, color: "#5E9479" },
+    { label: "Council tax", v: c.fCt, color: "var(--c-ink)" },
+    { label: "Business rates kept locally", v: c.fRates, color: "var(--c-ink)" },
+    { label: "Revenue Support Grant", v: c.fRsg, color: "var(--c-s2)" },
   ].filter((f) => f.v !== null && f.v > 0);
   const fundTotal = fund.reduce((a, f) => a + f.v, 0) || 1;
 
@@ -2328,7 +2328,7 @@ function Profile({ c, peers, onClear, crime, crimeLoading, jobs, jobsLoading, sc
       {hasFin ? (
         <>
           {oldYear && (
-            <div className="flex gap-2 rounded-xl bg-[#FEF3E2] p-3 text-sm text-[#8A4B08]">
+            <div className="flex gap-2 rounded-xl bg-[var(--c-raised)] p-3 text-sm text-[var(--c-signal-text)]">
               <Info className="mt-0.5 h-4 w-4 shrink-0" />
               <p>
                 This council has not yet published its 2025-26 accounts, so spending figures are for {c.finYear}, the latest available.
@@ -2493,7 +2493,7 @@ function Profile({ c, peers, onClear, crime, crimeLoading, jobs, jobsLoading, sc
                         <div className="flex justify-between gap-3 py-2">
                           <dt className="text-muted-foreground">
                             Average for all {peers.riseN} {peers.riseLabel} in England{" "}
-                            <a href="#council-tax-by-party" onClick={(e) => { const el = (() => { let f: any = null; const walk = (r: any) => { r.querySelectorAll("*").forEach((x: any) => { if (x.shadowRoot) walk(x.shadowRoot); if (!f && x.id === "council-tax-by-party") f = x; }); }; walk(document); return f; })(); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); } }} className="whitespace-nowrap font-medium text-[#0B5D3B] underline underline-offset-2">See rises by party</a>
+                            <a href="#council-tax-by-party" onClick={(e) => { const el = (() => { let f: any = null; const walk = (r: any) => { r.querySelectorAll("*").forEach((x: any) => { if (x.shadowRoot) walk(x.shadowRoot); if (!f && x.id === "council-tax-by-party") f = x; }); }; walk(document); return f; })(); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); } }} className="whitespace-nowrap font-medium text-[var(--c-ink)] underline underline-offset-2">See rises by party</a>
                           </dt>
                           <dd className="tabular-nums text-foreground">{(peers.riseAvg > 0 ? "+" : "") + peers.riseAvg.toFixed(1)}%</dd>
                         </div>
@@ -2530,7 +2530,7 @@ function Profile({ c, peers, onClear, crime, crimeLoading, jobs, jobsLoading, sc
           </Section>
         </>
       ) : (
-        <div className="flex gap-2 rounded-xl bg-[#FEF3E2] p-3 text-sm text-[#8A4B08]">
+        <div className="flex gap-2 rounded-xl bg-[var(--c-raised)] p-3 text-sm text-[var(--c-signal-text)]">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
             This council has not yet published accounts in the Government's dataset, so its spending and funding are not shown. The council tax, party and MP details above are complete.

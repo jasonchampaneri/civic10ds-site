@@ -32,9 +32,9 @@ const PARTY_HEX: Record<string, string> = {
   "Reform UK": "#06b6d4",
   "Liberal Democrat": "#f59e0b",
   "Green Party": "#16a34a",
-  SNP: "#facc15",
-  "Scottish National Party": "#facc15",
-  Others: "#94a3b8",
+  SNP: "var(--c-signal)",
+  "Scottish National Party": "var(--c-signal)",
+  Others: "var(--c-muted)",
 };
 
 function num(v: unknown): number | null {
@@ -61,16 +61,16 @@ const POLLS_URL = "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Un
 const VOTES_URL = "https://votes.parliament.uk/votes/commons";
 const MEMBERS_URL = "https://members.parliament.uk/";
 const SRCLINK = "underline underline-offset-2 hover:text-foreground";
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const C10_CSS = ".c10-lead .c10-strip{background:#08442B !important}.c10-lead .c10-strip span[style]{color:#0B5D3B !important}.c10-lead .c10-strip a{color:#B5D2C4 !important}.c10-strip .text-muted-foreground{color:#B5D2C4 !important}.c10-strip .text-foreground{color:#fff !important}.c10-strip svg{color:#B5D2C4}.c10-lead [style*=\"color\"],.c10-lead [class*=\"text-red\"],.c10-lead [class*=\"text-emerald\"],.c10-lead [class*=\"text-green\"],.c10-lead [class*=\"text-amber\"]{color:#fff !important}.c10-lead [class*=\"bg-muted\"]{background:rgba(255,255,255,0.18) !important}.c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-lead .text-muted-foreground{color:#CFE3D8 !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:#fff !important}.c10-lead button{color:#CFE3D8}.c10-lead .bg-card.shadow-lg{color:#1F2421}.c10-lead .bg-card.shadow-lg button{color:#1F2421 !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:#0B5D3B !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:#F1F0EC !important}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const C10_CSS = ".c10-lead .c10-strip{background:var(--c-ink) !important}.c10-lead .c10-strip span[style]{color:var(--c-ink) !important}.c10-lead .c10-strip a{color:var(--c-comp) !important}.c10-strip .text-muted-foreground{color:var(--c-comp) !important}.c10-strip .text-foreground{color:var(--c-card) !important}.c10-strip svg{color:var(--c-comp)}.c10-lead [style*=\"color\"],.c10-lead [class*=\"text-red\"],.c10-lead [class*=\"text-emerald\"],.c10-lead [class*=\"text-green\"],.c10-lead [class*=\"text-amber\"]{color:var(--c-card) !important}.c10-lead [class*=\"bg-muted\"]{background:var(--c-on-ink-18) !important}.c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "#0B5D3B" }}>
+    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--c-ink)" }}>
       <span className="inline-block h-[3px] w-5 rounded" style={{ background: MINT }} />
       {children}
     </div>
@@ -81,10 +81,10 @@ function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact && children ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -257,7 +257,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -729,12 +729,12 @@ function PollTrend({ rows }: { rows: TrendRow[] }) {
       <svg width={w} height={H} role="img" aria-label="Polling average for each party, day by day">
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={padL} x2={w - padR} y1={sy(v)} y2={sy(v)} stroke="#E6E4DD" strokeDasharray={v === 0 ? undefined : "3 4"} />
-            <text x={padL - 6} y={sy(v) + 4} textAnchor="end" fontSize="11" fill="#6B6F6A">{v}%</text>
+            <line x1={padL} x2={w - padR} y1={sy(v)} y2={sy(v)} stroke="var(--c-line)" strokeDasharray={v === 0 ? undefined : "3 4"} />
+            <text x={padL - 6} y={sy(v) + 4} textAnchor="end" fontSize="11" fill="var(--c-muted)">{v}%</text>
           </g>
         ))}
         {xt.map((x) => (
-          <text key={x.t} x={sx(x.t)} y={H - 6} textAnchor="middle" fontSize="11" fill="#6B6F6A">{x.label}</text>
+          <text key={x.t} x={sx(x.t)} y={H - 6} textAnchor="middle" fontSize="11" fill="var(--c-muted)">{x.label}</text>
         ))}
         {TREND_PARTIES.map((p) => (
           <polyline key={p.k} fill="none" stroke={PARTY_HEX[p.name]} strokeWidth={2.2} strokeLinejoin="round" strokeLinecap="round"
@@ -746,8 +746,8 @@ function PollTrend({ rows }: { rows: TrendRow[] }) {
             {narrow ? e.v.toFixed(0) + "%" : e.p.name.replace("Liberal Democrat", "Lib Dem").replace("Green Party", "Green") + " " + e.v.toFixed(1)}
           </text>
         ))}
-        {hv && <line x1={sx(hv.d.getTime())} x2={sx(hv.d.getTime())} y1={padT} y2={H - padB} stroke="#1F2421" strokeOpacity={0.35} />}
-        {hv && TREND_PARTIES.map((p) => <circle key={p.k} cx={sx(hv.d.getTime())} cy={sy(hv[p.k])} r={4} fill="#fff" stroke={PARTY_HEX[p.name]} strokeWidth={2} />)}
+        {hv && <line x1={sx(hv.d.getTime())} x2={sx(hv.d.getTime())} y1={padT} y2={H - padB} stroke="var(--c-ink)" strokeOpacity={0.35} />}
+        {hv && TREND_PARTIES.map((p) => <circle key={p.k} cx={sx(hv.d.getTime())} cy={sy(hv[p.k])} r={4} fill="var(--c-card)" stroke={PARTY_HEX[p.name]} strokeWidth={2} />)}
       </svg>
       {hv && (
         <div className="pointer-events-none absolute top-1 rounded-xl border bg-card px-3 py-2 text-xs shadow-md"
@@ -1090,7 +1090,7 @@ export default function Block() {
     date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
     headline: lead !== null ? `${ranked[0].party} lead ${secondName} by ${lead.toFixed(1)} points` : undefined,
     subtitle: "Average of each pollster's latest poll. Change against a week ago in brackets" + (polls.length > POLL_N ? ". " + POLL_N + " of " + polls.length + " shown" : ""),
-    bars: polls.slice(0, POLL_N).map((p) => ({ label: p.party, value: p.share, text: p.share.toFixed(1) + "%" + (p.change === null ? "" : p.change === 0 ? " (no change)" : " (" + (p.change > 0 ? "+" : "-") + Math.abs(p.change).toFixed(1) + ")"), color: PARTY_HEX[p.party] ?? "#94a3b8" })),
+    bars: polls.slice(0, POLL_N).map((p) => ({ label: p.party, value: p.share, text: p.share.toFixed(1) + "%" + (p.change === null ? "" : p.change === 0 ? " (no change)" : " (" + (p.change > 0 ? "+" : "-") + Math.abs(p.change).toFixed(1) + ")"), color: PARTY_HEX[p.party] ?? "var(--c-muted)" })),
     foot: "Source: Published opinion polls · as compiled in Wikipedia's UK opinion polling table",
   });
 
@@ -1134,7 +1134,7 @@ export default function Block() {
                 <div className="mb-2"><CardHead title="Westminster voting intention, polling average" share={specPolls} /></div>
                 {(updatedOn || newestPoll) && (
                   <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                    {updatedOn && <span className="rounded-full bg-[#E6F0EA] px-2.5 py-0.5 font-semibold text-[#0B5D3B]">Updated {updatedOn}</span>}
+                    {updatedOn && <span className="rounded-full bg-[var(--c-raised)] px-2.5 py-0.5 font-semibold text-[var(--c-ink)]">Updated {updatedOn}</span>}
                     {newestPoll && <span>Newest poll: {newestPoll}</span>}
                   </p>
                 )}
@@ -1176,7 +1176,7 @@ export default function Block() {
                     <div className="flex gap-1 rounded-full bg-muted p-1">
                       {([["3m", "3 months"], ["1y", "1 year"], ["all", "Since 2024"]] as const).map(([k, label]) => (
                         <button key={k} onClick={() => setRange(k)}
-                          className={"rounded-full px-3 py-1 text-xs font-semibold " + (range === k ? "bg-[#0B5D3B] text-white" : "text-muted-foreground hover:text-foreground")}>
+                          className={"rounded-full px-3 py-1 text-xs font-semibold " + (range === k ? "bg-[var(--c-ink)] text-white" : "text-muted-foreground hover:text-foreground")}>
                           {label}
                         </button>
                       ))}
@@ -1320,8 +1320,8 @@ export default function Block() {
                         </span>
                         <div className="hidden md:block">
                           <div className="flex h-2.5 overflow-hidden rounded-full bg-muted">
-                            <div className="bg-[#0B5D3B]" style={{ width: (v.ayes / tot) * 100 + "%" }} />
-                            <div className="bg-[#A9ADA6]" style={{ width: (v.noes / tot) * 100 + "%" }} />
+                            <div className="bg-[var(--c-ink)]" style={{ width: (v.ayes / tot) * 100 + "%" }} />
+                            <div className="bg-[var(--c-comp)]" style={{ width: (v.noes / tot) * 100 + "%" }} />
                           </div>
                           <div className="mt-1 flex justify-between text-[11px] tabular-nums text-muted-foreground">
                             <span>{v.ayes} Aye</span>
@@ -1329,7 +1329,7 @@ export default function Block() {
                           </div>
                         </div>
                         <span className="flex items-center justify-end gap-1.5 md:justify-start">
-                        <span className={"w-fit rounded-full px-2.5 py-0.5 text-xs font-medium " + (passed ? "bg-[#E6F0EA] text-[#0B5D3B] dark:bg-[#0B5D3B]/30 dark:text-[#B5D2C4]" : "bg-[#EEECE6] text-[#1F2421] dark:bg-[#A9ADA6]/20 dark:text-[#EEECE6]")}>
+                        <span className={"w-fit rounded-full px-2.5 py-0.5 text-xs font-medium " + (passed ? "bg-[var(--c-raised)] text-[var(--c-ink)] dark:bg-[var(--c-ink)]/30 dark:text-[var(--c-comp)]" : "bg-[var(--c-raised)] text-[var(--c-ink)] dark:bg-[var(--c-comp)]/20 dark:text-[var(--c-raised)]")}>
                           {passed ? "Agreed" : v.ayes === v.noes ? "Tied" : "Rejected"}
                         </span>
                         <ChevronDown className={"h-4 w-4 shrink-0 text-muted-foreground transition-transform " + (openVote === v.link + i ? "rotate-180" : "")} />
@@ -1415,7 +1415,7 @@ export default function Block() {
                           <span className={"inline-block h-2.5 w-2.5 rounded-full " + partyBg(b.party)} />
                           <span className="truncate">{b.party}</span>
                         </span>
-                        <span className={"w-fit justify-self-end whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium md:justify-self-start " + (gain ? "bg-[#E6F0EA] text-[#0B5D3B] dark:bg-[#7DB596]/20 dark:text-[#7DB596]" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300")}>
+                        <span className={"w-fit justify-self-end whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium md:justify-self-start " + (gain ? "bg-[var(--c-raised)] text-[var(--c-ink)] dark:bg-[var(--c-s3)]/20 dark:text-[var(--c-s3)]" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300")}>
                           {gain ? "Gain from " + short(b.prev) : "Held by " + short(b.prev || b.party)}
                         </span>
                       </li>

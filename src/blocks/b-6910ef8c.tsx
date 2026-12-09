@@ -19,7 +19,7 @@ const pisaSelect = q.select({
 const nf = (min: number, max: number) => new Intl.NumberFormat("en-GB", { minimumFractionDigits: min, maximumFractionDigits: max });
 const fmt = (v: number) => nf(0, 0).format(v);
 
-const PAL = ["#0B5D3B"];
+const PAL = ["var(--c-ink)"];
 const colFor = (s: string) => {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
@@ -28,16 +28,16 @@ const colFor = (s: string) => {
 const topBar = (c: string) => ({ borderTop: "4px solid " + c });
 const A8_LABEL = "Attainment 8 for disadvantaged and other pupils";
 const SEN_LABEL = "Share of pupils with SEN support and EHC plans";
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const C10_CSS = ".c10-lead .c10-strip{background:#08442B !important}.c10-lead .c10-strip span[style]{color:#0B5D3B !important}.c10-lead .c10-strip a{color:#B5D2C4 !important}.c10-strip .text-muted-foreground{color:#B5D2C4 !important}.c10-strip .text-foreground{color:#fff !important}.c10-strip svg{color:#B5D2C4}.c10-lead [style*=\"color\"],.c10-lead [class*=\"text-red\"],.c10-lead [class*=\"text-emerald\"],.c10-lead [class*=\"text-green\"],.c10-lead [class*=\"text-amber\"]{color:#fff !important}.c10-lead [class*=\"bg-muted\"]{background:rgba(255,255,255,0.18) !important}.c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-lead .text-muted-foreground{color:#CFE3D8 !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:#fff !important}.c10-lead button{color:#CFE3D8}.c10-lead .bg-card.shadow-lg{color:#1F2421}.c10-lead .bg-card.shadow-lg button{color:#1F2421 !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:#0B5D3B !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:#F1F0EC !important}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const C10_CSS = ".c10-lead .c10-strip{background:var(--c-ink) !important}.c10-lead .c10-strip span[style]{color:var(--c-ink) !important}.c10-lead .c10-strip a{color:var(--c-comp) !important}.c10-strip .text-muted-foreground{color:var(--c-comp) !important}.c10-strip .text-foreground{color:var(--c-card) !important}.c10-strip svg{color:var(--c-comp)}.c10-lead [style*=\"color\"],.c10-lead [class*=\"text-red\"],.c10-lead [class*=\"text-emerald\"],.c10-lead [class*=\"text-green\"],.c10-lead [class*=\"text-amber\"]{color:var(--c-card) !important}.c10-lead [class*=\"bg-muted\"]{background:var(--c-on-ink-18) !important}.c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "#0B5D3B" }}>
+    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--c-ink)" }}>
       <span className="inline-block h-[3px] w-5 rounded" style={{ background: MINT }} />
       {children}
     </div>
@@ -48,10 +48,10 @@ function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact && children ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -227,7 +227,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -762,7 +762,7 @@ function seriesLines(series: Ser[], fmtV: (v: number) => string, legend: boolean
   const out: ShareLine[] = [];
   series.forEach((s) => {
     if (!s.pts.length) return;
-    const col = s.muted ? "#A9ADA6" : GREEN;
+    const col = s.muted ? "var(--c-comp)" : GREEN;
     const segs: TP[][] = [];
     s.pts.forEach((p, i) => {
       if (i === 0 || p.x - s.pts[i - 1].x > 1.5) segs.push([p]);
@@ -900,7 +900,7 @@ const LINK = "font-medium text-foreground underline underline-offset-2";
 function Brand() {
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium normal-case tracking-normal text-muted-foreground" aria-label="Civic 10DS">
-      <span className="inline-grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold leading-none text-white" style={{ backgroundColor: "#0B5D3B" }} aria-hidden="true">10</span>
+      <span className="inline-grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold leading-none text-white" style={{ backgroundColor: "var(--c-ink)" }} aria-hidden="true">10</span>
       <span aria-hidden="true">civic10ds.co.uk</span>
     </span>
   );
@@ -1106,7 +1106,7 @@ function PisaRow({ p, lo, hi }: { p: P; lo: number; hi: number }) {
       <div className="relative h-10">
         <div className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-muted" />
         <div className="absolute top-1/2 h-4 w-0.5 -translate-y-1/2 bg-muted-foreground" style={{ left: pos(p.oecd) + "%" }} title={"OECD average " + p.oecd} />
-        <div className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full ring-4 ring-background" style={{ backgroundColor: "#7DB596", left: pos(p.score) + "%" }} title={"England " + p.score} />
+        <div className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full ring-4 ring-background" style={{ backgroundColor: "var(--c-s3)", left: pos(p.score) + "%" }} title={"England " + p.score} />
         <span className="absolute top-0 -translate-x-1/2 text-[11px] font-semibold tabular-nums" style={{ left: pos(p.score) + "%" }}>{p.score}</span>
         <span className="absolute bottom-0 -translate-x-1/2 text-[11px] tabular-nums text-muted-foreground" style={{ left: pos(p.oecd) + "%" }}>{p.oecd}</span>
       </div>
@@ -1311,7 +1311,7 @@ export default function Block() {
                 {schools && <StatCard k={schools} />}
                 {fsm && <StatCard k={fsm} />}
                 {cPri && cSec && (
-                  <div data-share-id="class-size" className="flex h-full flex-col justify-between rounded-[22px] border border-t-4 bg-card p-5 text-card-foreground shadow-sm" style={{ borderTopColor: "#0B5D3B" }}>
+                  <div data-share-id="class-size" className="flex h-full flex-col justify-between rounded-[22px] border border-t-4 bg-card p-5 text-card-foreground shadow-sm" style={{ borderTopColor: "var(--c-ink)" }}>
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <p className="min-w-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Average class size</p>
@@ -1449,11 +1449,11 @@ export default function Block() {
 
             {pisa.length > 0 && (
               <Section title="How England Compares Internationally" intro="PISA tests 15-year-olds in reading, maths and science across the world, every three years. England's scores in PISA 2025, against the average for OECD countries.">
-                <div className="flex flex-col space-y-6 rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm md:p-6" style={topBar("#0B5D3B")}>
+                <div className="flex flex-col space-y-6 rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm md:p-6" style={topBar("var(--c-ink)")}>
                   <CardHead title="England vs OECD average, PISA 2025" id="pisa" share={specPisa} />
                   {pisa.map((p) => <PisaRow key={p.subject} p={p} lo={pLo} hi={pHi} />)}
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t pt-3 text-[11px] text-muted-foreground">
-                    <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full" style={{ backgroundColor: "#7DB596" }} />England</span>
+                    <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full" style={{ backgroundColor: "var(--c-s3)" }} />England</span>
                     <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-0.5 bg-muted-foreground" />OECD average</span>
                     <span>Scale {pLo} to {pHi}</span>
                   </div>

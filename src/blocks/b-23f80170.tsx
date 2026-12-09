@@ -98,9 +98,9 @@ function AnswerCard({ item, onClose }: { item: Q; onClose: () => void }) {
     } catch (e) {}
   };
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#0B5D3B]/25 bg-[#FBF8F1] shadow-sm" aria-live="polite">
+    <div className="overflow-hidden rounded-2xl border border-[var(--c-ink)]/25 bg-[var(--c-card)] shadow-sm" aria-live="polite">
       <div className="flex items-start justify-between gap-3 px-4 pt-4 md:px-5">
-        <p className="flex items-start gap-2 text-[15px] font-semibold text-[#0B5D3B]">
+        <p className="flex items-start gap-2 text-[15px] font-semibold text-[var(--c-ink)]">
           <MessageCircleQuestion className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{item.q}</span>
         </p>
@@ -108,15 +108,15 @@ function AnswerCard({ item, onClose }: { item: Q; onClose: () => void }) {
           <X className="h-4 w-4" />
         </button>
       </div>
-      <p className="px-4 pb-3 pt-2 text-[19px] font-bold leading-snug text-[#1F2421] md:px-5 md:text-[22px]">{item.a}</p>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E9E4D6] bg-white/60 px-4 py-2.5 md:px-5">
+      <p className="px-4 pb-3 pt-2 text-[19px] font-bold leading-snug text-[var(--c-ink)] md:px-5 md:text-[22px]">{item.a}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--c-raised)] bg-white/60 px-4 py-2.5 md:px-5">
         <span className="text-xs text-muted-foreground">{item.source ? "Source: " + item.source : "Civic 10DS"}</span>
         <span className="flex items-center gap-2">
-          <button type="button" onClick={copy} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#D9D6CE] bg-white px-3 text-[13px] font-semibold text-[#1F2421] hover:border-[#0B5D3B]">
-            {copied ? <Check className="h-3.5 w-3.5 text-[#0B5D3B]" /> : <Link2 className="h-3.5 w-3.5" />}
+          <button type="button" onClick={copy} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--c-line)] bg-white px-3 text-[13px] font-semibold text-[var(--c-ink)] hover:border-[var(--c-ink)]">
+            {copied ? <Check className="h-3.5 w-3.5 text-[var(--c-ink)]" /> : <Link2 className="h-3.5 w-3.5" />}
             {copied ? "Copied" : "Share"}
           </button>
-          <a href={item.path} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#0B5D3B] px-3.5 text-[13px] font-semibold text-white no-underline hover:bg-[#08442B]">
+          <a href={item.path} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--c-ink)] px-3.5 text-[13px] font-semibold text-white no-underline hover:bg-[var(--c-ink)]">
             See the full picture
             <ArrowRight className="h-3.5 w-3.5" />
           </a>
@@ -308,7 +308,7 @@ export default function Block() {
       <span className={"flex gap-3 text-sm " + (oneLine ? "items-center" : "items-baseline")}>
         <span className="shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-muted-foreground">{r.date}</span>
         <span className={"min-w-0 flex-1 text-foreground " + (oneLine ? "truncate" : "")}>{r.text}</span>
-        {r.link ? <ArrowRight className="h-3.5 w-3.5 shrink-0 self-center text-[#0B5D3B]" /> : null}
+        {r.link ? <ArrowRight className="h-3.5 w-3.5 shrink-0 self-center text-[var(--c-ink)]" /> : null}
       </span>
     );
     return r.link ? (
@@ -329,10 +329,10 @@ export default function Block() {
             <h1 className="text-[28px] font-extrabold leading-[1.1] tracking-tight text-foreground md:text-[44px] md:leading-[1.08]">{heading}</h1>
             <p className="text-[15px] text-muted-foreground md:hidden">{introShort}</p>
             <p className="hidden text-lg text-muted-foreground md:block">{intro}</p>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-[#0B5D3B]">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-[var(--c-ink)]">
               <span>{statusLine}</span>
               {whyText ? (
-                <a href="/about-civic10ds#why" className="inline-flex items-center gap-1 text-[#1F2421] underline underline-offset-4 hover:text-[#0B5D3B]">
+                <a href="/about-civic10ds#why" className="inline-flex items-center gap-1 text-[var(--c-ink)] underline underline-offset-4 hover:text-[var(--c-ink)]">
                   {whyText}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
@@ -356,7 +356,7 @@ export default function Block() {
                 onChange={(e) => { setText(e.target.value); if (e.target.value) setOpen(null); }}
                 placeholder={placeholder}
                 aria-label="Ask a question or search Civic 10DS"
-                className="h-[50px] w-full min-w-0 rounded-2xl border-2 border-[#0B5D3B] bg-card pl-12 pr-12 text-base outline-none focus:ring-2 focus:ring-[#0B5D3B]/30 md:h-14"
+                className="h-[50px] w-full min-w-0 rounded-2xl border-2 border-[var(--c-ink)] bg-card pl-12 pr-12 text-base outline-none focus:ring-2 focus:ring-[var(--c-ink)]/30 md:h-14"
               />
               {text && (
                 <button type="button" aria-label="Clear search" onClick={() => setText("")} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-2 text-muted-foreground hover:text-foreground">
@@ -370,15 +370,15 @@ export default function Block() {
             {searching && (
               <div className="overflow-hidden rounded-2xl border bg-card shadow-sm" aria-live="polite">
                 {asked.length > 0 && (
-                  <ul className="border-b bg-[#FBF8F1]">
+                  <ul className="border-b bg-[var(--c-card)]">
                     {asked.map((x) => (
-                      <li key={x.id} className="border-b border-[#E9E4D6] last:border-0">
+                      <li key={x.id} className="border-b border-[var(--c-raised)] last:border-0">
                         <button type="button" onClick={() => pick(x)} className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left hover:bg-[#F3EEDF]">
                           <span className="flex min-w-0 items-start gap-2">
-                            <MessageCircleQuestion className="mt-0.5 h-4 w-4 shrink-0 text-[#0B5D3B]" />
+                            <MessageCircleQuestion className="mt-0.5 h-4 w-4 shrink-0 text-[var(--c-ink)]" />
                             <span className="font-semibold text-foreground">{x.q}</span>
                           </span>
-                          <span className="shrink-0 text-xs font-semibold text-[#0B5D3B]">Answer</span>
+                          <span className="shrink-0 text-xs font-semibold text-[var(--c-ink)]">Answer</span>
                         </button>
                       </li>
                     ))}
@@ -397,7 +397,7 @@ export default function Block() {
                             <span className="block font-semibold text-foreground">{p.title}</span>
                             <span className="mt-0.5 block text-sm text-muted-foreground">{p.desc}</span>
                           </span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[#0B5D3B]" />
+                          <ArrowRight className="h-4 w-4 shrink-0 text-[var(--c-ink)]" />
                         </a>
                       </li>
                     ))}
@@ -413,7 +413,7 @@ export default function Block() {
                 <div className="grid grid-cols-2 gap-2 md:hidden">
                   <a
                     href="/your-mp"
-                    className="flex h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#0B5D3B] text-[15px] font-semibold text-white no-underline hover:bg-[#08442B]"
+                    className="flex h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[var(--c-ink)] text-[15px] font-semibold text-white no-underline hover:bg-[var(--c-ink)]"
                   >
                     Find Your MP
                     <ArrowRight className="h-4 w-4" />
@@ -421,7 +421,7 @@ export default function Block() {
                   {councilText && (
                     <a
                       href={councilUrl}
-                      className="flex h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#0B5D3B] text-[15px] font-semibold text-[#0B5D3B] no-underline hover:bg-[#0B5D3B]/5"
+                      className="flex h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[var(--c-ink)] text-[15px] font-semibold text-[var(--c-ink)] no-underline hover:bg-[var(--c-ink)]/5"
                     >
                       {councilText}
                       <ArrowRight className="h-4 w-4" />
@@ -429,9 +429,9 @@ export default function Block() {
                   )}
                   <a
                     href={APP_URL}
-                    className="col-span-2 flex h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#D9D6CE] bg-card text-[14px] font-semibold text-[#1F2421] no-underline hover:border-[#0B5D3B]"
+                    className="col-span-2 flex h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[var(--c-line)] bg-card text-[14px] font-semibold text-[var(--c-ink)] no-underline hover:border-[var(--c-ink)]"
                   >
-                    <Smartphone className="h-4 w-4 text-[#0B5D3B]" />
+                    <Smartphone className="h-4 w-4 text-[var(--c-ink)]" />
                     Get the Free iPhone App
                   </a>
                 </div>
@@ -449,7 +449,7 @@ export default function Block() {
                           aria-pressed={!!open && open.id === x.id}
                           className={
                             "inline-flex h-9 flex-none items-center gap-1.5 rounded-full border px-3.5 text-sm " +
-                            (open && open.id === x.id ? "border-[#0B5D3B] bg-[#0B5D3B] text-white" : "border-[#D9D6CE] bg-card text-foreground hover:border-[#0B5D3B]")
+                            (open && open.id === x.id ? "border-[var(--c-ink)] bg-[var(--c-ink)] text-white" : "border-[var(--c-line)] bg-card text-foreground hover:border-[var(--c-ink)]")
                           }
                         >
                           {x.q}
@@ -460,23 +460,23 @@ export default function Block() {
                 ) : null}
 
                 <div className="hidden flex-wrap gap-2 md:flex">
-                  <a href="/your-mp" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0B5D3B] px-3.5 text-sm font-semibold text-white no-underline hover:bg-[#08442B]">
+                  <a href="/your-mp" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--c-ink)] px-3.5 text-sm font-semibold text-white no-underline hover:bg-[var(--c-ink)]">
                     Find Your MP
                     <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                   {councilText && (
-                    <a href={councilUrl} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0B5D3B] px-3.5 text-sm font-semibold text-white no-underline hover:bg-[#08442B]">
+                    <a href={councilUrl} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--c-ink)] px-3.5 text-sm font-semibold text-white no-underline hover:bg-[var(--c-ink)]">
                       {councilText}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                   )}
-                  <a href={APP_URL} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#0B5D3B] bg-card px-3.5 text-sm font-semibold text-[#0B5D3B] no-underline hover:bg-[#0B5D3B]/5">
+                  <a href={APP_URL} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--c-ink)] bg-card px-3.5 text-sm font-semibold text-[var(--c-ink)] no-underline hover:bg-[var(--c-ink)]/5">
                     <Smartphone className="h-3.5 w-3.5" />
                     Get the iPhone App
                   </a>
                   {examples.length === 0 &&
                     chips.map((c: string) => (
-                      <button key={c} type="button" onClick={() => setText(c)} className="inline-flex h-9 items-center rounded-full border border-[#D9D6CE] bg-card px-3.5 text-sm text-foreground hover:border-[#0B5D3B]">
+                      <button key={c} type="button" onClick={() => setText(c)} className="inline-flex h-9 items-center rounded-full border border-[var(--c-line)] bg-card px-3.5 text-sm text-foreground hover:border-[var(--c-ink)]">
                         {c}
                       </button>
                     ))}
@@ -491,7 +491,7 @@ export default function Block() {
                   key={j.id}
                   href={"#" + j.id}
                   onClick={(e) => jump(e, j.id)}
-                  className="inline-flex h-9 flex-none items-center rounded-full border border-[#D9D6CE] bg-card px-3.5 text-[13px] font-semibold text-foreground no-underline"
+                  className="inline-flex h-9 flex-none items-center rounded-full border border-[var(--c-line)] bg-card px-3.5 text-[13px] font-semibold text-foreground no-underline"
                 >
                   {j.id === "world" ? "UK vs world" : j.label}
                 </a>
@@ -508,11 +508,11 @@ export default function Block() {
             {/* next official release, phone: one line */}
             {coming[0] && (
               <a href="/coming-up" className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 text-sm no-underline md:hidden">
-                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0B5D3B]">Next</span>
+                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--c-ink)]">Next</span>
                 <span className="min-w-0 flex-1 truncate text-foreground">
                   {coming[0].day}{coming[0].time ? " " + coming[0].time : ""} · {coming[0].topic}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#0B5D3B]" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--c-ink)]" />
               </a>
             )}
           </div>
@@ -535,7 +535,7 @@ export default function Block() {
               <div className="flex flex-col gap-2 border-t pt-3">
                 <p className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                   <span>Coming up</span>
-                  <a href="/coming-up" className="normal-case tracking-normal text-[#0B5D3B] underline underline-offset-2">See all</a>
+                  <a href="/coming-up" className="normal-case tracking-normal text-[var(--c-ink)] underline underline-offset-2">See all</a>
                 </p>
                 {coming.map((c, i) => (
                   <a key={i} href={c.link || "/coming-up"} className="flex items-baseline gap-3 text-sm no-underline hover:opacity-80">
@@ -549,7 +549,7 @@ export default function Block() {
             )}
             {audit && (
               <div className="mt-auto flex items-start gap-2 border-t pt-3 text-xs text-muted-foreground">
-                <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-[#0B5D3B]" />
+                <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-[var(--c-ink)]" />
                 <p>
                   Accuracy audit last completed {audit.label}
                   {audit.pages ? " · " + audit.pages + " pages checked" : ""}
@@ -568,7 +568,7 @@ export default function Block() {
                 key={j.id}
                 href={"#" + j.id}
                 onClick={(e) => jump(e, j.id)}
-                className="inline-flex h-[34px] items-center rounded-full px-4 text-[13px] font-semibold text-foreground no-underline hover:bg-[#EEECE6]"
+                className="inline-flex h-[34px] items-center rounded-full px-4 text-[13px] font-semibold text-foreground no-underline hover:bg-[var(--c-raised)]"
               >
                 {j.label}
               </a>

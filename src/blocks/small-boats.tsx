@@ -71,14 +71,14 @@ const utcDay = (t: number) => { const d = new Date(t); return new Date(d.getUTCF
 type Week = { d: Date; n: number; boats: number | null; prevented?: number | null };
 type Day = { d: Date; n: number; boats: number | null };
 
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 const topBar = (c: string) => ({ borderTop: "4px solid " + c });
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const LEAD_CSS = ".c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-lead .text-muted-foreground{color:#CFE3D8 !important}.c10-lead .text-foreground{color:#fff !important}.c10-lead button{color:#CFE3D8}.c10-lead .bg-card.shadow-lg{color:#1F2421}.c10-lead .bg-card.shadow-lg button{color:#1F2421 !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:#0B5D3B !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:#F1F0EC !important}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const LEAD_CSS = ".c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: GREEN }}>
@@ -92,10 +92,10 @@ function BrandStrip({ source, pad = "p5", dark }: { source?: string; pad?: "p4" 
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : GREEN }}>
+      <div className={"flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : GREEN }}>
         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: GREEN }}>10</span>
         {pad === "p4" ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {source ? <span className={(pad === "p4" ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{source}</span> : null}
+        {source ? <span className={(pad === "p4" ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{source}</span> : null}
       </div>
     </div>
   );
@@ -269,7 +269,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -836,7 +836,7 @@ function LineChart({ thisYear, lastYear, yearNow, compareYear, compareTotal }: {
         </text>
       ))}
       <path d={path(lastYear)} fill="none" stroke="currentColor" className="text-muted-foreground" strokeWidth={2.5} strokeDasharray="6 5" strokeLinejoin="round" />
-      <path d={path(thisYear)} fill="none" stroke="#0B5D3B" strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={path(thisYear)} fill="none" stroke="var(--c-ink)" strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" />
       {endPrev ? (
         <text x={sx(endPrev.x) - 4} y={sy(endPrev.y) - 8} textAnchor="end" className="fill-muted-foreground" fontSize={12} fontWeight={600}>
           {compareYear}: {nf(0, 0).format(compareTotal ?? endPrev.y)}
@@ -925,11 +925,11 @@ function RollingChart({ pts, peak }: { pts: RollPt[]; peak: RollPt | null }) {
           </g>
         );
       })}
-      <path d={area} fill="#0B5D3B" opacity={0.08} />
-      <path d={d} fill="none" stroke="#0B5D3B" strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={area} fill="var(--c-ink)" opacity={0.08} />
+      <path d={d} fill="none" stroke="var(--c-ink)" strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
       {peak && !hp ? (
         <>
-          <circle cx={sx(peak.t)} cy={sy(peak.y)} r={4} fill="#5F635E" />
+          <circle cx={sx(peak.t)} cy={sy(peak.y)} r={4} fill="var(--c-muted)" />
           <text x={Math.max(sx(peak.t), L + 80)} y={sy(peak.y) - 10} textAnchor="middle" className="fill-muted-foreground" fontSize={12} fontWeight={600}>
             Peak: {nf(0, 0).format(peak.y)} ({format(utcDay(peak.t), "MMM yyyy")})
           </text>
@@ -938,7 +938,7 @@ function RollingChart({ pts, peak }: { pts: RollPt[]; peak: RollPt | null }) {
       {!hp ? (
         <>
           <circle cx={sx(end.t)} cy={sy(end.y)} r={5} fill={MINT} />
-          <text x={sx(end.t) - 10} y={sy(end.y) + 22} textAnchor="end" className="fill-foreground" fontSize={12} fontWeight={700} stroke="#ffffff" strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">
+          <text x={sx(end.t) - 10} y={sy(end.y) + 22} textAnchor="end" className="fill-foreground" fontSize={12} fontWeight={700} stroke="var(--c-card)" strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">
             Now: {nf(0, 0).format(end.y)}
           </text>
         </>
@@ -946,7 +946,7 @@ function RollingChart({ pts, peak }: { pts: RollPt[]; peak: RollPt | null }) {
       {hp ? (
         <g>
           <line x1={sx(hp.t)} x2={sx(hp.t)} y1={T} y2={sy(0)} stroke="currentColor" className="text-muted-foreground" strokeWidth={1} strokeDasharray="3 4" />
-          <circle cx={sx(hp.t)} cy={sy(hp.y)} r={5} fill="#0B5D3B" stroke="#fff" strokeWidth={2} />
+          <circle cx={sx(hp.t)} cy={sy(hp.y)} r={5} fill="var(--c-ink)" stroke="var(--c-card)" strokeWidth={2} />
           <text x={Math.min(Math.max(sx(hp.t), L + 120), W - R - 120)} y={14} textAnchor="middle" className="fill-foreground" fontSize={12} fontWeight={700}>
             {nf(0, 0).format(hp.y)} in the 12 months to {fmtDate(new Date(hp.t))}
           </text>
@@ -968,7 +968,7 @@ function MoreDetail({ ids, children }: { ids: string[]; children: any }) {
           <span className="block text-base font-bold">More detail</span>
           <span className="block text-sm text-muted-foreground">Running total by year, people per boat, the last 7 days and asylum hotel spending.</span>
         </span>
-        <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+        <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
           {open ? "Hide" : "Show"}
           <ChevronDown className={"h-4 w-4 transition-transform " + (open ? "rotate-180" : "")} />
         </span>
@@ -993,7 +993,7 @@ function WeeklyArchive({ weeks }: { weeks: Week[] }) {
           <span className="block text-sm font-semibold">Every week since 2018</span>
           <span className="block text-xs text-muted-foreground">People, boats and people stopped by the French authorities, week by week.</span>
         </span>
-        <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium" style={{ color: "#0B5D3B" }}>
+        <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium" style={{ color: "var(--c-ink)" }}>
           <span className="hidden sm:inline">{open ? "Hide" : "Show"}</span>
           <ChevronDown className={"h-4 w-4 transition-transform " + (open ? "rotate-180" : "")} />
         </span>
@@ -1322,7 +1322,7 @@ export default function Block() {
       subtitle: "Running total of people, week by week",
       change: pill(pct, `same point in ${compareYear}`),
       lines: [
-        { pts: lastYearPts, color: "#A9ADA6", label: `${compareYear}: ${n0(totalOf(compareYear) ?? (lastYearPts[lastYearPts.length - 1]?.y ?? 0))}` },
+        { pts: lastYearPts, color: "var(--c-comp)", label: `${compareYear}: ${n0(totalOf(compareYear) ?? (lastYearPts[lastYearPts.length - 1]?.y ?? 0))}` },
         { pts: thisYearPts, color: GREEN, label: `${yearNow}: ${n0(lastNow ? lastNow.y : 0)}` },
       ],
       marker: lastNow && then > 0 ? { x: lastNow.x, y: then, label: `${n0(then)} at this point` } : undefined,
@@ -1751,7 +1751,7 @@ export default function Block() {
               </ExpandInfo>
               </ul>
               <p className="mt-3 text-sm">{footnote}</p>
-              <div className="mt-4 rounded-xl p-4 text-sm leading-relaxed" style={{ background: "#F1EEE4" }}>
+              <div className="mt-4 rounded-xl p-4 text-sm leading-relaxed" style={{ background: "var(--c-raised)" }}>
                 <p><strong>Home Office advice on these figures.</strong> "These statistics are taken from provisional UK and French operational data and are subject to change. The small boat arrivals figures may differ from figures published in the final official statistics on Immigration system statistics under the topic "How many people come to the UK via illegal entry routes?", which will have undergone a more thorough quality assurance process."</p>
                 <p className="mt-2">For how the daily figures are presented and revised, and for more detail and caveats, the Home Office recommends:</p>
                 <ul className="mt-1 list-disc pl-5 space-y-1">

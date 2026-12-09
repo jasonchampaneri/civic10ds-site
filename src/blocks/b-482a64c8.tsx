@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Image as ImageIcon, BookOpen, Clock, Mail, AlertCircle, ArrowRight, Copy, Check, Database } from "lucide-react";
 
-const GREEN = "#0B5D3B";
+const GREEN = "var(--c-ink)";
 const EMAIL = "info@civic10ds.co.uk";
 
 const CARDS = [

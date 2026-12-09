@@ -17,16 +17,16 @@ export default function Block() {
   const group = GROUPS.find((g) => g.tabs.some(([p]) => p === path));
   if (!group) return null;
   return (
-    <div className="container" style={{ background: "#F7F6F2" }}>
-      <nav aria-label={group.title + " sections"} className="content pt-4 pb-1" style={{ color: "#1F2421" }}>
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: "#3E7D5C" }}>{group.title}</div>
+    <div className="container" style={{ background: "var(--c-bg)" }}>
+      <nav aria-label={group.title + " sections"} className="content pt-4 pb-1" style={{ color: "var(--c-ink)" }}>
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--c-s2)" }}>{group.title}</div>
         <div className="flex gap-2 overflow-x-auto pb-2">
           {group.tabs.map(([p, label]) => {
             const on = p === path;
             return (
               <a key={p} href={p} aria-current={on ? "page" : undefined}
                 className="inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition-colors"
-                style={on ? { background: "#0B5D3B", borderColor: "#0B5D3B", color: "#fff" } : { background: "#fff", borderColor: "#E4E2DA", color: "#0B5D3B" }}>
+                style={on ? { background: "var(--c-ink)", borderColor: "var(--c-ink)", color: "var(--c-card)" } : { background: "var(--c-card)", borderColor: "var(--c-line)", color: "var(--c-ink)" }}>
                 {label}
               </a>
             );

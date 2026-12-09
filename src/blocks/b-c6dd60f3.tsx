@@ -64,7 +64,7 @@ export default function Block() {
                     <button
                       type="submit"
                       disabled={state === "sending"}
-                      className="h-11 shrink-0 rounded-lg bg-[#0B5D3B] px-6 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60"
+                      className="h-11 shrink-0 rounded-lg bg-[var(--c-ink)] px-6 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60"
                     >
                       {state === "sending" ? "Sending..." : "Subscribe"}
                     </button>
@@ -75,7 +75,7 @@ export default function Block() {
                     <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-3 xl:grid-cols-4">
                       {TOPICS.map((t) => (
                         <label key={t.id} className="flex cursor-pointer items-center gap-2 text-sm">
-                          <input type="checkbox" name="groups[]" value={t.id} className="h-4 w-4 accent-[#0B5D3B]" />
+                          <input type="checkbox" name="groups[]" value={t.id} className="h-4 w-4 accent-[var(--c-ink)]" />
                           {t.label}
                         </label>
                       ))}

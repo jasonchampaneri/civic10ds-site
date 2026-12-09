@@ -75,19 +75,19 @@ const LABELS: Record<string, string> = {
   "Admitted to hospital": "Admitted to hospital",
 };
 const label = (s: string) => LABELS[s] ?? s;
-const KCOL: Record<string, string> = { "Asking for help": "#0B5D3B", "Support provided": "#0B5D3B" };
-const GCOLS = ["#0B5D3B", "#0B5D3B", "#0B5D3B", "#0B5D3B"];
+const KCOL: Record<string, string> = { "Asking for help": "var(--c-ink)", "Support provided": "var(--c-ink)" };
+const GCOLS = ["var(--c-ink)", "var(--c-ink)", "var(--c-ink)", "var(--c-ink)"];
 const topBar = (c: string) => ({ borderTop: "4px solid " + c });
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const C10_CSS = ".c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-lead .text-muted-foreground{color:#CFE3D8 !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:#fff !important}.c10-lead button{color:#CFE3D8}.c10-lead .bg-card.shadow-lg{color:#1F2421}.c10-lead .bg-card.shadow-lg button{color:#1F2421 !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:#0B5D3B !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:#F1F0EC !important}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const C10_CSS = ".c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "#0B5D3B" }}>
+    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--c-ink)" }}>
       <span className="inline-block h-[3px] w-5 rounded" style={{ background: MINT }} />
       {children}
     </div>
@@ -98,10 +98,10 @@ function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -270,7 +270,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -770,7 +770,7 @@ const ASC_URL = "https://www.gov.uk/government/statistics/adult-social-care-acti
 function Brand() {
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-muted-foreground" aria-label="Civic 10DS">
-      <span className="inline-grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold leading-none text-white" style={{ backgroundColor: "#0B5D3B" }} aria-hidden="true">10</span>
+      <span className="inline-grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold leading-none text-white" style={{ backgroundColor: "var(--c-ink)" }} aria-hidden="true">10</span>
       <span aria-hidden="true">civic10ds.co.uk</span>
     </span>
   );
@@ -800,7 +800,7 @@ const GROUP_ORDER = [
   { id: "Long-term support by main reason", title: "Main reason for support", sub: "Primary reason recorded by the council" },
 ];
 
-function BarRows({ rows, fmt, max, highlight, color = "#0B5D3B" }: { rows: { name: string; v: number; extra?: string }[]; fmt: (v: number) => string; max?: number; highlight?: string; color?: string }) {
+function BarRows({ rows, fmt, max, highlight, color = "var(--c-ink)" }: { rows: { name: string; v: number; extra?: string }[]; fmt: (v: number) => string; max?: number; highlight?: string; color?: string }) {
   const m = max ?? Math.max(...rows.map((r) => r.v), 1);
   return (
     <ol className="space-y-2.5">
@@ -849,16 +849,16 @@ export default function Block() {
   }, []);
   return (
     <>
-      <div className="container" style={{ background: "#F7F6F2" }}>
+      <div className="container" style={{ background: "var(--c-bg)" }}>
         <div className="content py-2" id={open ? undefined : MD_ANCHOR || undefined} style={{ scrollMarginTop: 80 }}>
           <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
             className="flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition-colors hover:bg-black/[0.03]"
-            style={{ borderColor: "#E4E2DA", color: "#1F2421" }}>
+            style={{ borderColor: "var(--c-line)", color: "var(--c-ink)" }}>
             <span className="min-w-0">
               <span className="block text-base font-bold">{MD_TITLE}</span>
-              <span className="block text-sm" style={{ color: "#5C6660" }}>{MD_SUB}</span>
+              <span className="block text-sm" style={{ color: "var(--c-muted)" }}>{MD_SUB}</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
               {open ? "Hide" : "Show"}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M6 9l6 6 6-6" /></svg>
             </span>
@@ -1087,14 +1087,14 @@ function BlockInner() {
             })}
 
             {groups["What happened to requests for support"] && (
-              <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("#0B5D3B")}>
+              <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("var(--c-ink)")}>
                 <CardHead title="Adult social care, England" id="request-outcomes" share={specOutcomes} />
                 <h3 className="text-lg font-semibold tracking-tight">Adult social care: what happens when someone asks for help?</h3>
                 <p className="mb-5 text-sm text-muted-foreground">Outcome of each of the {fmtCount(kpis.find((k) => k.metric === "Requests for support")?.value ?? 0)} requests for support, {period}.</p>
                 <BarRows
                   rows={groups["What happened to requests for support"].map((r) => ({ name: r.name, v: r.v, extra: r.share !== null ? nf(0, 0).format(r.share) + "%" : "" }))}
                   fmt={fmtCount}
-                  color="#0B5D3B"
+                  color="var(--c-ink)"
                 />
                 <Src />
                 <BrandStrip pad="p5"><a href={ASC_URL} target="_blank" rel="noopener noreferrer">DHSC, adult social care</a></BrandStrip>
@@ -1120,7 +1120,7 @@ function BlockInner() {
             </div>
 
             {regRows.length > 0 && (
-              <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("#0B5D3B")}>
+              <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("var(--c-ink)")}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <CardHead title="Adult social care, England" id="regions" share={specRegions} />
@@ -1136,7 +1136,7 @@ function BlockInner() {
                   </LabelledSelect>
                 </div>
                 <div className="mt-5">
-                  <BarRows rows={regRows} fmt={fmtCount} max={regMax} color="#0B5D3B" />
+                  <BarRows rows={regRows} fmt={fmtCount} max={regMax} color="var(--c-ink)" />
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">Rates are per 100,000 of all residents and are not age-adjusted.</p>
                 <Src />

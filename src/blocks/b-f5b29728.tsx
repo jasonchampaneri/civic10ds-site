@@ -37,14 +37,14 @@ const councilSelect = q.select({
   finYear: "Finance Year",
 });
 
-const GREEN = "#0B5D3B";
+const GREEN = "var(--c-ink)";
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const C10_CSS = ".c10-strip .text-muted-foreground{color:#B5D2C4 !important}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const C10_CSS = ".c10-strip .text-muted-foreground{color:var(--c-comp) !important}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "#0B5D3B" }}>
+    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--c-ink)" }}>
       <span className="inline-block h-[3px] w-5 rounded" style={{ background: MINT }} />
       {children}
     </div>
@@ -55,10 +55,10 @@ function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact && children ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -205,7 +205,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -525,7 +525,7 @@ function NewsletterBox() {
               <div className="flex flex-col gap-3 sm:flex-row">
                 <label htmlFor="nl-email-mp" className="sr-only">Email address</label>
                 <input id="nl-email-mp" type="email" name="fields[email]" required autoComplete="email" placeholder="Your email address" className="h-11 w-full flex-1 rounded-lg border bg-background px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-                <button type="submit" disabled={state === "sending"} className="h-11 shrink-0 rounded-lg bg-[#0B5D3B] px-6 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60">
+                <button type="submit" disabled={state === "sending"} className="h-11 shrink-0 rounded-lg bg-[var(--c-ink)] px-6 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60">
                   {state === "sending" ? "Sending..." : "Subscribe"}
                 </button>
               </div>
@@ -534,7 +534,7 @@ function NewsletterBox() {
                 <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-3 xl:grid-cols-4">
                   {NL_TOPICS.map((t) => (
                     <label key={t.id} className="flex cursor-pointer items-center gap-2 text-sm">
-                      <input type="checkbox" name="groups[]" value={t.id} className="h-4 w-4 accent-[#0B5D3B]" />
+                      <input type="checkbox" name="groups[]" value={t.id} className="h-4 w-4 accent-[var(--c-ink)]" />
                       {t.label}
                     </label>
                   ))}
@@ -601,7 +601,7 @@ export default function Block() {
             id: mv.id,
             name: mv.nameDisplayAs,
             party: mv.latestParty?.name ?? "",
-            colour: mv.latestParty?.backgroundColour ? "#" + mv.latestParty.backgroundColour : "#8A8A8A",
+            colour: mv.latestParty?.backgroundColour ? "#" + mv.latestParty.backgroundColour : "var(--c-muted)",
             since: mv.latestHouseMembership?.membershipStartDate ?? "",
           }
         : null;
@@ -623,7 +623,7 @@ export default function Block() {
             candidates: (ev.candidates ?? [])
               .slice()
               .sort((a: any, b: any) => a.rankOrder - b.rankOrder)
-              .map((c: any) => ({ name: String(c.name ?? "").replace(/^([^,]+),\s*(.+)$/, "$2 $1"), party: c.party?.name ?? "", colour: c.party?.backgroundColour ? "#" + c.party.backgroundColour : "#8A8A8A", votes: c.votes, share: c.voteShare * 100, change: c.resultChange ?? "" })),
+              .map((c: any) => ({ name: String(c.name ?? "").replace(/^([^,]+),\s*(.+)$/, "$2 $1"), party: c.party?.name ?? "", colour: c.party?.backgroundColour ? "#" + c.party.backgroundColour : "var(--c-muted)", votes: c.votes, share: c.voteShare * 100, change: c.resultChange ?? "" })),
           }
         : null;
       const vl: Vote[] | null = Array.isArray(votes)
@@ -944,7 +944,7 @@ export default function Block() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type your postcode, e.g. SW1A 0AA"
                 autoComplete="postal-code"
-                className="h-14 w-full rounded-xl border bg-background pl-11 pr-3 text-base outline-none focus:border-[#0B5D3B] focus:ring-2 focus:ring-[#0B5D3B]/20 md:text-lg"
+                className="h-14 w-full rounded-xl border bg-background pl-11 pr-3 text-base outline-none focus:border-[var(--c-ink)] focus:ring-2 focus:ring-[var(--c-ink)]/20 md:text-lg"
               />
             </div>
             <button type="submit" disabled={busy} className="inline-flex h-14 shrink-0 items-center gap-2 rounded-xl px-5 text-base font-semibold text-white disabled:opacity-70" style={{ backgroundColor: GREEN }}>
@@ -977,7 +977,7 @@ export default function Block() {
           <div className="space-y-6">
             {example ? (
               <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider" style={{ backgroundColor: "#E6F0EA", color: "#0B5D3B" }}>Example</span>
+                <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider" style={{ backgroundColor: "var(--c-raised)", color: "var(--c-ink)" }}>Example</span>
                 Below is Makerfield, the Prime Minister's constituency, to show what you'll see. Use the search box above for your own MP.
               </p>
             ) : null}

@@ -1,29 +1,36 @@
 @import "tailwindcss";
 @source "./";
 
-/* Civic 10DS theme: the values Softr's design system uses on the live site (read 5 Dec 2026). */
+/* Civic 10DS "Hemicycle" theme (9 Dec 2026). Light and dark follow the visitor's setting;
+   the footer switch stores a choice in localStorage and sets data-theme on <html>. */
 :root {
-  --background: #f7f6f2; --foreground: #1f2421;
-  --card: #ffffff; --card-foreground: #1f2421;
-  --popover: #ffffff; --popover-foreground: #1f2421;
-  --primary: #0b5d3b; --primary-foreground: #ffffff;
-  --secondary: #eae9e5; --secondary-foreground: #1f2421;
-  --muted: #eae9e5; --muted-foreground: #4b4f4d;
-  --accent: #f2f2f2; --accent-foreground: #1f2421;
-  --destructive: #f73730;
-  --border: #0000001a; --input: #0000000d; --ring: #0b5d3b;
-  --radius: 0.625rem;
-  --container-max-width: 1140px;
+  color-scheme: light;
+  --c-bg: #F7F5F0; --c-card: #FFFFFF; --c-raised: #EFECE5; --c-line: #E4E0D7; --c-line-2: #D3CDC1; --c-ink: #121416; --c-ink-2: #3A3D42; --c-muted: #5F6268; --c-s2: #5F6268; --c-s3: #8E9198; --c-comp: #C3BDB1; --c-signal: #9C7A2E; --c-signal-text: #7A5C1A; --c-warn: #B42318; --c-on-ink-18: rgba(255,255,255,0.18); --c-on-ink-12: rgba(255,255,255,0.12); --c-on-ink-50: rgba(255,255,255,0.5);
+  --background: var(--c-bg); --foreground: var(--c-ink);
+  --card: var(--c-card); --card-foreground: var(--c-ink);
+  --popover: var(--c-card); --popover-foreground: var(--c-ink);
+  --primary: var(--c-ink); --primary-foreground: var(--c-bg);
+  --secondary: var(--c-raised); --secondary-foreground: var(--c-ink);
+  --muted: var(--c-raised); --muted-foreground: var(--c-muted);
+  --accent: var(--c-raised); --accent-foreground: var(--c-ink);
+  --destructive: var(--c-warn);
+  --border: var(--c-line); --input: var(--c-line); --ring: var(--c-signal);
+  --radius: 0.875rem;
+  --container-max-width: 1200px;
   --container-x: 16px;
-  --font-family-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --chart-1: oklch(0.646 0.222 41.116); --chart-2: oklch(0.6 0.118 184.704); --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429); --chart-5: oklch(0.769 0.188 70.08);
+  --font-family-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --chart-1: var(--c-ink); --chart-2: var(--c-s2); --chart-3: var(--c-comp); --chart-4: var(--c-signal); --chart-5: var(--c-s3);
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --c-bg: #0D0F12; --c-card: #15181D; --c-raised: #1F232A; --c-line: #272B32; --c-line-2: #343941; --c-ink: #F3F1EC; --c-ink-2: #C8C6C0; --c-muted: #9A9CA4; --c-s2: #9A9CA4; --c-s3: #6E727B; --c-comp: #4B5059; --c-signal: #C9A85C; --c-signal-text: #D4B46E; --c-warn: #FF7A6B; --c-on-ink-18: rgba(13,15,18,0.18); --c-on-ink-12: rgba(13,15,18,0.12); --c-on-ink-50: rgba(13,15,18,0.5); }
+}
+:root[data-theme="dark"] { color-scheme: dark; --c-bg: #0D0F12; --c-card: #15181D; --c-raised: #1F232A; --c-line: #272B32; --c-line-2: #343941; --c-ink: #F3F1EC; --c-ink-2: #C8C6C0; --c-muted: #9A9CA4; --c-s2: #9A9CA4; --c-s3: #6E727B; --c-comp: #4B5059; --c-signal: #C9A85C; --c-signal-text: #D4B46E; --c-warn: #FF7A6B; --c-on-ink-18: rgba(13,15,18,0.18); --c-on-ink-12: rgba(13,15,18,0.12); --c-on-ink-50: rgba(13,15,18,0.5); }
 @media (min-width: 576px) { :root { --container-x: 24px; } }
 @media (min-width: 992px) { :root { --container-x: 32px; } }
 @media (min-width: 1200px) { :root { --container-x: 64px; } }
 
 @theme inline {
+  --color-white: var(--c-card); --color-black: var(--c-ink);
   --font-sans: var(--font-family-sans);
   --color-background: var(--background); --color-foreground: var(--foreground);
   --color-card: var(--card); --color-card-foreground: var(--card-foreground);
@@ -44,6 +51,7 @@
   body { background-color: var(--background); color: var(--foreground); overflow-x: clip; }  /* nothing can push the page sideways on a phone */
   button:not(:disabled), [role="button"]:not(:disabled):not([aria-disabled="true"]) { cursor: pointer; }
   p { white-space: pre-line; }
+  body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
 }
 
 /* Softr's layout helpers, as on the live site */

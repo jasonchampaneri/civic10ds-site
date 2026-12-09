@@ -9,7 +9,7 @@ const LINK = "font-medium text-foreground underline underline-offset-2";
 function Brand() {
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-muted-foreground" aria-label="Civic 10DS">
-      <span className="inline-grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold leading-none text-white" style={{ backgroundColor: "#0B5D3B" }} aria-hidden="true">10</span>
+      <span className="inline-grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold leading-none text-white" style={{ backgroundColor: "var(--c-ink)" }} aria-hidden="true">10</span>
       <span aria-hidden="true">civic10ds.co.uk</span>
     </span>
   );
@@ -186,18 +186,18 @@ const SERIES: SeriesDef[] = [
   { id: "d62", label: "Cancer treatment within 62 days", field: "d62", fmt: fmtPct, kpi: "Cancer treatment started within 62 days", group: "Cancer", blurb: "Share starting first treatment within 62 days of an urgent referral." },
 ];
 const GROUPS = ["Hospital waiting", "Emergency care", "Cancer", "Capacity"];
-const GCOL: Record<string, string> = { "Hospital waiting": "#0B5D3B", "Emergency care": "#0B5D3B", Cancer: "#0B5D3B", Capacity: "#0B5D3B" };
+const GCOL: Record<string, string> = { "Hospital waiting": "var(--c-ink)", "Emergency care": "var(--c-ink)", Cancer: "var(--c-ink)", Capacity: "var(--c-ink)" };
 const topBar = (c: string) => ({ borderTop: "4px solid " + c });
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const C10_CSS = ".c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-lead .text-muted-foreground{color:#CFE3D8 !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:#fff !important}.c10-lead button{color:#CFE3D8}.c10-lead .bg-card.shadow-lg{color:#1F2421}.c10-lead .bg-card.shadow-lg button{color:#1F2421 !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:#0B5D3B !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:#F1F0EC !important}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const C10_CSS = ".c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "#0B5D3B" }}>
+    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--c-ink)" }}>
       <span className="inline-block h-[3px] w-5 rounded" style={{ background: MINT }} />
       {children}
     </div>
@@ -208,10 +208,10 @@ function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -387,7 +387,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -884,7 +884,7 @@ function ShareMenu({ spec }: { spec: () => ShareSpec }) {
   );
 }
 
-function LineChart({ points, fmt, standard, zero, compact, color = "#0B5D3B" }: { points: { label: string; v: number }[]; fmt: Fmt; standard: number | null; zero?: boolean; compact?: boolean; color?: string }) {
+function LineChart({ points, fmt, standard, zero, compact, color = "var(--c-ink)" }: { points: { label: string; v: number }[]; fmt: Fmt; standard: number | null; zero?: boolean; compact?: boolean; color?: string }) {
   const ref = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const W = compact ? 480 : 800, H = compact ? 300 : 280, L = 56, R = 14, T = 16, B = 30;
@@ -955,7 +955,7 @@ function LineChart({ points, fmt, standard, zero, compact, color = "#0B5D3B" }: 
   );
 }
 
-function BarRows({ rows, fmt, marker, markerLabel, highlight, max, color = "#0B5D3B" }: { rows: { name: string; v: number }[]; fmt: Fmt; marker?: number | null; markerLabel?: string; highlight?: string; max?: number; color?: string }) {
+function BarRows({ rows, fmt, marker, markerLabel, highlight, max, color = "var(--c-ink)" }: { rows: { name: string; v: number }[]; fmt: Fmt; marker?: number | null; markerLabel?: string; highlight?: string; max?: number; color?: string }) {
   const m = max ?? Math.max(...rows.map((r) => r.v), marker ?? 0, 1);
   return (
     <div>
@@ -999,7 +999,7 @@ function Fold({ title, sub, ids, children }: { title: string; sub?: string; ids?
           <span className="block text-base font-bold">{title}</span>
           {sub ? <span className="block text-sm text-muted-foreground">{sub}</span> : null}
         </span>
-        <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+        <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
           {open ? "Hide" : "Show"}
           <ChevronDown className={"h-4 w-4 transition-transform " + (open ? "rotate-180" : "")} />
         </span>
@@ -1178,7 +1178,7 @@ export default function Block() {
     const first = points[0];
     const last = points[points.length - 1];
     const lines: ShareLine[] = [];
-    if (std !== null) lines.push({ pts: [{ x: 0, y: std }, { x: points.length - 1, y: std }], color: "#A9ADA6", dashed: true, label: `Standard ${ser.fmt(std)}` });
+    if (std !== null) lines.push({ pts: [{ x: 0, y: std }, { x: points.length - 1, y: std }], color: "var(--c-comp)", dashed: true, label: `Standard ${ser.fmt(std)}` });
     lines.push({ pts: points.map((p, i) => ({ x: i, y: p.v })), color: GREEN, label: last ? `${last.label}: ${ser.fmt(last.v)}` : "" });
     return {
       id: "nhs-trends",
@@ -1345,12 +1345,12 @@ export default function Block() {
                           {pctBar ? (
                             <div className="mt-3">
                               <div className="relative h-2 rounded-full bg-muted/60">
-                                <div className={"h-full rounded-full " + (metOk ? "bg-primary" : "bg-[#B42318]")} style={{ width: Math.min(100, k.value as number) + "%" }} />
+                                <div className={"h-full rounded-full " + (metOk ? "bg-primary" : "bg-[var(--c-warn)]")} style={{ width: Math.min(100, k.value as number) + "%" }} />
                                 <div className="absolute inset-y-[-3px] w-0.5 bg-foreground/60" style={{ left: Math.min(100, std as number) + "%" }} />
                               </div>
                             </div>
                           ) : null}
-                          {verdict ? <p className={"mt-2 text-xs font-medium " + (metOk ? "text-[#0B5D3B]" : "text-[#B42318]")}>{verdict}</p> : null}
+                          {verdict ? <p className={"mt-2 text-xs font-medium " + (metOk ? "text-[var(--c-ink)]" : "text-[var(--c-warn)]")}>{verdict}</p> : null}
                           {k.standardText ? <p className="mt-0.5 text-xs text-muted-foreground">{k.standardText}</p> : null}
                           <p className="mt-auto pt-3 text-xs leading-snug text-muted-foreground">{k.note}</p>
                           <BrandStrip pad="p4" compact dark={k.metric === "Waiting list"}>
@@ -1403,7 +1403,7 @@ export default function Block() {
 
             <Fold title="More detail" sub="Ambulance times by service, bed occupancy by region, and patients who can't leave hospital" ids={["ambulance-response", "bed-occupancy", "delayed-discharges", "discharge-reasons"]}>
             {ambRows.length > 0 && (
-              <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("#0B5D3B")}>
+              <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("var(--c-ink)")}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <CardHead title="Ambulance services" id="ambulance-response" share={specAmb} />
@@ -1421,7 +1421,7 @@ export default function Block() {
                   </LabelledSelect>
                 </div>
                 <div className="mt-5">
-                  <BarRows color="#0B5D3B" rows={ambRows} fmt={fmtMin} highlight="England" marker={catDef.std} markerLabel={catDef.std ? `the NHS standard of ${catDef.std} minutes` : ""} />
+                  <BarRows color="var(--c-ink)" rows={ambRows} fmt={fmtMin} highlight="England" marker={catDef.std} markerLabel={catDef.std ? `the NHS standard of ${catDef.std} minutes` : ""} />
                 </div>
                 <Src />
                 <BrandStrip pad="p5"><a href={NHS_URL} target="_blank" rel="noopener noreferrer">NHS England statistics</a></BrandStrip>
@@ -1430,21 +1430,21 @@ export default function Block() {
 
             <div className="grid gap-6 lg:grid-cols-2">
               {bedRows.length > 0 && (
-                <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("#0B5D3B")}>
+                <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("var(--c-ink)")}>
                   <CardHead title="Hospital beds" id="bed-occupancy" share={specBeds} />
                   <h3 className="text-lg font-semibold tracking-tight">NHS Hospital Bed Occupancy by Region</h3>
                   <p className="mb-5 text-sm text-muted-foreground">Share of general and acute beds occupied overnight, {bedQuarter}.</p>
-                  <BarRows color="#0B5D3B" rows={bedRows} fmt={fmtPct} highlight="England" max={100} />
+                  <BarRows color="var(--c-ink)" rows={bedRows} fmt={fmtPct} highlight="England" max={100} />
                   <Src />
                   <BrandStrip pad="p5"><a href={NHS_URL} target="_blank" rel="noopener noreferrer">NHS England statistics</a></BrandStrip>
                 </div>
               )}
               {disPoints.length > 1 && (
-                <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("#0B5D3B")}>
+                <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("var(--c-ink)")}>
                   <CardHead title="Delayed discharges" id="delayed-discharges" share={specDischarge} />
                   <h3 className="text-lg font-semibold tracking-tight">NHS Patients Still in Hospital After Being Fit to Leave</h3>
                   <p className="mb-3 text-sm text-muted-foreground">Average number each day who no longer met the criteria to reside, by month.</p>
-                  <LineChart color="#0B5D3B" points={disPoints} fmt={fmtCount} standard={null} zero compact />
+                  <LineChart color="var(--c-ink)" points={disPoints} fmt={fmtCount} standard={null} zero compact />
                   <Src />
                   <BrandStrip pad="p5"><a href={NHS_URL} target="_blank" rel="noopener noreferrer">NHS England statistics</a></BrandStrip>
                 </div>
@@ -1452,7 +1452,7 @@ export default function Block() {
             </div>
 
             {reasons.length > 0 && (
-              <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("#0B5D3B")}>
+              <div className="flex flex-col rounded-[22px] border bg-card p-5 shadow-sm md:p-6" style={topBar("var(--c-ink)")}>
                 <CardHead title="Delayed discharges" id="discharge-reasons" share={specReasons} />
                 <h3 className="text-lg font-semibold tracking-tight">Why NHS Patients Can't Leave Hospital</h3>
                 <p className="mb-5 text-sm text-muted-foreground">
@@ -1465,7 +1465,7 @@ export default function Block() {
                         {r.reason}
                       </span>
                       <div className="hidden h-3 rounded-full bg-muted/60 sm:block">
-                        <div className="h-full rounded-full" style={{ width: Math.max(1.5, ((r.share ?? 0) / (reasons[0].share || 1)) * 100) + "%", backgroundColor: "#0B5D3B" }} />
+                        <div className="h-full rounded-full" style={{ width: Math.max(1.5, ((r.share ?? 0) / (reasons[0].share || 1)) * 100) + "%", backgroundColor: "var(--c-ink)" }} />
                       </div>
                       <span className="text-right font-semibold tabular-nums">
                         {fmtCount(r.patients as number)}

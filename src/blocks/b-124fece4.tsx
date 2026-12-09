@@ -22,8 +22,8 @@ const COLS = [
   { id: "GGXWDG_NGDP", short: "Debt", desk: false },
 ];
 
-const GREEN = "#0B5D3B";
-const BRASS = "#C9A227";
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-signal)";
 
 // ---------- Share a card: a branded image drawn from the same data (design v2), or a link that jumps to the card ----------
 type ShareBar = { label: string; value: number; text: string; hi?: boolean; color?: string };
@@ -185,7 +185,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -697,16 +697,16 @@ export default function Block() {
   }, []);
   return (
     <>
-      <div className="container" style={{ background: "#F7F6F2" }}>
+      <div className="container" style={{ background: "var(--c-bg)" }}>
         <div className="content py-2" id={open ? undefined : MD_ANCHOR || undefined} style={{ scrollMarginTop: 80 }}>
           <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
             className="flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition-colors hover:bg-black/[0.03]"
-            style={{ borderColor: "#E4E2DA", color: "#1F2421" }}>
+            style={{ borderColor: "var(--c-line)", color: "var(--c-ink)" }}>
             <span className="min-w-0">
               <span className="block text-base font-bold">{MD_TITLE}</span>
-              <span className="block text-sm" style={{ color: "#5C6660" }}>{MD_SUB}</span>
+              <span className="block text-sm" style={{ color: "var(--c-muted)" }}>{MD_SUB}</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
               {open ? "Hide" : "Show"}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M6 9l6 6 6-6" /></svg>
             </span>
@@ -798,12 +798,12 @@ function BlockInner() {
   }, [loading]);
 
   const th = "whitespace-nowrap border-b px-1 py-1.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground md:px-1.5 md:py-2 md:text-[11px] md:tracking-[0.06em]";
-  const td = "border-b border-[#EEECE6] px-1 py-2 tabular-nums md:px-1.5 md:py-[9px]";
+  const td = "border-b border-[var(--c-raised)] px-1 py-2 tabular-nums md:px-1.5 md:py-[9px]";
 
   return (
     <div ref={rootRef} className="container py-4 md:py-6">
       <section id="world" style={{ scrollMarginTop: 80 }} className="content">
-        <div className="flex flex-col gap-2.5 rounded-2xl border border-t-4 border-t-[#0B5D3B] bg-card p-4 md:gap-3 md:rounded-[18px] md:p-6">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-t-4 border-t-[var(--c-ink)] bg-card p-4 md:gap-3 md:rounded-[18px] md:p-6">
           <div data-share-id="uk-vs-the-world" className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
             <div className="min-w-0">
               <h2 className="text-[19px] font-bold tracking-tight md:text-xl">
@@ -836,7 +836,7 @@ function BlockInner() {
               <tbody>
                 {rows.map((r) => {
                   const uk = r.code === "GBR";
-                  const bg = uk ? " bg-[#F6EFD9] font-bold text-[#1F2421]" : "";
+                  const bg = uk ? " bg-[var(--c-raised)] font-bold text-[var(--c-ink)]" : "";
                   return (
                     <tr key={r.code}>
                       <td className={td + bg + " truncate"}>{r.name}</td>
@@ -854,7 +854,7 @@ function BlockInner() {
 
           {ready && (
             <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-4">
-              <a href={linkUrl} className="inline-flex items-center gap-1 text-sm font-semibold text-[#0B5D3B] no-underline hover:underline">
+              <a href={linkUrl} className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--c-ink)] no-underline hover:underline">
                 {linkText}, with China and India
                 <ArrowRight className="h-4 w-4" />
               </a>

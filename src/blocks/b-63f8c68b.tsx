@@ -44,7 +44,7 @@ export default function Block() {
           <h2 className="text-xl font-semibold text-foreground">How Corrections Work</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {POLICY.map((p, i) => (
-              <div key={p.t} className="rounded-xl border bg-card p-5 shadow-sm" style={{ borderTop: "4px solid #0B5D3B" }}>
+              <div key={p.t} className="rounded-xl border bg-card p-5 shadow-sm" style={{ borderTop: "4px solid var(--c-ink)" }}>
                 <p className="text-xs font-semibold text-muted-foreground tabular-nums">STEP {i + 1}</p>
                 <p className="mt-1 font-semibold text-foreground">{p.t}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{p.d}</p>

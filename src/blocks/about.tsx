@@ -87,7 +87,7 @@ const PRINCIPLES = [
   { title: "Corrections Welcome", text: "Spot something wrong? Tell us the page, the figure and where you saw a different number." },
 ];
 
-const BAR = { borderTop: "4px solid #0B5D3B" };
+const BAR = { borderTop: "4px solid var(--c-ink)" };
 const LINK = "font-medium text-foreground underline underline-offset-2";
 
 function RowLink({ href, title, text }: { href: string; title: string; text: string }) {
@@ -115,14 +115,14 @@ export default function Block() {
           {subtitle && <p className="text-muted-foreground max-w-3xl">{subtitle}</p>}
         </div>
 
-        <section id="why" className="scroll-mt-24 overflow-hidden rounded-2xl bg-[#0B5D3B] p-6 text-white md:p-10">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#B5D2C4]">Why it matters</p>
+        <section id="why" className="scroll-mt-24 overflow-hidden rounded-2xl bg-[var(--c-ink)] p-6 text-white md:p-10">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--c-comp)]">Why it matters</p>
           <h2 className="mt-2 max-w-3xl text-2xl font-extrabold leading-tight tracking-tight md:text-4xl">What happens in the UK affects you. Now it's easy to see.</h2>
           <div className="mt-5 grid max-w-4xl gap-4 text-[15px] leading-relaxed text-white/90 md:grid-cols-2 md:gap-8 md:text-base">
             <p>The facts about the UK and your council affect your money, your services and your vote. But they are hard to find, and they usually reach you with a political spin.</p>
             <p>Here you get the official figures in one place, explained in plain English, with the source of every number. You can check them, share them and make up your own mind.</p>
           </div>
-          <p className="mt-6 text-lg font-bold text-[#FFC629] md:text-xl">Know what's happening in the UK.</p>
+          <p className="mt-6 text-lg font-bold text-[var(--c-signal)] md:text-xl">Know what's happening in the UK.</p>
         </section>
 
         <section className="space-y-5">

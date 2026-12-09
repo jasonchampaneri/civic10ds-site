@@ -99,7 +99,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -335,21 +335,21 @@ function ShareMenu({ spec }: { spec: () => ShareSpec }) {
 }
 
 // ---------- More from the register, part 2 ----------
-const GREEN = "#0B5D3B";
+const GREEN = "var(--c-ink)";
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const C10_CSS = ".c10-lead .c10-strip{background:#08442B !important}.c10-lead .c10-strip span[style]{color:#0B5D3B !important}.c10-lead .c10-strip a{color:#B5D2C4 !important}.c10-strip .text-muted-foreground{color:#B5D2C4 !important}.c10-strip .text-foreground{color:#fff !important}.c10-strip svg{color:#B5D2C4}.c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const C10_CSS = ".c10-lead .c10-strip{background:var(--c-ink) !important}.c10-lead .c10-strip span[style]{color:var(--c-ink) !important}.c10-lead .c10-strip a{color:var(--c-comp) !important}.c10-strip .text-muted-foreground{color:var(--c-comp) !important}.c10-strip .text-foreground{color:var(--c-card) !important}.c10-strip svg{color:var(--c-comp)}.c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 /** Green footer on every card: the 10 mark, the name, and where the figures come from. pad matches the card's own padding. */
 function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React.ReactNode; pad?: "p4" | "p4s" | "p5" | "p5s" | "none"; dark?: boolean; compact?: boolean }) {
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact && children ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -358,7 +358,7 @@ const PARTY_COLOURS: Record<string, string> = {
   Conservative: "#0087DC", "Conservative and Unionist Party": "#0087DC",
   Labour: "#E4003B", "Labour (Co-op)": "#E4003B", "Labour Party": "#E4003B", "Co-operative Party": "#3F1D70",
   "Liberal Democrat": "#FAA61A", "Liberal Democrats": "#FAA61A",
-  "Reform UK": "#12B6CF", "Green Party": "#02A95B", "Scottish National Party": "#C9A800", "Scottish National Party (SNP)": "#C9A800",
+  "Reform UK": "#12B6CF", "Green Party": "#02A95B", "Scottish National Party": "var(--c-signal)", "Scottish National Party (SNP)": "var(--c-signal)",
   "Plaid Cymru": "#005B54", "Plaid Cymru - The Party of Wales": "#005B54", "Sinn Féin": "#326760", "Your Party": "#7A1F5C",
   "Democratic Unionist Party": "#D46A4C", "Restore Britain": "#1C3F94",
 };
@@ -399,7 +399,7 @@ const EC_URL = "https://search.electoralcommission.org.uk/English/Search/Donatio
 const EC_SEARCH = "https://search.electoralcommission.org.uk/English/Search/Donations?sort=AcceptedDate&order=desc&query=";
 function Src({ label, url }: { label: string; url: string }) {
   return (
-    <a href={url} target="_blank" rel="noreferrer" className="font-medium text-[#0B5D3B] underline underline-offset-2">
+    <a href={url} target="_blank" rel="noreferrer" className="font-medium text-[var(--c-ink)] underline underline-offset-2">
       {label}
     </a>
   );
@@ -417,7 +417,7 @@ function findDeep(id: string): HTMLElement | null {
 function SectionHead({ id, eyebrow, title, text }: { id: string; eyebrow: string; title: string; text: string }) {
   return (
     <div id={id} className="max-w-3xl scroll-mt-24 pt-6">
-      <p className="text-xs font-semibold uppercase tracking-wider text-[#0B5D3B]">{eyebrow}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--c-ink)]">{eyebrow}</p>
       <h2 className="mt-1 text-2xl font-bold tracking-tight md:text-3xl">{title}</h2>
       <p className="mt-2 text-muted-foreground">{text}</p>
     </div>
@@ -515,7 +515,7 @@ function Toggle({ value, set, opts }: { value: string; set: (v: any) => void; op
   return (
     <div className="mb-4 flex flex-wrap gap-2 text-xs">
       {opts.map(([k, t]) => (
-        <button key={k} type="button" onClick={() => set(k)} className={`rounded-full border px-3 py-1 font-semibold ${value === k ? "border-[#0B5D3B] bg-[#0B5D3B] text-white" : "bg-card text-foreground hover:border-[#0B5D3B]"}`}>
+        <button key={k} type="button" onClick={() => set(k)} className={`rounded-full border px-3 py-1 font-semibold ${value === k ? "border-[var(--c-ink)] bg-[var(--c-ink)] text-white" : "bg-card text-foreground hover:border-[var(--c-ink)]"}`}>
           {t}
         </button>
       ))}
@@ -526,7 +526,7 @@ function Toggle({ value, set, opts }: { value: string; set: (v: any) => void; op
 function Big({ n, text }: { n: string; text: string }) {
   return (
     <div className="flex items-end gap-3">
-      <span className="text-4xl font-extrabold tabular-nums text-[#0B5D3B]">{n}</span>
+      <span className="text-4xl font-extrabold tabular-nums text-[var(--c-ink)]">{n}</span>
       <span className="pb-1 text-sm text-muted-foreground">{text}</span>
     </div>
   );
@@ -548,7 +548,7 @@ function PartyTable({ rows, head }: { rows: { party: string; n: number; of: numb
             <tr key={r.party} className="border-b last:border-0">
               <td className="py-2 pr-2">
                 <span className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: PARTY_COLOURS[r.party] || "#A9ADA6" }} />
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: PARTY_COLOURS[r.party] || "var(--c-comp)" }} />
                   {r.party}
                 </span>
               </td>
@@ -796,7 +796,7 @@ export default function Block() {
           text="Property that earns MPs rent, and shareholdings big enough to register. Tap an MP's name to open their official register entry."
         />
         <div className="hidden">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0B5D3B]">Money and influence</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--c-ink)]">Money and influence</p>
           <h2 className="mt-1 text-2xl font-bold tracking-tight md:text-3xl">Shares, family jobs, office costs, ministers' gifts and party donations</h2>
           <p className="mt-2 text-muted-foreground">
             More of what MPs, ministers and parties have to declare, so you can see who owns shares, who employs family, what MPs' offices cost, what ministers are given and
@@ -900,7 +900,7 @@ export default function Block() {
                 </div>
                 <PartyTable rows={famParty.filter((r) => r.n > 0)} head="Employ family" />
                 <details className="mt-4 text-sm">
-                  <summary className="cursor-pointer font-semibold text-[#0B5D3B]">See all {fam.length}</summary>
+                  <summary className="cursor-pointer font-semibold text-[var(--c-ink)]">See all {fam.length}</summary>
                   <ul className="mt-2 max-h-72 divide-y overflow-y-auto pr-1">
                     {fam.map((r: any, i: number) => (
                       <li key={r.mp + i}>
@@ -994,7 +994,7 @@ export default function Block() {
               <>
                 <Big n={gbp(donTotal)} text="in donations accepted by parties" />
                 <div className="mt-4">
-                  <Bars rows={pdTop.map((r: any) => ({ label: pl(r.party), href: EC_SEARCH + encodeURIComponent(r.party), value: r.don, color: PARTY_COLOURS[r.party] || "#A9ADA6", note: `${n0(r.n)} given` }))} fmt={(v) => gbp(v)} />
+                  <Bars rows={pdTop.map((r: any) => ({ label: pl(r.party), href: EC_SEARCH + encodeURIComponent(r.party), value: r.don, color: PARTY_COLOURS[r.party] || "var(--c-comp)", note: `${n0(r.n)} given` }))} fmt={(v) => gbp(v)} />
                 </div>
                 {loading(dq) ? null : (
                   <div className="mt-5 overflow-x-auto">
@@ -1010,7 +1010,7 @@ export default function Block() {
                         {donors.map((r: any) => (
                           <tr key={r.donor + r.party} className="border-b align-top last:border-0">
                             <td className="py-2 pr-2">
-                              <a href={EC_SEARCH + encodeURIComponent(r.donor)} target="_blank" rel="noreferrer" title="See this donor's donations on the Electoral Commission site" className="block font-medium underline decoration-dotted underline-offset-2 hover:text-[#0B5D3B]">
+                              <a href={EC_SEARCH + encodeURIComponent(r.donor)} target="_blank" rel="noreferrer" title="See this donor's donations on the Electoral Commission site" className="block font-medium underline decoration-dotted underline-offset-2 hover:text-[var(--c-ink)]">
                                 {r.donor}
                               </a>
                               <span className="block text-[11px] text-muted-foreground">{r.kind}</span>

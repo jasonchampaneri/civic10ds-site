@@ -16,7 +16,7 @@ const select = q.select({
   link: "Link",
 });
 
-const GREEN = "#0B5D3B";
+const GREEN = "var(--c-ink)";
 const LAUNCH = "2026-10-31"; // Daily Number #1 (launched Sat 31 Oct 2026)
 const SITE = "https://www.civic10ds.co.uk/daily-number?ref=x";
 const STORE = "c10ds-daily-number";

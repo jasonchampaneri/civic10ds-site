@@ -34,8 +34,8 @@ function toNum(v: unknown): number | null {
 }
 const clean = (v: string) => v.replace(/[\s,;:]+$/, "");
 
-const GREEN = "#0B5D3B";
-const BRASS = "#C9A227";
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-signal)";
 
 // ---------- Share a card: a branded image drawn from the same data (design v2), or a link that jumps to the card ----------
 type ShareBar = { label: string; value: number; text: string; hi?: boolean; color?: string };
@@ -197,7 +197,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -702,7 +702,7 @@ function partyColor(name: string): string {
   if (n.includes("green")) return "#02A95B";
   if (n.includes("snp")) return "#E8C547";
   if (n.includes("plaid")) return "#005B54";
-  return "#A9ADA6";
+  return "var(--c-comp)";
 }
 
 import { useEffect as useEffectMD, useState as useStateMD } from "react";
@@ -722,16 +722,16 @@ export default function Block() {
   }, []);
   return (
     <>
-      <div className="container" style={{ background: "#F7F6F2" }}>
+      <div className="container" style={{ background: "var(--c-bg)" }}>
         <div className="content py-2" id={open ? undefined : MD_ANCHOR || undefined} style={{ scrollMarginTop: 80 }}>
           <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
             className="flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition-colors hover:bg-black/[0.03]"
-            style={{ borderColor: "#E4E2DA", color: "#1F2421" }}>
+            style={{ borderColor: "var(--c-line)", color: "var(--c-ink)" }}>
             <span className="min-w-0">
               <span className="block text-base font-bold">{MD_TITLE}</span>
-              <span className="block text-sm" style={{ color: "#5C6660" }}>{MD_SUB}</span>
+              <span className="block text-sm" style={{ color: "var(--c-muted)" }}>{MD_SUB}</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
               {open ? "Hide" : "Show"}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M6 9l6 6 6-6" /></svg>
             </span>
@@ -789,7 +789,7 @@ function BlockInner() {
   const year = (total && total.year) || (rows[0] && rows[0].year) || "";
   const shownRows = allMoney ? rows : rows.slice(0, 5);
 
-  const card = "flex min-w-0 flex-col rounded-2xl border border-t-4 border-t-[#0B5D3B] bg-card p-4 md:rounded-[18px] md:p-6";
+  const card = "flex min-w-0 flex-col rounded-2xl border border-t-4 border-t-[var(--c-ink)] bg-card p-4 md:rounded-[18px] md:p-6";
 
   // ---------- what each card's share image shows ----------
   const pollMethod = sourceNote.split(/\s*Source:\s*/)[0].replace(/\s*\([^)]*\)/, "").trim();
@@ -890,7 +890,7 @@ function BlockInner() {
                 </p>
               )}
               {sourceNote && <p className="hidden text-xs text-muted-foreground md:block">{sourceNote}</p>}
-              <a href={pollLinkUrl} className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-[#0B5D3B] no-underline hover:underline">
+              <a href={pollLinkUrl} className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-[var(--c-ink)] no-underline hover:underline">
                 {pollLinkText}
                 <ArrowRight className="h-4 w-4" />
               </a>
@@ -928,21 +928,21 @@ function BlockInner() {
                     <span className="font-normal text-muted-foreground"> · {nf(1, 1).format(r.share as number)}%</span>
                   </span>
                 </div>
-                <div className="mt-1 h-[7px] overflow-hidden rounded-full bg-[#EEECE6] md:h-2">
-                  <div className="h-full rounded-full bg-[#0B5D3B]" style={{ width: Math.max((Math.abs(r.share as number) / maxShare) * 100, 1.5) + "%" }} />
+                <div className="mt-1 h-[7px] overflow-hidden rounded-full bg-[var(--c-raised)] md:h-2">
+                  <div className="h-full rounded-full bg-[var(--c-ink)]" style={{ width: Math.max((Math.abs(r.share as number) / maxShare) * 100, 1.5) + "%" }} />
                 </div>
               </div>
             ))}
           {sQ.status === "success" && (
             <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-1">
               {rows.length > 5 ? (
-                <button type="button" onClick={() => setAllMoney(!allMoney)} className="h-11 text-sm font-semibold text-[#0B5D3B] md:h-auto">
+                <button type="button" onClick={() => setAllMoney(!allMoney)} className="h-11 text-sm font-semibold text-[var(--c-ink)] md:h-auto">
                   {allMoney ? "Show top 5" : "Show all " + rows.length + " areas"}
                 </button>
               ) : (
                 <span />
               )}
-              <a href={moneyLinkUrl} className="inline-flex items-center gap-1 text-sm font-semibold text-[#0B5D3B] no-underline hover:underline">
+              <a href={moneyLinkUrl} className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--c-ink)] no-underline hover:underline">
                 Full spending breakdown
                 <ArrowRight className="h-4 w-4" />
               </a>

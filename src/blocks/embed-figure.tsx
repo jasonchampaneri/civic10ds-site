@@ -32,16 +32,16 @@ export default function Block() {
   }, [h.data, b.data, id]);
   const dark = theme === "dark";
   return (
-    <a href={"https://www.civic10ds.co.uk" + (fig?.link || "/") + "?ref=embed"} target="_blank" rel="noopener" className="block h-screen no-underline" style={{ background: dark ? "#0A2A1D" : "#FFFFFF", color: dark ? "#FFFFFF" : "#1F2421" }}>
-      <div className="flex h-full flex-col justify-between border-t-4 p-4" style={{ borderColor: "#0B5D3B" }}>
+    <a href={"https://www.civic10ds.co.uk" + (fig?.link || "/") + "?ref=embed"} target="_blank" rel="noopener" className="block h-screen no-underline" style={{ background: dark ? "#0A2A1D" : "var(--c-card)", color: dark ? "var(--c-card)" : "var(--c-ink)" }}>
+      <div className="flex h-full flex-col justify-between border-t-4 p-4" style={{ borderColor: "var(--c-ink)" }}>
         {fig ? (
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: dark ? "#9FD3B6" : "#0B5D3B" }}>{fig.label}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: dark ? "#9FD3B6" : "var(--c-ink)" }}>{fig.label}</p>
             <p className="mt-1 text-4xl font-extrabold tracking-tight tabular-nums">{fig.value}</p>
-            <p className="mt-1 text-sm" style={{ color: dark ? "#D3E4DA" : "#4B4F4D" }}>{fig.period}{fig.source ? " · Source: " + fig.source : ""}</p>
+            <p className="mt-1 text-sm" style={{ color: dark ? "#D3E4DA" : "var(--c-muted)" }}>{fig.period}{fig.source ? " · Source: " + fig.source : ""}</p>
           </div>
-        ) : <p className="text-sm" style={{ color: "#4B4F4D" }}>{h.isLoading ? "Loading the latest figure…" : "This figure is not available."}</p>}
-        <p className="flex items-center gap-2 text-xs font-semibold"><span className="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] text-white" style={{ background: "#0B5D3B" }}>10</span>Civic 10DS · The figures, without the spin</p>
+        ) : <p className="text-sm" style={{ color: "var(--c-muted)" }}>{h.isLoading ? "Loading the latest figure…" : "This figure is not available."}</p>}
+        <p className="flex items-center gap-2 text-xs font-semibold"><span className="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] text-white" style={{ background: "var(--c-ink)" }}>10</span>Civic 10DS · The figures, without the spin</p>
       </div>
     </a>
   );

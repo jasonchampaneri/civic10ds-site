@@ -164,7 +164,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -660,10 +660,10 @@ function ShareMenu({ spec }: { spec: () => ShareSpec }) {
 }
 
 // ---------- More small boats figures ----------
-const GREEN = "#0B5D3B";
+const GREEN = "var(--c-ink)";
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
+const MINT = "var(--c-s3)";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: GREEN }}>
@@ -679,7 +679,7 @@ function BrandStrip({ source }: { source?: string }) {
       <div className="-mx-5 -mb-5 flex items-center gap-2 rounded-b-[22px] px-5 py-2.5 md:-mx-6 md:-mb-6 md:px-6" style={{ background: GREEN }}>
         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: GREEN }}>10</span>
         <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>
-        {source ? <span className="ml-auto min-w-0 truncate text-right text-[11px]" style={{ color: "#B5D2C4" }}>{source}</span> : null}
+        {source ? <span className="ml-auto min-w-0 truncate text-right text-[11px]" style={{ color: "var(--c-comp)" }}>{source}</span> : null}
       </div>
     </div>
   );
@@ -1132,7 +1132,7 @@ function Newsletter() {
                     <button
                       type="submit"
                       disabled={state === "sending"}
-                      className="h-11 shrink-0 rounded-lg bg-[#0B5D3B] px-6 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60"
+                      className="h-11 shrink-0 rounded-lg bg-[var(--c-ink)] px-6 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60"
                     >
                       {state === "sending" ? "Sending..." : "Subscribe"}
                     </button>
@@ -1143,7 +1143,7 @@ function Newsletter() {
                     <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-3 xl:grid-cols-4">
                       {TOPICS.map((t) => (
                         <label key={t.id} className="flex cursor-pointer items-center gap-2 text-sm">
-                          <input type="checkbox" name="groups[]" value={t.id} className="h-4 w-4 accent-[#0B5D3B]" />
+                          <input type="checkbox" name="groups[]" value={t.id} className="h-4 w-4 accent-[var(--c-ink)]" />
                           {t.label}
                         </label>
                       ))}

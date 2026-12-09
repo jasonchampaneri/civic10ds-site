@@ -46,18 +46,18 @@ export default function Block() {
         </div>
 
         <section className="grid gap-4 md:grid-cols-2">
-          <div className="min-w-0 rounded-xl bg-[#0B5D3B] p-5 text-white shadow-sm md:p-6">
+          <div className="min-w-0 rounded-xl bg-[var(--c-ink)] p-5 text-white shadow-sm md:p-6">
             <p className="text-lg font-semibold">What the AI Does</p>
             <ul className="mt-3 space-y-3">
               {DOES.map((t) => (
                 <li key={t} className="flex gap-2 text-sm leading-relaxed text-white/90">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B5D2C4]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--c-comp)]" />
                   <span>{t}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm md:p-6" style={{ borderTop: "4px solid #0B5D3B" }}>
+          <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm md:p-6" style={{ borderTop: "4px solid var(--c-ink)" }}>
             <p className="text-lg font-semibold text-foreground">What the AI Doesn't Do</p>
             <ul className="mt-3 space-y-3">
               {DOESNT.map((t) => (
@@ -82,7 +82,7 @@ export default function Block() {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {CHECKS.map((c) => (
-              <div key={c.t} className="min-w-0 rounded-xl border bg-card p-5 shadow-sm" style={{ borderTop: "4px solid #0B5D3B" }}>
+              <div key={c.t} className="min-w-0 rounded-xl border bg-card p-5 shadow-sm" style={{ borderTop: "4px solid var(--c-ink)" }}>
                 <p className="font-semibold text-foreground">{c.t}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{c.d}</p>
               </div>

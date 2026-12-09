@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowDown, ArrowUp, Minus, Share2, Check, ExternalLink, Sailboat, Link2, Image as ImageIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-const GREEN = "#0B5D3B";
+const GREEN = "var(--c-ink)";
 
 // Immigration page (Civic 10DS). Live from the Imm_ tabs, which Immigration.gs refreshes from the
 // Home Office "Immigration system statistics" tables and the ONS "Long-term international migration" release.
@@ -29,7 +29,7 @@ const natSel = q.select({ name: "Nationality", claims: "People claiming asylum",
 const retSel = q.select({ period: "Period", enforced: "Enforced returns", voluntary: "Voluntary returns", refused: "Refused entry and departed", both: "Enforced and voluntary", status: "Status" });
 const metaSel = q.select({ key: "key", value: "value" });
 
-const C = { green: "#0B5D3B", brass: "#7DB596", ink: "#1F2421", sage: "#5E9479", sageLight: "#B5D2C4", stone: "#A9ADA6", cream: "#FBF8F1", line: "#E9E4D6", muted: "#6B6F6A" };
+const C = { green: "var(--c-ink)", brass: "var(--c-s3)", ink: "var(--c-ink)", sage: "var(--c-s2)", sageLight: "var(--c-comp)", stone: "var(--c-comp)", cream: "var(--c-card)", line: "var(--c-raised)", muted: "var(--c-muted)" };
 
 function num(v: unknown): number | null {
   if (v === null || v === undefined || v === "") return null;
@@ -236,7 +236,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -706,9 +706,9 @@ function BrandStrip({ source, href }: { source: string; href?: string }) {
       <span className="flex h-5 w-5 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: C.green }}>10</span>
       <span className="text-[12px] font-bold text-white">Civic 10 Downing Street</span>
       {href ? (
-        <a href={href} target="_blank" rel="noreferrer" className="ml-auto truncate text-[11px] underline-offset-2 hover:underline" style={{ color: "#B5D2C4" }}>{source}</a>
+        <a href={href} target="_blank" rel="noreferrer" className="ml-auto truncate text-[11px] underline-offset-2 hover:underline" style={{ color: "var(--c-comp)" }}>{source}</a>
       ) : (
-        <span className="ml-auto truncate text-[11px]" style={{ color: "#B5D2C4" }}>{source}</span>
+        <span className="ml-auto truncate text-[11px]" style={{ color: "var(--c-comp)" }}>{source}</span>
       )}
     </div>
   );
@@ -736,7 +736,7 @@ function Change({ now, before, label }: { now: number | null; before: number | n
   const pct = Math.round((Math.abs(d) / Math.abs(before)) * 100);
   const Icon = d > 0 ? ArrowUp : d < 0 ? ArrowDown : Minus;
   return (
-    <p className="mt-2 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[13px] font-bold" style={{ background: "#EFEBE0", color: C.ink }}>
+    <p className="mt-2 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[13px] font-bold" style={{ background: "var(--c-raised)", color: C.ink }}>
       <Icon className="h-3.5 w-3.5" />
       {d === 0 ? "No change" : `${d > 0 ? "Up" : "Down"} ${int(Math.abs(d))} (${pct}%)`}
       <span className="font-normal text-muted-foreground">&nbsp;on the {label}</span>
@@ -799,14 +799,14 @@ function LineChartSvg({ labels, lines, fmt, ariaLabel, zero }: { labels: string[
         {lines.map((l) => (
           <path key={l.name} d={path(l.pts)} fill="none" stroke={l.color} strokeWidth={l === main ? 3 : 2.2} strokeDasharray={l.dashed ? "6 5" : undefined} strokeLinejoin="round" strokeLinecap="round" />
         ))}
-        {main && main.pts[n - 1] !== null && <circle cx={sx(n - 1)} cy={sy(main.pts[n - 1] as number)} r="5.5" fill={C.brass} stroke="#fff" strokeWidth="2.5" />}
+        {main && main.pts[n - 1] !== null && <circle cx={sx(n - 1)} cy={sy(main.pts[n - 1] as number)} r="5.5" fill={C.brass} stroke="var(--c-card)" strokeWidth="2.5" />}
         {labels.map((lb, i) => (i % step === 0 || i === n - 1) && (i === n - 1 || n - 1 - i >= step) ? (
           <text key={i} x={sx(i)} y={H - 8} fontSize="11" textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"} fill={C.muted}>{lb}</text>
         ) : null)}
         {hover !== null && (
           <g>
             <line x1={hx} x2={hx} y1={T} y2={H - B} stroke={C.ink} strokeOpacity="0.25" />
-            {lines.map((l) => (l.pts[hover] !== null ? <circle key={l.name} cx={hx} cy={sy(l.pts[hover] as number)} r="4" fill="#fff" stroke={l.color} strokeWidth="2.5" /> : null))}
+            {lines.map((l) => (l.pts[hover] !== null ? <circle key={l.name} cx={hx} cy={sy(l.pts[hover] as number)} r="4" fill="var(--c-card)" stroke={l.color} strokeWidth="2.5" /> : null))}
           </g>
         )}
       </svg>
@@ -913,7 +913,7 @@ function Fold({ title, sub, ids, children }: { title: string; sub?: string; ids?
           <span className="block text-base font-bold">{title}</span>
           {sub ? <span className="block text-sm text-muted-foreground">{sub}</span> : null}
         </span>
-        <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+        <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
           {open ? "Hide" : "Show"}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M6 9l6 6 6-6" /></svg>
         </span>
@@ -1051,7 +1051,7 @@ export default function Block() {
 
   return (
     <div ref={rootRef} className="container py-8 md:py-10">
-      <style>{".imm-lead button[aria-label='Share this']{color:#CFE3D8}.imm-lead button[aria-label='Share this']:hover{background:rgba(255,255,255,0.12);color:#fff}"}</style>
+      <style>{".imm-lead button[aria-label='Share this']{color:var(--c-raised)}.imm-lead button[aria-label='Share this']:hover{background:var(--c-on-ink-12);color:var(--c-card)}"}</style>
       <div className="content space-y-8">
         <header>
           <Eyebrow>Immigration</Eyebrow>
@@ -1081,19 +1081,19 @@ export default function Block() {
                 { id: "emigration", label: "Leaving to live abroad", note: "for at least a year" },
                 { id: "non_uk_born", label: "Born abroad", note: "people living in the UK" },
               ].map((c) => (
-                <div key={c.id} id={"kpi-" + c.id} data-share-id={"kpi-" + c.id} className={"rounded-[20px] p-5 shadow-sm" + (c.lead ? " imm-lead" : "")} style={{ background: c.lead ? C.green : "#fff", border: c.lead ? "none" : "1px solid #E4E2DA", scrollMarginTop: 80 }}>
+                <div key={c.id} id={"kpi-" + c.id} data-share-id={"kpi-" + c.id} className={"rounded-[20px] p-5 shadow-sm" + (c.lead ? " imm-lead" : "")} style={{ background: c.lead ? C.green : "var(--c-card)", border: c.lead ? "none" : "1px solid var(--c-line)", scrollMarginTop: 80 }}>
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: c.lead ? "#CFE3D8" : C.muted }}>{c.label}</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: c.lead ? "var(--c-raised)" : C.muted }}>{c.label}</p>
                     <div className="-my-2 -mr-2"><ShareMenu spec={() => tileSpec(c.id, c.label, c.note)} /></div>
                   </div>
-                  <p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums md:text-[34px]" style={{ color: c.lead ? "#fff" : C.ink }}>{big(K(c.id))}</p>
-                  <p className="mt-1 text-[13px]" style={{ color: c.lead ? "#CFE3D8" : C.muted }}>
+                  <p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums md:text-[34px]" style={{ color: c.lead ? "var(--c-card)" : C.ink }}>{big(K(c.id))}</p>
+                  <p className="mt-1 text-[13px]" style={{ color: c.lead ? "var(--c-raised)" : C.muted }}>
                     {c.note}, {c.id === "non_uk_born" ? "at " + (k(c.id).period || "") : yearTo(k(c.id).period || "")}
                   </p>
                   {c.id !== "non_uk_born" && P(c.id) !== null && K(c.id) !== null ? (
-                    <p className="mt-2 text-[13px] font-bold" style={{ color: c.lead ? "#fff" : C.ink }}>
+                    <p className="mt-2 text-[13px] font-bold" style={{ color: c.lead ? "var(--c-card)" : C.ink }}>
                       {(K(c.id) as number) < (P(c.id) as number) ? "▼ Down " : "▲ Up "}{int(Math.abs((K(c.id) as number) - (P(c.id) as number)))}
-                      <span className="font-normal" style={{ color: c.lead ? "#CFE3D8" : C.muted }}> on the year before</span>
+                      <span className="font-normal" style={{ color: c.lead ? "var(--c-raised)" : C.muted }}> on the year before</span>
                     </p>
                   ) : null}
                 </div>
@@ -1143,7 +1143,7 @@ export default function Block() {
                               <span>{r.label}</span>
                               <b className="tabular-nums">{r.v > 0 ? "+" : r.v < 0 ? "−" : ""}{int(Math.abs(r.v))}</b>
                             </div>
-                            <div className="relative mt-1.5 h-3 rounded-full" style={{ background: "#EFEBE0" }}>
+                            <div className="relative mt-1.5 h-3 rounded-full" style={{ background: "var(--c-raised)" }}>
                               <span className="absolute top-[-3px] h-[18px] w-px" style={{ left: "50%", background: C.stone }} />
                               <span className="absolute top-0 h-3 rounded-full" style={{ background: r.color, width: `${(Math.abs(r.v) / max) * 50}%`, left: r.v >= 0 ? "50%" : `${50 - (Math.abs(r.v) / max) * 50}%` }} />
                             </div>
@@ -1186,10 +1186,10 @@ export default function Block() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   {([["work", "Work"], ["study", "Study"], ["family", "Family"]] as const).map(([key, label], i) => (
                     <div key={key} className="rounded-2xl p-4" style={{ background: i === 0 ? C.green : C.cream }}>
-                      <p className="text-[12px]" style={{ color: i === 0 ? "#CFE3D8" : C.muted }}>{label} visas, {yearTo(visaLast.period)}</p>
-                      <p className="mt-1 text-[28px] font-extrabold tracking-tight tabular-nums" style={{ color: i === 0 ? "#fff" : C.ink }}>{int(num(visaLast[key]))}</p>
+                      <p className="text-[12px]" style={{ color: i === 0 ? "var(--c-raised)" : C.muted }}>{label} visas, {yearTo(visaLast.period)}</p>
+                      <p className="mt-1 text-[28px] font-extrabold tracking-tight tabular-nums" style={{ color: i === 0 ? "var(--c-card)" : C.ink }}>{int(num(visaLast[key]))}</p>
                       {visaPrev ? (
-                        <p className="text-[12px] font-semibold" style={{ color: i === 0 ? "#fff" : C.ink }}>
+                        <p className="text-[12px] font-semibold" style={{ color: i === 0 ? "var(--c-card)" : C.ink }}>
                           {(num(visaLast[key]) ?? 0) < (num(visaPrev[key]) ?? 0) ? "▼" : "▲"} {Math.abs(Math.round((((num(visaLast[key]) ?? 0) - (num(visaPrev[key]) ?? 0)) / (num(visaPrev[key]) || 1)) * 100))}% on the year before
                         </p>
                       ) : null}
@@ -1226,11 +1226,11 @@ export default function Block() {
                     { label: "Housed in hotels", v: int(num(asyLast.hotels)), now: num(asyLast.hotels), was: num(asyPrev?.hotels), when: `of ${int(num(asyLast.support))} on Home Office support` },
                   ].map((t, i) => (
                     <div key={t.label} className="rounded-2xl p-4" style={{ background: i === 0 ? C.green : C.cream }}>
-                      <p className="text-[12px]" style={{ color: i === 0 ? "#CFE3D8" : C.muted }}>{t.label}</p>
-                      <p className="mt-1 text-[28px] font-extrabold tracking-tight tabular-nums" style={{ color: i === 0 ? "#fff" : C.ink }}>{t.v}</p>
-                      <p className="text-[12px]" style={{ color: i === 0 ? "#CFE3D8" : C.muted }}>{t.when}</p>
+                      <p className="text-[12px]" style={{ color: i === 0 ? "var(--c-raised)" : C.muted }}>{t.label}</p>
+                      <p className="mt-1 text-[28px] font-extrabold tracking-tight tabular-nums" style={{ color: i === 0 ? "var(--c-card)" : C.ink }}>{t.v}</p>
+                      <p className="text-[12px]" style={{ color: i === 0 ? "var(--c-raised)" : C.muted }}>{t.when}</p>
                       {t.now !== null && t.was !== null && t.was ? (
-                        <p className="mt-1 text-[12px] font-semibold" style={{ color: i === 0 ? "#fff" : C.ink }}>
+                        <p className="mt-1 text-[12px] font-semibold" style={{ color: i === 0 ? "var(--c-card)" : C.ink }}>
                           {t.now < t.was ? "▼" : "▲"} {Math.abs(Math.round(((t.now - t.was) / t.was) * 100))}% on a year earlier
                         </p>
                       ) : null}
@@ -1266,11 +1266,11 @@ export default function Block() {
                       {d.nat.map((r: any, i: number) => {
                         const rate = num(r.rate) ?? 0;
                         return (
-                          <div key={r.name} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 border-t px-4 py-2.5 text-[14px]" style={{ borderColor: C.line, background: i % 2 ? "transparent" : "rgba(255,255,255,0.5)" }}>
+                          <div key={r.name} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 border-t px-4 py-2.5 text-[14px]" style={{ borderColor: C.line, background: i % 2 ? "transparent" : "var(--c-on-ink-50)" }}>
                             <span className="truncate">{r.name}</span>
                             <b className="text-right tabular-nums">{int(num(r.claims))}</b>
                             <span className="flex w-28 items-center justify-end gap-2 sm:w-40">
-                              <span className="hidden h-2 flex-1 rounded-full sm:block" style={{ background: "#EFEBE0" }}>
+                              <span className="hidden h-2 flex-1 rounded-full sm:block" style={{ background: "var(--c-raised)" }}>
                                 <span className="block h-2 rounded-full" style={{ width: `${rate}%`, background: C.green }} />
                               </span>
                               <span className="w-10 text-right tabular-nums">{rate}%</span>
@@ -1319,7 +1319,7 @@ export default function Block() {
             </Fold>
 
             {/* ---------- small boats link ---------- */}
-            <a href="/small-boat-channel-crossings" className="flex items-center gap-4 rounded-[22px] p-5 shadow-sm transition hover:opacity-95" style={{ background: "#FFC629" }}>
+            <a href="/small-boat-channel-crossings" className="flex items-center gap-4 rounded-[22px] p-5 shadow-sm transition hover:opacity-95" style={{ background: "var(--c-signal)" }}>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl" style={{ background: "rgba(31,36,33,0.1)" }}><Sailboat className="h-6 w-6" style={{ color: C.ink }} /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[17px] font-extrabold" style={{ color: C.ink }}>Small Boat Crossings, Day by Day</span>
@@ -1328,7 +1328,7 @@ export default function Block() {
               <span className="text-2xl" style={{ color: C.ink }}>›</span>
             </a>
 
-            <a href="/foreign-nationals-and-crime" className="flex items-center gap-4 rounded-[22px] bg-white p-5 md:p-6 no-underline" style={{ border: "1px solid #E7E3D8", color: C.ink }}>
+            <a href="/foreign-nationals-and-crime" className="flex items-center gap-4 rounded-[22px] bg-white p-5 md:p-6 no-underline" style={{ border: "1px solid var(--c-raised)", color: C.ink }}>
               <span className="min-w-0 flex-1">
                 <span className="block text-[17px] font-extrabold">Foreign Nationals and Crime</span>
                 <span className="block text-sm" style={{ color: "#3E423E" }}>Foreign nationals in prison, cautions and convictions, and offenders returned from the UK, with what the figures do and do not show.</span>

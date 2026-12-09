@@ -87,7 +87,7 @@ export default function Block() {
       const el = rootRef.current?.querySelector<HTMLElement>('[id="' + id + '"]');
       if (!el) return false;
       el.scrollIntoView({ behavior: "smooth", block: "start" });
-      el.classList.add("ring-2", "ring-[#0B5D3B]");
+      el.classList.add("ring-2", "ring-[var(--c-ink)]");
       return true;
     };
     let tries = 0;
@@ -121,7 +121,7 @@ export default function Block() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search, for example inflation or remand"
-              className="h-11 w-full rounded-lg border bg-card pl-9 pr-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-[#0B5D3B]"
+              className="h-11 w-full rounded-lg border bg-card pl-9 pr-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-[var(--c-ink)]"
             />
           </label>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
@@ -131,7 +131,7 @@ export default function Block() {
                 type="button"
                 onClick={() => setGroup(g)}
                 aria-pressed={group === g}
-                className={"rounded-full border px-3 py-1.5 text-sm font-medium transition-colors " + (group === g ? "border-[#0B5D3B] bg-[#0B5D3B] text-white" : "bg-card text-foreground hover:border-[#0B5D3B]")}
+                className={"rounded-full border px-3 py-1.5 text-sm font-medium transition-colors " + (group === g ? "border-[var(--c-ink)] bg-[var(--c-ink)] text-white" : "bg-card text-foreground hover:border-[var(--c-ink)]")}
               >
                 {g}
               </button>
@@ -155,7 +155,7 @@ export default function Block() {
               </h2>
               <div className="grid gap-3 md:grid-cols-2">
                 {shown.filter((t) => t.group === g).map((t) => (
-                  <article key={t.id} id={t.id} className="min-w-0 scroll-mt-24 rounded-xl border bg-card p-5 shadow-sm" style={{ borderTop: "4px solid #0B5D3B" }}>
+                  <article key={t.id} id={t.id} className="min-w-0 scroll-mt-24 rounded-xl border bg-card p-5 shadow-sm" style={{ borderTop: "4px solid var(--c-ink)" }}>
                     <h3 className="font-semibold text-foreground">{t.term}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.def}</p>
                     {t.also ? <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.also}</p> : null}

@@ -48,7 +48,7 @@ export default function Block() {
         </div>
 
         <section className="grid gap-4 md:grid-cols-2">
-          <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm md:p-6" style={{ borderTop: "4px solid #0B5D3B" }}>
+          <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm md:p-6" style={{ borderTop: "4px solid var(--c-ink)" }}>
             <h2 className="text-lg font-semibold text-foreground">What You Should Be Able to Do</h2>
             <ul className="mt-3 space-y-2">
               {CAN.map((c) => (
@@ -59,7 +59,7 @@ export default function Block() {
               ))}
             </ul>
           </div>
-          <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm md:p-6" style={{ borderTop: "4px solid #0B5D3B" }}>
+          <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm md:p-6" style={{ borderTop: "4px solid var(--c-ink)" }}>
             <h2 className="text-lg font-semibold text-foreground">The Standard</h2>
             <div className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
               <p>

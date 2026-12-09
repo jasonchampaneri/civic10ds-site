@@ -7,8 +7,8 @@ import { Search, ScrollText, ExternalLink, Share2, Link2, Image as ImageIcon } f
 // Share: the summary and every law can be shared as a branded image or as a link (#laws-passed, #law-<billId>).
 const URL = "https://wnwflxbkjnrhmoetcvrf.supabase.co/rest/v1/acts?select=bill_id,title,royal_assent,category,department,sponsor,description,topic,url,updated_at&order=royal_assent.desc.nullsfirst,title.asc";
 const KEY = "sb_publishable_265ynUMROQZDWuactZU_ww_l-L2gglJ"; // publishable key: read-only access to public tables, safe to show
-const GREEN = "#0B5D3B";
-const INK = "#16201B";
+const GREEN = "var(--c-ink)";
+const INK = "var(--c-ink)";
 const START = "9 July 2024";
 const SRC = "Source: UK Parliament, Bills (Open Parliament Licence)";
 
@@ -143,16 +143,16 @@ export default function Block() {
   }, []);
   return (
     <>
-      <div className="container" style={{ background: "#F7F6F2" }}>
+      <div className="container" style={{ background: "var(--c-bg)" }}>
         <div className="content py-2" id={open ? undefined : MD_ANCHOR || undefined} style={{ scrollMarginTop: 80 }}>
           <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
             className="flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition-colors hover:bg-black/[0.03]"
-            style={{ borderColor: "#E4E2DA", color: "#1F2421" }}>
+            style={{ borderColor: "var(--c-line)", color: "var(--c-ink)" }}>
             <span className="min-w-0">
               <span className="block text-base font-bold">{MD_TITLE}</span>
-              <span className="block text-sm" style={{ color: "#5C6660" }}>{MD_SUB}</span>
+              <span className="block text-sm" style={{ color: "var(--c-muted)" }}>{MD_SUB}</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
               {open ? "Hide" : "Show"}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M6 9l6 6 6-6" /></svg>
             </span>
@@ -284,12 +284,12 @@ function BlockInner() {
                 <span className="sr-only">Search the laws</span>
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search, for example renters or sentencing"
-                  className="h-11 w-full rounded-lg border bg-card pl-9 pr-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-[#0B5D3B]" />
+                  className="h-11 w-full rounded-lg border bg-card pl-9 pr-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-[var(--c-ink)]" />
               </label>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
                 {[["All", counts.total] as [string, number], ...topics].map(([t, n]) => (
                   <button key={t} type="button" onClick={() => setTopic(t)} aria-pressed={topic === t}
-                    className={"rounded-full border px-3 py-1.5 text-sm font-medium transition-colors " + (topic === t ? "border-[#0B5D3B] bg-[#0B5D3B] text-white" : "bg-card text-foreground hover:border-[#0B5D3B]")}>
+                    className={"rounded-full border px-3 py-1.5 text-sm font-medium transition-colors " + (topic === t ? "border-[var(--c-ink)] bg-[var(--c-ink)] text-white" : "bg-card text-foreground hover:border-[var(--c-ink)]")}>
                     {t} <span className={topic === t ? "text-white/80" : "text-muted-foreground"}>{n}</span>
                   </button>
                 ))}
@@ -310,7 +310,7 @@ function BlockInner() {
                         <span className="shrink-0 text-sm text-muted-foreground">{fmt(a.royal_assent)}</span>
                       </button>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                        <span className="whitespace-nowrap rounded-full bg-[#E6F0EA] px-2 py-0.5 font-medium text-[#0B5D3B]">{a.topic}</span>
+                        <span className="whitespace-nowrap rounded-full bg-[var(--c-raised)] px-2 py-0.5 font-medium text-[var(--c-ink)]">{a.topic}</span>
                         <span>{whoFor(a)}</span>
                       </div>
                       <p className={"mt-2 text-sm leading-relaxed text-muted-foreground " + (isOpen ? "" : "line-clamp-2")}>{a.description}</p>
@@ -327,7 +327,7 @@ function BlockInner() {
               </ul>
             )}
             {!showAll && !q && topic === "All" && shown.length > visible.length ? (
-              <button type="button" onClick={() => setShowAll(true)} className="rounded-lg border bg-card px-4 py-2 text-sm font-medium text-foreground hover:border-[#0B5D3B]">
+              <button type="button" onClick={() => setShowAll(true)} className="rounded-lg border bg-card px-4 py-2 text-sm font-medium text-foreground hover:border-[var(--c-ink)]">
                 Show all {shown.length} laws
               </button>
             ) : null}

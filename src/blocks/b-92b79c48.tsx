@@ -1,10 +1,10 @@
 import { Share2, Link2, Image as ImageIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-const GREEN = "#0B5D3B";
-const INK = "#16201B";
-const MUTED = "#5C6660";
-const LINE = "#E7E3D8";
-const CREAM = "#F7F6F2";
+const GREEN = "var(--c-ink)";
+const INK = "var(--c-ink)";
+const MUTED = "var(--c-muted)";
+const LINE = "var(--c-raised)";
+const CREAM = "var(--c-bg)";
 
 const kpis = [
   {
@@ -290,11 +290,11 @@ export default function Block() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {kpis.map((k) => (
-            <div key={k.label} id={kpiSpecs[k.label].id} data-share-id={kpiSpecs[k.label].id} className="relative rounded-2xl p-4 flex flex-col" style={k.lead ? { background: GREEN, color: "#fff" } : { background: "#fff", border: `1px solid ${LINE}` }}>
-              <div className="absolute right-2 top-2 z-10" style={{ color: k.lead ? "#fff" : MUTED }}><ShareMenu spec={() => kpiSpecs[k.label]} /></div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider mb-1 pr-8" style={{ opacity: k.lead ? 0.85 : 1, color: k.lead ? "#fff" : MUTED }}>{k.label}</div>
+            <div key={k.label} id={kpiSpecs[k.label].id} data-share-id={kpiSpecs[k.label].id} className="relative rounded-2xl p-4 flex flex-col" style={k.lead ? { background: GREEN, color: "var(--c-card)" } : { background: "var(--c-card)", border: `1px solid ${LINE}` }}>
+              <div className="absolute right-2 top-2 z-10" style={{ color: k.lead ? "var(--c-card)" : MUTED }}><ShareMenu spec={() => kpiSpecs[k.label]} /></div>
+              <div className="text-[11px] font-semibold uppercase tracking-wider mb-1 pr-8" style={{ opacity: k.lead ? 0.85 : 1, color: k.lead ? "var(--c-card)" : MUTED }}>{k.label}</div>
               <div className="text-3xl font-bold tracking-tight">{k.value}</div>
-              <div className="text-[13px] leading-snug mt-1" style={{ opacity: k.lead ? 0.9 : 1, color: k.lead ? "#fff" : MUTED }}>{k.line}</div>
+              <div className="text-[13px] leading-snug mt-1" style={{ opacity: k.lead ? 0.9 : 1, color: k.lead ? "var(--c-card)" : MUTED }}>{k.line}</div>
               <div className="text-[12px] font-semibold mt-2">{k.change}</div>
               <div className="text-[11px] mt-auto pt-3" style={{ opacity: 0.75 }}>Source: {k.src}</div>
             </div>
@@ -365,7 +365,7 @@ export default function Block() {
               <p className="text-[12px] mt-3 leading-snug" style={{ color: MUTED }}>
                 Nationalities with larger communities in the UK will tend to have more people in prison. Official population figures by nationality are not up to date enough to turn these counts into rates.
               </p>
-              <div className="mt-3 rounded-xl p-3 text-[12px] leading-snug" style={{ background: "#F1EEE4" }}>
+              <div className="mt-3 rounded-xl p-3 text-[12px] leading-snug" style={{ background: "var(--c-raised)" }}>
                 <strong>Home Office advice:</strong> "Published nationality counts should not be used to infer rates among nationality groups in the UK and caution should be taken on direct comparisons with wider population groups taking account of demographic and methodological factors."
               </div>
             </div>
@@ -383,7 +383,7 @@ export default function Block() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 rounded-xl p-3 text-[13px] leading-snug" style={{ background: "#F1EEE4" }}>
+              <div className="mt-4 rounded-xl p-3 text-[13px] leading-snug" style={{ background: "var(--c-raised)" }}>
                 <strong>Convictions by nationality are not published routinely.</strong> In June 2026 the Information Commissioner ruled that the Ministry of Justice should release convictions by nationality and offence for 2018 to 2024. The Ministry has appealed to the tribunal, which has not yet ruled. We will add the figures if they are released.
               </div>
             </div>

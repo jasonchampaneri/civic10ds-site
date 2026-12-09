@@ -97,8 +97,8 @@ export default function Block() {
         </div>
 
         {next && (
-          <div className="rounded-2xl bg-[#0B5D3B] p-5 text-white shadow-sm md:p-6">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B5D2C4]">
+          <div className="rounded-2xl bg-[var(--c-ink)] p-5 text-white shadow-sm md:p-6">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--c-comp)]">
               <CalendarClock className="h-4 w-4" /> Next release
             </p>
             <p className="mt-2 text-xl font-bold leading-snug md:text-2xl">{next.topic}</p>
@@ -123,7 +123,7 @@ export default function Block() {
               onClick={() => setPage(p)}
               className={
                 "rounded-full border px-3 py-1 text-sm transition-colors " +
-                (page === p ? "border-[#0B5D3B] bg-[#0B5D3B] text-white" : "bg-card text-foreground hover:bg-muted")
+                (page === p ? "border-[var(--c-ink)] bg-[var(--c-ink)] text-white" : "bg-card text-foreground hover:bg-muted")
               }
             >
               {p}
@@ -139,7 +139,7 @@ export default function Block() {
               <section key={g.date} className="overflow-hidden rounded-xl border bg-card shadow-sm">
                 <div className="flex items-center justify-between border-b bg-muted/40 px-5 py-2.5">
                   <p className="text-sm font-semibold text-foreground">{g.day}</p>
-                  {g.date <= weekAhead && <span className="rounded-full bg-[#0B5D3B]/10 px-2 py-0.5 text-xs font-medium text-[#0B5D3B]">This week</span>}
+                  {g.date <= weekAhead && <span className="rounded-full bg-[var(--c-ink)]/10 px-2 py-0.5 text-xs font-medium text-[var(--c-ink)]">This week</span>}
                 </div>
                 <ul>
                   {g.items.map((r, i) => (

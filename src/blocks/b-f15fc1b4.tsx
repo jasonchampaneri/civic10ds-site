@@ -5,8 +5,8 @@ import { ScrollText, ArrowRight, Share2, Link2, Image as ImageIcon } from "lucid
 // Share: the same summary image as the Parliament page, and a link to the full list there (#laws-passed).
 const DATA_URL = "https://wnwflxbkjnrhmoetcvrf.supabase.co/rest/v1/acts?select=bill_id,title,royal_assent,category,topic&royal_assent=not.is.null&order=royal_assent.desc,title.asc";
 const KEY = "sb_publishable_265ynUMROQZDWuactZU_ww_l-L2gglJ"; // publishable key: read-only access to public tables
-const GREEN = "#0B5D3B";
-const INK = "#16201B";
+const GREEN = "var(--c-ink)";
+const INK = "var(--c-ink)";
 const PAGE = "/parliament-polling-legislation-tracker-page#laws-passed";
 const START = "9 July 2024";
 
@@ -123,16 +123,16 @@ export default function Block() {
   }, []);
   return (
     <>
-      <div className="container" style={{ background: "#F7F6F2" }}>
+      <div className="container" style={{ background: "var(--c-bg)" }}>
         <div className="content py-2" id={open ? undefined : MD_ANCHOR || undefined} style={{ scrollMarginTop: 80 }}>
           <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
             className="flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition-colors hover:bg-black/[0.03]"
-            style={{ borderColor: "#E4E2DA", color: "#1F2421" }}>
+            style={{ borderColor: "var(--c-line)", color: "var(--c-ink)" }}>
             <span className="min-w-0">
               <span className="block text-base font-bold">{MD_TITLE}</span>
-              <span className="block text-sm" style={{ color: "#5C6660" }}>{MD_SUB}</span>
+              <span className="block text-sm" style={{ color: "var(--c-muted)" }}>{MD_SUB}</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "#0B5D3B" }}>
+            <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--c-ink)" }}>
               {open ? "Hide" : "Show"}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M6 9l6 6 6-6" /></svg>
             </span>
@@ -192,7 +192,7 @@ function BlockInner() {
                     <a href={"/parliament-polling-legislation-tracker-page#law-" + a.bill_id} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                       <span className="min-w-0">
                         <span className="font-medium text-foreground hover:underline">{a.title}</span>
-                        <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-[#E6F0EA] px-2 py-0.5 text-xs font-medium text-[#0B5D3B]">{a.topic}</span>
+                        <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-[var(--c-raised)] px-2 py-0.5 text-xs font-medium text-[var(--c-ink)]">{a.topic}</span>
                       </span>
                       <span className="shrink-0 text-sm text-muted-foreground">{fmt(a.royal_assent)}</span>
                     </a>

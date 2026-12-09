@@ -36,7 +36,7 @@ const riskSelect = q.select({ id: "Risk ID", name: "Risk", cat: "Category", impa
 
 const nf = (min: number, max: number) => new Intl.NumberFormat("en-GB", { minimumFractionDigits: min, maximumFractionDigits: max });
 const fmt = (v: number) => nf(0, 0).format(v);
-const PAL = ["#0B5D3B"];
+const PAL = ["var(--c-ink)"];
 const colFor = (s: string) => {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
@@ -53,16 +53,16 @@ function toNum(v: unknown): number | null {
 }
 const str = (v: unknown) => String(v ?? "").trim();
 
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const C10_CSS = ".c10-lead .c10-strip{background:#08442B !important}.c10-lead .c10-strip span[style]{color:#0B5D3B !important}.c10-lead .c10-strip a{color:#B5D2C4 !important}.c10-strip .text-muted-foreground{color:#B5D2C4 !important}.c10-strip .text-foreground{color:#fff !important}.c10-strip svg{color:#B5D2C4}.c10-lead [style*=\"color\"],.c10-lead [class*=\"text-red\"],.c10-lead [class*=\"text-emerald\"],.c10-lead [class*=\"text-green\"],.c10-lead [class*=\"text-amber\"]{color:#fff !important}.c10-lead [class*=\"bg-muted\"]{background:rgba(255,255,255,0.18) !important}.c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-lead .text-muted-foreground{color:#CFE3D8 !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:#fff !important}.c10-lead button{color:#CFE3D8}.c10-lead .bg-card.shadow-lg{color:#1F2421}.c10-lead .bg-card.shadow-lg button{color:#1F2421 !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:#0B5D3B !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:#F1F0EC !important}.c10-strip a{color:#B5D2C4;text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:#fff}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const C10_CSS = ".c10-lead .c10-strip{background:var(--c-ink) !important}.c10-lead .c10-strip span[style]{color:var(--c-ink) !important}.c10-lead .c10-strip a{color:var(--c-comp) !important}.c10-strip .text-muted-foreground{color:var(--c-comp) !important}.c10-strip .text-foreground{color:var(--c-card) !important}.c10-strip svg{color:var(--c-comp)}.c10-lead [style*=\"color\"],.c10-lead [class*=\"text-red\"],.c10-lead [class*=\"text-emerald\"],.c10-lead [class*=\"text-green\"],.c10-lead [class*=\"text-amber\"]{color:var(--c-card) !important}.c10-lead [class*=\"bg-muted\"]{background:var(--c-on-ink-18) !important}.c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}.c10-strip a{color:var(--c-comp);text-decoration:underline;text-underline-offset:2px}.c10-strip a:hover{color:var(--c-card)}.c10-strip p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "#0B5D3B" }}>
+    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--c-ink)" }}>
       <span className="inline-block h-[3px] w-5 rounded" style={{ background: MINT }} />
       {children}
     </div>
@@ -73,10 +73,10 @@ function BrandStrip({ children, pad = "p5s", dark, compact }: { children?: React
   const m = pad === "p4" ? "-mx-4 -mb-4 px-4 md:-mx-5 md:-mb-5 md:px-5" : pad === "p4s" ? "-mx-4 -mb-4 px-4" : pad === "p5" ? "-mx-5 -mb-5 px-5 md:-mx-6 md:-mb-6 md:px-6" : pad === "p5s" ? "-mx-5 -mb-5 px-5" : "px-5 md:px-6";
   return (
     <div className="mt-auto pt-5">
-      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : "#0B5D3B" }}>
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "#0B5D3B" }}>10</span>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : "var(--c-ink)" }}>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: "var(--c-ink)" }}>10</span>
         {compact && children ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "#B5D2C4" }}>{children}</div> : null}
+        {children ? <div className={(compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]"} style={{ color: "var(--c-comp)" }}>{children}</div> : null}
       </div>
     </div>
   );
@@ -249,7 +249,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -993,7 +993,7 @@ function ChartCard({ title, big, sub, series, fmtTick, fmtTip, source, url, note
       lines: series.map((s) => {
         const t = s.tone ?? "primary";
         const last = s.pts[s.pts.length - 1];
-        return { pts: s.pts.map((p) => ({ x: idx.get(p.x) as number, y: p.v })), color: t === "primary" ? GREEN : t === "dark" ? "#1F2421" : "#A9ADA6", dashed: t === "muted", label: s.name + (last ? ": " + fmtTip(last.v) : "") };
+        return { pts: s.pts.map((p) => ({ x: idx.get(p.x) as number, y: p.v })), color: t === "primary" ? GREEN : t === "dark" ? "var(--c-ink)" : "var(--c-comp)", dashed: t === "muted", label: s.name + (last ? ": " + fmtTip(last.v) : "") };
       }),
       foot: "Source: " + source + (note ? " · " + note : ""),
     };
@@ -1057,7 +1057,7 @@ function HBar({ label, value, max, text, sub }: { label: string; value: number; 
         <span className="shrink-0 font-semibold tabular-nums">{text}{sub ? <span className="font-normal text-muted-foreground"> {sub}</span> : null}</span>
       </div>
       <div className="mt-1 h-2 rounded-full bg-muted">
-        <div className="h-2 rounded-full" style={{ width: Math.max(1.5, Math.min(100, (value / (max || 1)) * 100)) + "%", backgroundColor: "#0B5D3B" }} />
+        <div className="h-2 rounded-full" style={{ width: Math.max(1.5, Math.min(100, (value / (max || 1)) * 100)) + "%", backgroundColor: "var(--c-ink)" }} />
       </div>
     </div>
   );
@@ -1100,7 +1100,7 @@ function RankBar({ label, value, max, hl, est }: { label: string; value: number;
         <span className="shrink-0 font-semibold tabular-nums">{nf(2, 2).format(value)}%{est ? <span className="font-normal text-muted-foreground"> est.</span> : null}</span>
       </div>
       <div className="relative mt-1 h-2 rounded-full bg-muted">
-        <div className={"h-2 rounded-full " + (hl ? "bg-[#7DB596]" : "bg-muted-foreground/60")} style={{ width: Math.max(1.5, Math.min(100, (value / max) * 100)) + "%" }} />
+        <div className={"h-2 rounded-full " + (hl ? "bg-[var(--c-s3)]" : "bg-muted-foreground/60")} style={{ width: Math.max(1.5, Math.min(100, (value / max) * 100)) + "%" }} />
         <div className="absolute -top-1 h-4 w-px bg-foreground" style={{ left: (3.5 / max) * 100 + "%" }} />
       </div>
     </div>
@@ -1151,14 +1151,14 @@ function NatoSection({ rows }: { rows: NRow[] }) {
         {tile("UK core defence spending", nf(2, 2).format(uk.share) + "%", "of GDP, " + yl(ys) + ". NATO's definition and method.", "nato-uk-share", "UK core defence spending is " + nf(2, 2).format(uk.share) + "% of GDP in " + yl(ys))}
         {tile("UK rank among allies", rank + " of " + allies.length, "Ranked by share of GDP spent on core defence, " + ys + ".", "nato-uk-rank", "The UK ranks " + rank + " of " + allies.length + " NATO allies on core defence spending as a share of GDP")}
         {tile("Allies at 3.5% or more", String(meets), "of " + allies.length + " allies reach the 3.5% core target in " + ys + ".", "nato-allies-at-target", meets + " of " + allies.length + " NATO allies reach the 3.5% core defence target in " + ys)}
-        <div className="flex h-full flex-col rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm" style={topBar("#0B5D3B")}>
+        <div className="flex h-full flex-col rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm" style={topBar("var(--c-ink)")}>
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">The 2035 commitment</p>
           <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">At the 2025 Hague Summit, allies committed to 5% of GDP on defence by 2035: 3.5% on core defence plus 1.5% on defence- and security-related spending.</p>
           <BrandStrip pad="p5s" />
         </div>
         </div>
       </div>
-      <div data-share-id="nato-all-allies" className="flex h-full flex-col rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm" style={topBar("#0B5D3B")}>
+      <div data-share-id="nato-all-allies" className="flex h-full flex-col rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm" style={topBar("var(--c-ink)")}>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <p className="min-w-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground sm:whitespace-nowrap">All allies, core defence spending as a share of GDP</p>
             <div className="flex items-center gap-1">
@@ -1191,7 +1191,7 @@ function RiskMatrix({ risks }: { risks: Risk[] }) {
         {["All", ...cats].map((c) => <button key={c} type="button" onClick={() => setCat(c)} className={"rounded-full border px-3 py-1 text-xs font-medium " + (c === cat ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>{c}{c === "All" ? " (" + risks.length + ")" : " (" + risks.filter((r) => r.cat === c).length + ")"}</button>)}
       </div>
       <div className="grid gap-4 md:grid-cols-5">
-        <div className="flex flex-col rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm md:col-span-3" style={topBar("#0B5D3B")}>
+        <div className="flex flex-col rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm md:col-span-3" style={topBar("var(--c-ink)")}>
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Impact (5 is most severe) against likelihood</p>
           <div className="mt-3 grid grid-cols-[auto_repeat(5,minmax(0,1fr))] gap-1.5">
             {[5, 4, 3, 2, 1].map((i) => (
@@ -1502,7 +1502,7 @@ export default function Block() {
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {dInd && <StatCard k={dInd} sid="uk-industry" label="Spend with UK industry" note="Direct and indirect spending with UK-based suppliers." />}
               </div>
-              <div data-share-id="industry-by-region" className="rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm md:p-6" style={topBar("#0B5D3B")}>
+              <div data-share-id="industry-by-region" className="rounded-[22px] border bg-card p-5 text-card-foreground shadow-sm md:p-6" style={topBar("var(--c-ink)")}>
                 <div className="-mt-2 -mr-2 mb-1 flex justify-end"><ShareMenu spec={barSpec("industry-by-region", "MOD spending with UK industry by nation and region", "2025/26. Spending with companies, not where bases or people are", region.map((r) => ({ label: r.region, v: r.v, text: bn(r.v) })), dInd?.source ?? "MOD, Regional expenditure with industry", undefined, "2025/26")} /></div>
                 <div className="grid gap-x-10 gap-y-3 md:grid-cols-2">
                   {region.map((r) => <HBar key={r.region} label={r.region} value={r.v} max={region[0]?.v ?? 1} text={bn(r.v)} sub={r.pp !== null ? "(£" + fmt(r.pp) + " a head)" : undefined} />)}

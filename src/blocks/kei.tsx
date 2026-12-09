@@ -4,13 +4,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Share2, Link2, Image as ImageIcon } from "lucide-react";
 
-const GREEN = "#0B5D3B";
-const BRASS = "#7DB596"; // mint, the second colour (was mustard)
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
-const MINT = "#7DB596";
-const CREAM = "#FBF8F1";
-const LEAD_CSS = ".c10-lead{background:#0B5D3B !important;border-color:#0B5D3B !important;color:#fff}.c10-lead .text-muted-foreground{color:#CFE3D8 !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:#fff !important}.c10-lead button{color:#CFE3D8}.c10-lead .bg-card.shadow-lg{color:#1F2421}.c10-lead .bg-card.shadow-lg button{color:#1F2421 !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:#0B5D3B !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:#F1F0EC !important}";
+const MINT = "var(--c-s3)";
+const CREAM = "var(--c-card)";
+const LEAD_CSS = ".c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: GREEN }}>
@@ -25,10 +25,10 @@ function BrandStrip({ source, href, pad = "p5", dark, compact }: { source?: stri
   const cls = (compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]";
   return (
     <div className="mt-auto pt-5">
-      <div className={"flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "#08442B" : GREEN }}>
+      <div className={"flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : GREEN }}>
         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: GREEN }}>10</span>
         {compact ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
-        {source ? (href ? <a href={href} target="_blank" rel="noreferrer" className={cls + " underline-offset-2 hover:underline"} style={{ color: "#B5D2C4" }}>{source}</a> : <span className={cls} style={{ color: "#B5D2C4" }}>{source}</span>) : null}
+        {source ? (href ? <a href={href} target="_blank" rel="noreferrer" className={cls + " underline-offset-2 hover:underline"} style={{ color: "var(--c-comp)" }}>{source}</a> : <span className={cls} style={{ color: "var(--c-comp)" }}>{source}</span>) : null}
       </div>
     </div>
   );
@@ -202,7 +202,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -957,7 +957,7 @@ function BarChart({ pts, fmtTick, fmtTip, label, height = 220, pos, neg, pms }: 
         ))}
         {marks.map((m) => (
           <g key={"pm" + m.i}>
-            <line x1={L + slot * m.i} x2={L + slot * m.i} y1={T - 2} y2={H - B} stroke="#6B6F6A" strokeWidth={1} strokeDasharray="3 3" />
+            <line x1={L + slot * m.i} x2={L + slot * m.i} y1={T - 2} y2={H - B} stroke="var(--c-muted)" strokeWidth={1} strokeDasharray="3 3" />
             {m.showLabel ? <text x={L + slot * m.i + (m.left ? -3 : 3)} y={T + 6 + m.row * 12} textAnchor={m.left ? "end" : "start"} className="fill-muted-foreground" fontSize={10}>{m.name}</text> : null}
           </g>
         ))}
@@ -1045,7 +1045,7 @@ function Pill({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 }
 
 /* ---------- page ---------- */
-const C = { green: "#0B5D3B", charcoal: "#1F2421", stone: "#A9ADA6", warn: "#B42318", grey: "#6B6F6A" };
+const C = { green: "var(--c-ink)", charcoal: "var(--c-ink)", stone: "var(--c-comp)", warn: "var(--c-warn)", grey: "var(--c-muted)" };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const URL_ONS = "https://www.ons.gov.uk";
 const URL_BOE = "https://www.bankofengland.co.uk/boeapps/database/";
@@ -1355,7 +1355,7 @@ export default function Block() {
                                 <span className="shrink-0 tabular-nums"><span className="font-semibold">{nf(1, 1).format(h.share as number)}%</span> <span className="text-muted-foreground">· £{fmt(h.value as number)}bn</span></span>
                               </div>
                               <div className="mt-1.5 h-2.5 rounded-full bg-muted">
-                                <div className="h-2.5 rounded-full" style={{ width: ((h.share as number) / maxShare) * 100 + "%", backgroundColor: i === 0 ? C.green : "#5E9479" }} />
+                                <div className="h-2.5 rounded-full" style={{ width: ((h.share as number) / maxShare) * 100 + "%", backgroundColor: i === 0 ? C.green : "var(--c-s2)" }} />
                               </div>
                               {h.note ? <p className="mt-1 text-xs text-muted-foreground">{h.note}</p> : null}
                             </button>

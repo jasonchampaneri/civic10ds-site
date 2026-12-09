@@ -39,8 +39,8 @@ const str = (v: unknown) => String(v ?? "").trim();
 const items = (Q: any): any[] => (Q.data?.pages.flatMap((p: any) => p.items) ?? []).map((i: any) => i.fields as any);
 const sgn = (c: number, eps: number) => (Math.abs(c) < eps ? 0 : c > 0 ? 1 : -1);
 
-const GREEN = "#0B5D3B";
-const BRASS = "#C9A227";
+const GREEN = "var(--c-ink)";
+const BRASS = "var(--c-signal)";
 
 // ---------- Share a card: a branded image drawn from the same data (design v2), or a link that jumps to the card ----------
 type ShareBar = { label: string; value: number; text: string; hi?: boolean; color?: string };
@@ -202,7 +202,7 @@ async function renderShare(spec: ShareSpec): Promise<Blob> {
   ctx.font = `800 21px ${F}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "#0B5D3B"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "#0B5D3B"], [0.3, "#5CB98A"], [0.2, "#E2A90F"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
+  ((cx2) => { const s = m / 1024; cx2.save(); cx2.translate(L, eyeY - m / 2); cx2.scale(s, s); cx2.fillStyle = "var(--c-ink)"; cx2.beginPath(); cx2.roundRect ? cx2.roundRect(240, 292, 124, 440, 30) : cx2.rect(240, 292, 124, 440); cx2.fill(); cx2.lineWidth = 100; let a = -Math.PI / 2; for (const [f, c] of [[0.5, "var(--c-ink)"], [0.3, "var(--c-s3)"], [0.2, "var(--c-signal)"]] as [number, string][]) { cx2.beginPath(); cx2.strokeStyle = c; cx2.arc(640, 512, 180, a, a + f * Math.PI * 2); cx2.stroke(); a += f * Math.PI * 2; } cx2.restore(); })(ctx);
   ctx.font = `700 20px ${F}`;
   ctx.fillStyle = "#FFFFFF";
   if ("letterSpacing" in anyCtx) anyCtx.letterSpacing = "2px";
@@ -708,7 +708,7 @@ function Card({ k, href, sid, i, spec }: { k: C; href: string; sid: string; i: n
   return (
     <div data-share-id={sid} className="relative h-full rounded-xl md:rounded-[14px]">
     <a href={href} className="block h-full no-underline">
-      <div className="flex h-full flex-col gap-[3px] rounded-xl border border-t-[3px] border-t-[#0B5D3B] bg-card px-3 py-[11px] text-card-foreground transition-shadow hover:shadow-md md:gap-1 md:rounded-[14px] md:bg-background md:px-4 md:py-3.5">
+      <div className="flex h-full flex-col gap-[3px] rounded-xl border border-t-[3px] border-t-[var(--c-ink)] bg-card px-3 py-[11px] text-card-foreground transition-shadow hover:shadow-md md:gap-1 md:rounded-[14px] md:bg-background md:px-4 md:py-3.5">
         <p className="min-h-[24px] pr-7 text-[10px] font-semibold uppercase leading-tight tracking-[0.05em] text-muted-foreground md:min-h-0 md:text-[11px] md:tracking-[0.06em]">
           {k.l}
         </p>
@@ -1047,7 +1047,7 @@ export default function Block() {
                 onClick={() => setSel(t.id)}
                 className={
                   "h-10 flex-none rounded-full px-4 text-sm md:px-[18px] " +
-                  (on ? "border-[1.5px] border-[#0B5D3B] bg-[#0B5D3B] font-semibold text-white" : "border border-[#D9D6CE] bg-card font-medium text-foreground hover:border-[#0B5D3B]")
+                  (on ? "border-[1.5px] border-[var(--c-ink)] bg-[var(--c-ink)] font-semibold text-white" : "border border-[var(--c-line)] bg-card font-medium text-foreground hover:border-[var(--c-ink)]")
                 }
               >
                 {t.name}
@@ -1076,7 +1076,7 @@ export default function Block() {
         )}
 
         <div className="flex flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
-          <a href={cur.path} className="inline-flex items-center gap-1 text-[15px] font-semibold text-[#0B5D3B] no-underline hover:underline md:text-sm">
+          <a href={cur.path} className="inline-flex items-center gap-1 text-[15px] font-semibold text-[var(--c-ink)] no-underline hover:underline md:text-sm">
             See the full {cur.name} page
             <ArrowRight className="h-4 w-4" />
           </a>

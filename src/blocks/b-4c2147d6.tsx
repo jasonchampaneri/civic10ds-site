@@ -88,7 +88,7 @@ export default function Block() {
           <h2 className="text-xl font-semibold text-foreground">How a Topic Gets on the Site</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {RULES.map((r) => (
-              <div key={r.t} className="min-w-0 rounded-xl border bg-card p-5 shadow-sm" style={{ borderTop: "4px solid #0B5D3B" }}>
+              <div key={r.t} className="min-w-0 rounded-xl border bg-card p-5 shadow-sm" style={{ borderTop: "4px solid var(--c-ink)" }}>
                 <p className="font-semibold text-foreground">{r.t}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{r.d}</p>
               </div>
@@ -110,7 +110,7 @@ export default function Block() {
           <div className="space-y-6">
             {AREAS.map((a) => (
               <div key={a.area} className="overflow-hidden rounded-xl border bg-card shadow-sm">
-                <div className="bg-[#0B5D3B] px-5 py-3 text-sm font-semibold text-white">{a.area}</div>
+                <div className="bg-[var(--c-ink)] px-5 py-3 text-sm font-semibold text-white">{a.area}</div>
                 <div className="hidden grid-cols-12 gap-4 border-b px-5 py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground md:grid">
                   <span className="col-span-3">Topic</span>
                   <span className="col-span-6">Why it is here</span>
@@ -143,7 +143,7 @@ export default function Block() {
               ))}
             </div>
           </div>
-          <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm md:p-6" style={{ borderTop: "4px solid #0B5D3B" }}>
+          <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm md:p-6" style={{ borderTop: "4px solid var(--c-ink)" }}>
             <h2 className="text-lg font-semibold text-foreground">Keeping the Balance</h2>
             <div className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
               <p>Some topics get more attention than others on the homepage, in the app's Feed and on social media. Small boats, for example, update every day, so they appear more often.</p>
