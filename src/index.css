@@ -64,3 +64,10 @@ html .c10-strip > span:first-child { display: none; }
 html .c10-strip .text-white, html .c10-strip .text-foreground { color: var(--c-ink-2) !important; font-weight: 600; }
 html .c10-strip > div, html .c10-strip .text-muted-foreground, html .c10-strip a, html .c10-strip svg { color: var(--c-muted) !important; }
 html .c10-strip a:hover { color: var(--c-ink) !important; }
+
+/* No coloured top bars on cards: a plain hairline, like the app */
+html .border-t-4 { border-top-width: 1px !important; border-top-color: var(--c-line) !important; }
+html .c10-lead.border-t-4 { border-top-color: var(--c-signal) !important; }
+/* Changes are never red or green: whether a change is good depends on who you ask */
+html [class*="text-emerald-"], html [class*="text-green-"], html [class*="text-red-"], html [class*="text-amber-"] { color: var(--c-ink-2) !important; }
+html [class*="bg-emerald-50"], html [class*="bg-green-50"], html [class*="bg-red-50"], html [class*="bg-amber-50"] { background-color: var(--c-raised) !important; }
