@@ -10,7 +10,7 @@ const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
 const MINT = "var(--c-s3)";
 const CREAM = "var(--c-card)";
-const LEAD_CSS = ".c10-lead{background:var(--c-ink) !important;border-color:var(--c-ink) !important;color:var(--c-card)}.c10-lead .text-muted-foreground{color:var(--c-raised) !important}.c10-lead .text-foreground,.c10-lead .text-card-foreground{color:var(--c-card) !important}.c10-lead button{color:var(--c-raised)}.c10-lead .bg-card.shadow-lg{color:var(--c-ink)}.c10-lead .bg-card.shadow-lg button{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [style*='color']{color:var(--c-ink) !important}.c10-lead .bg-card.shadow-lg [class*='bg-muted']{background:transparent !important}.c10-lead .bg-card.shadow-lg button:hover{background:var(--c-raised) !important}";
+const LEAD_CSS = ".c10-lead{border-color:var(--c-signal) !important;box-shadow:inset 0 0 0 1px var(--c-signal)}";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: GREEN }}>
@@ -25,7 +25,7 @@ function BrandStrip({ source, href, pad = "p5", dark, compact }: { source?: stri
   const cls = (compact ? "" : "ml-auto text-right ") + "min-w-0 truncate text-[11px]";
   return (
     <div className="mt-auto pt-5">
-      <div className={"flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : GREEN }}>
+      <div className={"c10-strip flex items-center gap-2 rounded-b-[22px] py-2.5 " + m} style={{ background: dark ? "var(--c-ink)" : GREEN }}>
         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white text-[10px] font-extrabold" style={{ color: GREEN }}>10</span>
         {compact ? null : <span className="whitespace-nowrap text-[12px] font-bold text-white">Civic 10 Downing Street</span>}
         {source ? (href ? <a href={href} target="_blank" rel="noreferrer" className={cls + " underline-offset-2 hover:underline"} style={{ color: "var(--c-comp)" }}>{source}</a> : <span className={cls} style={{ color: "var(--c-comp)" }}>{source}</span>) : null}

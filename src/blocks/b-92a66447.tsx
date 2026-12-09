@@ -42,7 +42,7 @@ const colFor = (s: string) => {
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return PAL[h % PAL.length];
 };
-const topBar = (c: string) => ({ borderTop: "4px solid " + c });
+const topBar = (_c: string) => ({ borderTop: "1px solid var(--c-line)" });
 const bn = (m: number) => (Math.abs(m) < 950 ? "£" + fmt(m) + "m" : "£" + nf(1, 1).format(m / 1000) + "bn");
 
 function toNum(v: unknown): number | null {

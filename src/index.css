@@ -62,7 +62,7 @@
 html .c10-strip { background: var(--c-raised) !important; border-top: 1px solid var(--c-line); }
 html .c10-strip > span:first-child { display: none; }
 html .c10-strip .text-white, html .c10-strip .text-foreground { color: var(--c-ink-2) !important; font-weight: 600; }
-html .c10-strip > div, html .c10-strip .text-muted-foreground, html .c10-strip a, html .c10-strip svg { color: var(--c-muted) !important; }
+html .c10-strip > div, html .c10-strip > span, html .c10-strip .text-muted-foreground, html .c10-strip a, html .c10-strip svg { color: var(--c-muted) !important; }
 html .c10-strip a:hover { color: var(--c-ink) !important; }
 
 /* No coloured top bars on cards: a plain hairline, like the app */

@@ -39,7 +39,7 @@ function Brand() {
 }
 const BLUE = "var(--c-ink)";
 const ORANGE = "var(--c-s3)";
-const topBar = (c: string) => ({ borderTop: "4px solid " + c });
+const topBar = (_c: string) => ({ borderTop: "1px solid var(--c-line)" });
 const GREEN = "var(--c-ink)";
 const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 

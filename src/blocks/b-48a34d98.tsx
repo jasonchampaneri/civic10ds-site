@@ -83,7 +83,7 @@ function fmtPeriod(p: string, rolling: boolean): string {
 }
 
 const GCOL: Record<string, string> = { People: "var(--c-ink)", Work: "var(--c-ink)", Education: "var(--c-ink)", Health: "var(--c-ink)", Housing: "var(--c-ink)" };
-const topBar = (c: string) => ({ borderTop: "4px solid " + c });
+const topBar = (_c: string) => ({ borderTop: "1px solid var(--c-line)" });
 
 const GREEN = "var(--c-ink)";
 const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)

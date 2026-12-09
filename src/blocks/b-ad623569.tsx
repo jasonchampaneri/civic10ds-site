@@ -187,7 +187,7 @@ const SERIES: SeriesDef[] = [
 ];
 const GROUPS = ["Hospital waiting", "Emergency care", "Cancer", "Capacity"];
 const GCOL: Record<string, string> = { "Hospital waiting": "var(--c-ink)", "Emergency care": "var(--c-ink)", Cancer: "var(--c-ink)", Capacity: "var(--c-ink)" };
-const topBar = (c: string) => ({ borderTop: "4px solid " + c });
+const topBar = (_c: string) => ({ borderTop: "1px solid var(--c-line)" });
 const GREEN = "var(--c-ink)";
 const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 

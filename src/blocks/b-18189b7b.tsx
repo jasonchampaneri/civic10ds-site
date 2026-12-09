@@ -58,7 +58,7 @@ const colFor = (s: string) => {
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return PAL[h % PAL.length];
 };
-const topBar = (c: string) => ({ borderTop: "4px solid " + c });
+const topBar = (_c: string) => ({ borderTop: "1px solid var(--c-line)" });
 
 function toNum(v: unknown): number | null {
   if (v === null || v === undefined || v === "") return null;

@@ -1051,7 +1051,7 @@ export default function Block() {
 
   return (
     <div ref={rootRef} className="container py-8 md:py-10">
-      <style>{".imm-lead button[aria-label='Share this']{color:var(--c-raised)}.imm-lead button[aria-label='Share this']:hover{background:var(--c-on-ink-12);color:var(--c-card)}"}</style>
+      <style>{""}</style>
       <div className="content space-y-8">
         <header>
           <Eyebrow>Immigration</Eyebrow>
@@ -1081,19 +1081,19 @@ export default function Block() {
                 { id: "emigration", label: "Leaving to live abroad", note: "for at least a year" },
                 { id: "non_uk_born", label: "Born abroad", note: "people living in the UK" },
               ].map((c) => (
-                <div key={c.id} id={"kpi-" + c.id} data-share-id={"kpi-" + c.id} className={"rounded-[20px] p-5 shadow-sm" + (c.lead ? " imm-lead" : "")} style={{ background: c.lead ? C.green : "var(--c-card)", border: c.lead ? "none" : "1px solid var(--c-line)", scrollMarginTop: 80 }}>
+                <div key={c.id} id={"kpi-" + c.id} data-share-id={"kpi-" + c.id} className={"rounded-[20px] p-5 shadow-sm" + (c.lead ? " imm-lead" : "")} style={{ background: "var(--c-card)", border: c.lead ? "1px solid var(--c-signal)" : "1px solid var(--c-line)", boxShadow: c.lead ? "inset 0 0 0 1px var(--c-signal)" : undefined, scrollMarginTop: 80 }}>
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: c.lead ? "var(--c-raised)" : C.muted }}>{c.label}</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: C.muted }}>{c.label}</p>
                     <div className="-my-2 -mr-2"><ShareMenu spec={() => tileSpec(c.id, c.label, c.note)} /></div>
                   </div>
-                  <p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums md:text-[34px]" style={{ color: c.lead ? "var(--c-card)" : C.ink }}>{big(K(c.id))}</p>
-                  <p className="mt-1 text-[13px]" style={{ color: c.lead ? "var(--c-raised)" : C.muted }}>
+                  <p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums md:text-[34px]" style={{ color: C.ink }}>{big(K(c.id))}</p>
+                  <p className="mt-1 text-[13px]" style={{ color: C.muted }}>
                     {c.note}, {c.id === "non_uk_born" ? "at " + (k(c.id).period || "") : yearTo(k(c.id).period || "")}
                   </p>
                   {c.id !== "non_uk_born" && P(c.id) !== null && K(c.id) !== null ? (
-                    <p className="mt-2 text-[13px] font-bold" style={{ color: c.lead ? "var(--c-card)" : C.ink }}>
+                    <p className="mt-2 text-[13px] font-bold" style={{ color: C.ink }}>
                       {(K(c.id) as number) < (P(c.id) as number) ? "▼ Down " : "▲ Up "}{int(Math.abs((K(c.id) as number) - (P(c.id) as number)))}
-                      <span className="font-normal" style={{ color: c.lead ? "var(--c-raised)" : C.muted }}> on the year before</span>
+                      <span className="font-normal" style={{ color: C.muted }}> on the year before</span>
                     </p>
                   ) : null}
                 </div>

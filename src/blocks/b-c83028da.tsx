@@ -77,7 +77,7 @@ const LABELS: Record<string, string> = {
 const label = (s: string) => LABELS[s] ?? s;
 const KCOL: Record<string, string> = { "Asking for help": "var(--c-ink)", "Support provided": "var(--c-ink)" };
 const GCOLS = ["var(--c-ink)", "var(--c-ink)", "var(--c-ink)", "var(--c-ink)"];
-const topBar = (c: string) => ({ borderTop: "4px solid " + c });
+const topBar = (_c: string) => ({ borderTop: "1px solid var(--c-line)" });
 const GREEN = "var(--c-ink)";
 const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 

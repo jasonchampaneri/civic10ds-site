@@ -50,7 +50,7 @@ const SAGE = "var(--c-s2)";
 const LSAGE = "var(--c-comp)";
 const STONE = "var(--c-comp)";
 const PAL = [GREEN, CHARCOAL, SAGE, LSAGE, STONE];
-const topBar = (c: string) => ({ borderTop: "4px solid " + c });
+const topBar = (_c: string) => ({ borderTop: "1px solid var(--c-line)" });
 const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------

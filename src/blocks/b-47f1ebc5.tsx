@@ -63,7 +63,7 @@ const RED = "var(--c-ink)";
 const TEAL = "var(--c-ink)";
 const PURPLE = "var(--c-ink)";
 const ORANGE = "var(--c-ink)";
-const topBar = (c: string) => ({ borderTop: "4px solid " + c });
+const topBar = (_c: string) => ({ borderTop: "1px solid var(--c-line)" });
 const BRASS = "var(--c-s3)"; // mint, the second colour (was mustard)
 
 // ---------- The Civic 10DS card look (as on the Immigration page) ----------
