@@ -57,3 +57,10 @@
 /* Softr's layout helpers, as on the live site */
 @utility container { max-width: 100%; width: auto; padding-left: var(--container-x); padding-right: var(--container-x); }
 @utility content { max-width: var(--container-max-width); margin-left: auto; margin-right: auto; }
+
+/* Card footers ("Civic 10 Downing Street" strip): quiet, on the raised surface, in both themes */
+html .c10-strip { background: var(--c-raised) !important; border-top: 1px solid var(--c-line); }
+html .c10-strip > span:first-child { display: none; }
+html .c10-strip .text-white, html .c10-strip .text-foreground { color: var(--c-ink-2) !important; font-weight: 600; }
+html .c10-strip > div, html .c10-strip .text-muted-foreground, html .c10-strip a, html .c10-strip svg { color: var(--c-muted) !important; }
+html .c10-strip a:hover { color: var(--c-ink) !important; }
