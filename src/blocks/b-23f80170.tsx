@@ -323,7 +323,7 @@ export default function Block() {
   return (
     <div className="container pb-3 pt-5 md:pb-4 md:pt-10">
       <div className="content">
-        <div className="grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-8">
+        <div className="grid max-w-[760px] gap-4 md:gap-8">
           {/* left: headline, search, buttons */}
           <div className="flex min-w-0 flex-col justify-center gap-3 md:gap-4">
             <h1 className="text-[28px] font-extrabold leading-[1.1] tracking-tight text-foreground md:text-[44px] md:leading-[1.08]">{heading}</h1>
@@ -427,37 +427,8 @@ export default function Block() {
                       <ArrowRight className="h-4 w-4" />
                     </a>
                   )}
-                  <a
-                    href={APP_URL}
-                    className="col-span-2 flex h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[var(--c-line)] bg-card text-[14px] font-semibold text-[var(--c-ink)] no-underline hover:border-[var(--c-ink)]"
-                  >
-                    <Smartphone className="h-4 w-4 text-[var(--c-ink)]" />
-                    Get the Free iPhone App
-                  </a>
                 </div>
 
-                {examples.length > 0 ? (
-                  <div className="flex flex-col gap-2">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{askTitle}</p>
-                    {/* phone: one swipeable row; desktop: wraps */}
-                    <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 md:flex-wrap md:overflow-visible">
-                      {examples.map((x) => (
-                        <button
-                          key={x.id}
-                          type="button"
-                          onClick={() => setOpen(open && open.id === x.id ? null : x)}
-                          aria-pressed={!!open && open.id === x.id}
-                          className={
-                            "inline-flex h-9 flex-none items-center gap-1.5 rounded-full border px-3.5 text-sm " +
-                            (open && open.id === x.id ? "border-[var(--c-ink)] bg-[var(--c-ink)] text-white" : "border-[var(--c-line)] bg-card text-foreground hover:border-[var(--c-ink)]")
-                          }
-                        >
-                          {x.q}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
 
                 <div className="hidden flex-wrap gap-2 md:flex">
                   <a href="/your-mp" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--c-ink)] px-3.5 text-sm font-semibold text-white no-underline hover:bg-[var(--c-ink)]">
@@ -470,10 +441,6 @@ export default function Block() {
                       <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                   )}
-                  <a href={APP_URL} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--c-ink)] bg-card px-3.5 text-sm font-semibold text-[var(--c-ink)] no-underline hover:bg-[var(--c-ink)]/5">
-                    <Smartphone className="h-3.5 w-3.5" />
-                    Get the iPhone App
-                  </a>
                   {examples.length === 0 &&
                     chips.map((c: string) => (
                       <button key={c} type="button" onClick={() => setText(c)} className="inline-flex h-9 items-center rounded-full border border-[var(--c-line)] bg-card px-3.5 text-sm text-foreground hover:border-[var(--c-ink)]">
@@ -484,97 +451,14 @@ export default function Block() {
               </>
             )}
 
-            {/* jump links, phone */}
-            <nav aria-label="Sections on this page" className="flex gap-2 overflow-x-auto pb-0.5 md:hidden">
-              {JUMPS.map((j) => (
-                <a
-                  key={j.id}
-                  href={"#" + j.id}
-                  onClick={(e) => jump(e, j.id)}
-                  className="inline-flex h-9 flex-none items-center rounded-full border border-[var(--c-line)] bg-card px-3.5 text-[13px] font-semibold text-foreground no-underline"
-                >
-                  {j.id === "world" ? "UK vs world" : j.label}
-                </a>
-              ))}
-            </nav>
-
-            {/* latest update, phone: one line */}
-            {rows[0] && (
-              <div className="rounded-xl border bg-card px-3 py-2.5 md:hidden">
-                <UpdRow r={rows[0]} oneLine />
-              </div>
-            )}
-
-            {/* next official release, phone: one line */}
-            {coming[0] && (
-              <a href="/coming-up" className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 text-sm no-underline md:hidden">
-                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--c-ink)]">Next</span>
-                <span className="min-w-0 flex-1 truncate text-foreground">
-                  {coming[0].day}{coming[0].time ? " " + coming[0].time : ""} · {coming[0].topic}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--c-ink)]" />
-              </a>
-            )}
-          </div>
-
-          {/* right: latest updates, desktop */}
-          <div className="hidden min-w-0 flex-col gap-3 rounded-2xl border bg-card px-5 py-5 md:flex">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{updTitle}</p>
-            {updQ.status === "pending" && (
-              <div className="space-y-2">
-                {[0, 1, 2].map((i) => (
-                  <Skeleton key={i} className="h-5 w-full rounded" />
-                ))}
-              </div>
-            )}
-            {updQ.status === "error" && <p className="text-sm text-muted-foreground">Updates couldn't be loaded. Please refresh the page.</p>}
-            {rows.map((r, i) => (
-              <UpdRow key={i} r={r} />
-            ))}
-            {coming.length > 0 && (
-              <div className="flex flex-col gap-2 border-t pt-3">
-                <p className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                  <span>Coming up</span>
-                  <a href="/coming-up" className="normal-case tracking-normal text-[var(--c-ink)] underline underline-offset-2">See all</a>
-                </p>
-                {coming.map((c, i) => (
-                  <a key={i} href={c.link || "/coming-up"} className="flex items-baseline gap-3 text-sm no-underline hover:opacity-80">
-                    <span className="w-[118px] shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-muted-foreground">
-                      {c.day}{c.time ? " " + c.time : ""}
-                    </span>
-                    <span className="min-w-0 flex-1 text-foreground">{c.topic}</span>
-                  </a>
-                ))}
-              </div>
-            )}
             {audit && (
-              <div className="mt-auto flex items-start gap-2 border-t pt-3 text-xs text-muted-foreground">
-                <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-[var(--c-ink)]" />
-                <p>
-                  Accuracy audit last completed {audit.label}
-                  {audit.pages ? " · " + audit.pages + " pages checked" : ""}
-                  {audit.next ? " · next due " + audit.next : ""}
-                </p>
-              </div>
+              <p className="flex items-start gap-2 text-xs text-muted-foreground">
+                <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-[var(--c-signal)]" />
+                <span>Every figure checked against its source. Last accuracy audit {audit.label}.</span>
+              </p>
             )}
           </div>
         </div>
-
-        {/* jump links, desktop */}
-        <nav aria-label="Sections on this page" className="mt-8 hidden md:block">
-          <div className="inline-flex flex-wrap gap-2 rounded-full border bg-card p-1.5">
-            {JUMPS.map((j) => (
-              <a
-                key={j.id}
-                href={"#" + j.id}
-                onClick={(e) => jump(e, j.id)}
-                className="inline-flex h-[34px] items-center rounded-full px-4 text-[13px] font-semibold text-foreground no-underline hover:bg-[var(--c-raised)]"
-              >
-                {j.label}
-              </a>
-            ))}
-          </div>
-        </nav>
       </div>
     </div>
   );

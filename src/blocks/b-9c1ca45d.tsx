@@ -1106,24 +1106,6 @@ export default function Block() {
   return (
     <div ref={rootRef} className="container py-4 md:py-6">
       <section id="glance" style={{ scrollMarginTop: 80 }} className="content flex flex-col gap-3 md:gap-4">
-        <a
-          href="/daily-number"
-          className="group mb-2 flex items-center justify-between gap-4 rounded-2xl px-4 py-3.5 text-white shadow-sm transition-opacity hover:opacity-95 md:px-6 md:py-4"
-          style={{ backgroundColor: GREEN }}
-        >
-          <span className="flex min-w-0 items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-extrabold" style={{ color: GREEN }}>
-              10
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider opacity-80">The Daily Question</span>
-              <span className="block font-bold leading-snug md:text-lg">How well do you know the UK? Today's question is ready.</span>
-            </span>
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold" style={{ color: GREEN }}>
-            Answer →
-          </span>
-        </a>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-[21px] font-bold tracking-tight md:text-2xl">{title}</h2>
@@ -1168,7 +1150,6 @@ export default function Block() {
                 {toggleLabel}
               </button>
             )}
-            {g7["Ranking"] ? <G7Card g={g7} /> : null}
             <p className="text-[11px] leading-snug text-muted-foreground">{footnote}</p>
           </>
         )}
