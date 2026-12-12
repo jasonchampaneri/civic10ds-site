@@ -789,9 +789,9 @@ function tileHeadline(r: Row, fig: string, c: { dir: -1 | 0 | 1; text: string } 
   if (r.unit !== "date" && n === null) return undefined;
   const per = r.period.replace(/\s*\([^)]*\)/g, "").trim();
   const H: Record<string, () => string | undefined> = {
-    budget_date: () => (r.period ? `The next Bank Rate decision is on ${r.period}` : undefined),
+    budget_date: () => (r.period ? `The Bank of England's next interest rate decision is on ${r.period}` : undefined),
     cpi: () => `CPI inflation is ${fig}`,
-    bank_rate: () => `Bank Rate is ${fig}`,
+    bank_rate: () => `The Bank of England's interest rate is ${fig}`,
     gilt_10y: () => `The 10-year gilt yield is ${fig}`,
     diesel: () => `Diesel costs ${fig} a litre on average`,
     petrol: () => `Petrol costs ${fig} a litre on average`,

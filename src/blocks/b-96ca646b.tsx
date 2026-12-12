@@ -17,7 +17,7 @@ const DOESNT = [
 
 const CHECKS = [
   { t: "The Source Itself", d: "Audited figures are compared with the producer's own published page or data file." },
-  { t: "Plain-Code Checks", d: "Every morning, a script with no AI in it fetches the headline figures (inflation, growth, unemployment, debt, Bank Rate and gilt yields) straight from the ONS and the Bank of England and compares them with what the site shows. Any difference is emailed to Jason. Other scripts flag anything that should have updated but hasn't, and small boat figures are compared with the Home Office page every hour during the day." },
+  { t: "Plain-Code Checks", d: "Every morning, a script with no AI in it fetches the headline figures (inflation, growth, unemployment, debt, the interest rate and gilt yields) straight from the ONS and the Bank of England and compares them with what the site shows. Any difference is emailed to Jason. Other scripts flag anything that should have updated but hasn't, and small boat figures are compared with the Home Office page every hour during the day." },
   { t: "A Person", d: "Jason reviews every audit and approves every correction. Errors are listed on the Corrections page." },
 ];
 

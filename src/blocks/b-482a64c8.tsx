@@ -18,7 +18,7 @@ const CARDS = [
   {
     icon: Clock,
     title: "How Up to Date It Is",
-    body: "Figures update automatically. Most are refreshed every morning, headline releases such as inflation, jobs, GDP and Bank Rate the same day, and small boat figures are checked against the Home Office page every hour through the day. Each card shows the period it covers and when it was last updated.",
+    body: "Figures update automatically. Most are refreshed every morning, headline releases such as inflation, jobs, GDP and the interest rate the same day, and small boat figures are checked against the Home Office page every hour through the day. Each card shows the period it covers and when it was last updated.",
   },
   {
     icon: AlertCircle,
@@ -30,7 +30,7 @@ const CARDS = [
 const PAGES = [
   { label: "Small Boat Crossings", note: "Daily, weekly and yearly Home Office figures", href: "/small-boat-channel-crossings" },
   { label: "Your MP and Council", note: "Finances, council tax, crime, jobs and schools for every council in England", href: "/councils" },
-  { label: "Economy", note: "Inflation, Bank Rate, GDP, debt and gilts", href: "/tax-fiscal-spending-key-economic-indicators-page" },
+  { label: "Economy", note: "Inflation, interest rates, GDP, debt and gilts", href: "/tax-fiscal-spending-key-economic-indicators-page" },
   { label: "NHS and Adult Social Care", note: "Waiting lists, A&E, cancer, ambulances, delayed discharges", href: "/nhs-adult-social-care" },
   { label: "Tax and Spending", note: "What the government collects and where it goes", href: "/spending-page" },
   { label: "MPs' Financial Interests", note: "From the Register of Members' Financial Interests", href: "/mp-financial-interests-disclosures-page" },

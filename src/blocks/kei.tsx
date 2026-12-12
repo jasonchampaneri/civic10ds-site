@@ -1187,8 +1187,8 @@ export default function Block() {
           const d = s.pts[n - 1].v - s.pts[k - 1].v;
           const when = s.pts[k].label;
           change = (d > 0 ? "▲ " : "▼ ") + nf(0, 2).format(Math.abs(d)) + " points since " + when;
-          headline = "Bank Rate is " + big + ", " + (d > 0 ? "up " : "down ") + nf(0, 2).format(Math.abs(d)) + " points since " + when;
-        } else headline = "Bank Rate is " + big;
+          headline = "The interest rate is " + big + ", " + (d > 0 ? "up " : "down ") + nf(0, 2).format(Math.abs(d)) + " points since " + when;
+        } else headline = "The interest rate is " + big;
       } else if (pv !== null && n > 1) {
         const per = s.pts[n - 1].x - s.pts[n - 2].x > 60 * 86400000 ? "quarter" : "month";
         const d = val - pv;
@@ -1267,7 +1267,7 @@ export default function Block() {
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {stat(cpi, C.green, "Inflation (CPI)", "pct", "How fast prices are rising compared with a year ago. The Bank of England aims for 2%.", URL_CPI)}
-              {stat(br, C.green, "Bank Rate", "pct2", "The Bank of England's main interest rate. It shapes mortgage and savings rates.", URL_BOE)}
+              {stat(br, C.green, "Interest Rate", "pct2", "The Bank of England's main interest rate (Bank Rate). It shapes mortgage and savings rates.", URL_BOE)}
               {stat(gdp, C.green, "GDP growth", "pct", "How much the economy grew in the latest quarter compared with the one before.", URL_GDP)}
               {stat(une, C.green, "Unemployment", "pct", "Share of people aged 16 and over who are out of work and looking for a job, three-month average.", URL_UNE)}
               {stat(dgdp, C.green, "Debt as a share of GDP", "pct", "Public sector net debt, excluding public sector banks, against the size of the economy.", URL_PSF)}
@@ -1276,7 +1276,7 @@ export default function Block() {
 
             {rangeBar}
 
-            <Section title="Prices and Interest Rates" intro="Inflation is the pace at which prices rise. The Bank of England raises Bank Rate to slow it and cuts it to support the economy.">
+            <Section title="Prices and Interest Rates" intro="Inflation is the pace at which prices rise. The Bank of England raises its interest rate to slow it and cuts it to support the economy.">
               <div className="grid gap-4 md:grid-cols-2">
                 {has("cpi") && (
                   <ChartCard shareId="inflation" share={kLine("inflation", "UK inflation (CPI, annual rate)", "Source: ONS · " + cpi.label, pctTick, [{ pts: win(cpi.pts), color: C.green, label: "CPI " + pct1(lastOf(win(cpi.pts))) }, { pts: target("cpi"), color: C.grey, dashed: true, label: "2% target" }], { headline: "UK inflation is " + pct1(lastOf(win(cpi.pts))) + ", against the Bank of England's 2% target" })} accent={C.green} title="Inflation (CPI, annual rate)" big={last("cpi") ? pct1(last("cpi")!.v) : undefined} sub={cpi.period} legend={[{ name: "CPI inflation", pts: [], color: C.green }, { name: "2% target", pts: [], color: C.grey, dash: true }]} source={"ONS: " + cpi.label} url={URL_CPI} note="CPI measures how much more a typical basket of goods and services costs than it did a year earlier. The Bank of England's target is 2%.">
@@ -1284,8 +1284,8 @@ export default function Block() {
                   </ChartCard>
                 )}
                 {has("bank_rate") && has("gilt_10y") && (
-                  <ChartCard shareId="bank-rate-gilts" share={kLine("bank-rate-gilts", "UK Bank Rate and the 10-year gilt yield", "Source: Bank of England database · month-end figures", pctTick, [{ pts: win(br.pts), color: C.green, label: "Bank Rate " + nf(2, 2).format(lastOf(win(br.pts))) + "%" }, { pts: win(gilt.pts), color: C.charcoal, label: "10-year gilt " + nf(2, 2).format(lastOf(win(gilt.pts))) + "%" }], { headline: "Bank Rate is " + nf(2, 2).format(lastOf(win(br.pts))) + "% and the 10-year gilt yield is " + nf(2, 2).format(lastOf(win(gilt.pts))) + "%" })} accent={C.green} title="Bank Rate and the 10-year gilt yield" legend={[{ name: "Bank Rate", pts: [], color: C.green }, { name: "10-year gilt yield", pts: [], color: C.charcoal }]} source="Bank of England database" url={URL_BOE} note="Bank Rate is set by the Bank of England. The gilt yield is set by lenders in the market and shows what it costs the government to borrow for ten years. Month-end figures.">
-                    <LineChart label="Bank Rate and gilt yield over time" series={[{ name: "Bank Rate", pts: win(br.pts), color: C.green }, { name: "10-year gilt yield", pts: win(gilt.pts), color: C.charcoal }]} fmtTick={(v) => nf(0, 1).format(v) + "%"} fmtTip={(v) => nf(2, 2).format(v) + "%"} />
+                  <ChartCard shareId="bank-rate-gilts" share={kLine("bank-rate-gilts", "UK interest rate and the 10-year gilt yield", "Source: Bank of England database · month-end figures", pctTick, [{ pts: win(br.pts), color: C.green, label: "Bank Rate " + nf(2, 2).format(lastOf(win(br.pts))) + "%" }, { pts: win(gilt.pts), color: C.charcoal, label: "10-year gilt " + nf(2, 2).format(lastOf(win(gilt.pts))) + "%" }], { headline: "Bank Rate is " + nf(2, 2).format(lastOf(win(br.pts))) + "% and the 10-year gilt yield is " + nf(2, 2).format(lastOf(win(gilt.pts))) + "%" })} accent={C.green} title="Bank Rate and the 10-year gilt yield" legend={[{ name: "Bank Rate", pts: [], color: C.green }, { name: "10-year gilt yield", pts: [], color: C.charcoal }]} source="Bank of England database" url={URL_BOE} note="Bank Rate is set by the Bank of England. The gilt yield is set by lenders in the market and shows what it costs the government to borrow for ten years. Month-end figures.">
+                    <LineChart label="Interest rate and gilt yield over time" series={[{ name: "Interest rate", pts: win(br.pts), color: C.green }, { name: "10-year gilt yield", pts: win(gilt.pts), color: C.charcoal }]} fmtTick={(v) => nf(0, 1).format(v) + "%"} fmtTip={(v) => nf(2, 2).format(v) + "%"} />
                   </ChartCard>
                 )}
               </div>
