@@ -863,7 +863,7 @@ function Tile({ r, i }: { r: Row; i: number }) {
   };
 
   const inner = (
-    <div className="flex h-full flex-col gap-[3px] rounded-xl border border-t-[3px] border-t-[var(--c-ink)] bg-card px-3 py-[11px] text-card-foreground transition-shadow hover:shadow-md md:gap-1 md:rounded-[14px] md:px-4 md:py-3.5">
+    <div className="flex h-full flex-col gap-[3px] rounded-xl border border-t border-t-[var(--c-line)] bg-card px-3 py-[11px] text-card-foreground transition-shadow hover:shadow-md md:gap-1 md:rounded-[14px] md:px-4 md:py-3.5">
       <p className="min-h-[28px] pr-7 text-[11px] font-semibold normal-case leading-tight tracking-normal md:uppercase text-muted-foreground md:min-h-0 md:text-[11px] md:tracking-[0.06em]">
         {r.label}
       </p>
@@ -947,7 +947,7 @@ function G7Card({ g }: { g: Record<string, string> }) {
   return (
     <div className="relative">
     <div className="absolute right-2 top-2 z-10" onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}><ShareMenu small align="right" spec={spec} /></div>
-    <a href="/uk-vs-the-world" data-share-id="g7-growth" className="block rounded-xl border border-t-[3px] border-t-[var(--c-ink)] bg-card px-4 py-4 text-card-foreground no-underline transition-shadow hover:shadow-md md:rounded-[14px] md:px-5">
+    <a href="/uk-vs-the-world" data-share-id="g7-growth" className="block rounded-xl border border-t border-t-[var(--c-line)] bg-card px-4 py-4 text-card-foreground no-underline transition-shadow hover:shadow-md md:rounded-[14px] md:px-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
         <div className="min-w-0 md:max-w-[46%]">
           <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">UK in the G7 · {label}</p>
