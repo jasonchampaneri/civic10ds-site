@@ -19,8 +19,9 @@ const SECTIONS = [
         "Messages you send us. If you use the Get in Touch form we collect your name, email address and message, and the topic you chose. If you email us directly, for example to request data access, we keep your email address and message so that we can reply.",
         "Technical information. Like most websites, our hosting provider, Cloudflare, receives your IP address, browser and device type and the pages requested. This is used to keep the site secure and working. Cloudflare also gives us simple visitor statistics, such as pages viewed, which site a visitor came from, country and device type. These statistics use no cookies and do not identify you.",
         "Our former newsletter. We stopped the weekly email in December 2026 and no longer take sign-ups. If you subscribed, MailerLite still holds your email address, the topics you ticked and the date you confirmed. We will not email you again, and you can ask us to delete these details at any time.",
+        "Your account, if you make one. Accounts are optional: you can use the website and the app without one. If you sign in on the website or in the app, we keep your email address and the figures and alerts you choose to save, so they are the same on every device. If you use Sign in with Apple, we receive the email address Apple gives us, which can be a private relay address that hides your real one. We send sign-in codes from info@civic10ds.co.uk. We do not use your email address for anything else, and we never send marketing.",
         "Find your MP. If you type a postcode, your browser sends it to postcodes.io (which uses Office for National Statistics data) to find your constituency and council, and then asks UK Parliament's public data services for your MP's details. Civic 10DS does not store or see the postcode you type, and it is not linked to you.",
-        "The Civic 10DS app. The app has no account and collects no personal data. In My area you can type a postcode, or tap Use my location and allow it, to find your council and MP. The postcode, or your location rounded to about 100 metres, is sent once to postcodes.io for that lookup and is not stored by the app or by us. Your chosen council, constituency and chosen figures are kept on your phone only. The optional reminders are notifications set on your phone; they need no account and send nothing to us. To show your MP, the app asks the public data services of UK Parliament for their details, recent votes and official portrait. To show Bills in Parliament and Figures due out, the app asks UK Parliament's Bills service and GOV.UK's public release calendar for that public information. The figures themselves come from our data feed, which runs on Google Apps Script. Nothing about you is sent with these requests beyond what any website visit involves, such as your IP address.",
+        "The Civic 10DS app. Apart from an optional account (above), the app collects no personal data. Details you enter on the You tab, such as your mortgage or take-home pay, are kept on your phone only and are never sent to us or saved to your account. In Your Area you can type a postcode, or tap Use my location and allow it, to find your council and MP. The postcode, or your location rounded to about 100 metres, is sent once to postcodes.io for that lookup and is not stored by the app or by us. Your chosen council, constituency and chosen figures are kept on your phone only. The optional reminders are notifications set on your phone; they need no account and send nothing to us. To show your MP, the app asks the public data services of UK Parliament for their details, recent votes and official portrait. To show Bills in Parliament and Figures due out, the app asks UK Parliament's Bills service and GOV.UK's public release calendar for that public information. The figures themselves come from our data feed, which runs on Google Apps Script. Nothing about you is sent with these requests beyond what any website visit involves, such as your IP address.",
         "Anonymous totals in the app. If you tap a reaction such as \"Surprised\", share a figure, or answer the Daily Question, the app adds one to an anonymous running total so it can show how other people responded. Only the total is kept: which figure or answer, and how many. No name, account, device identifier or location is sent or stored with it, and it cannot be linked to you. Your own reactions, answers and streak are kept on your phone.",
       ],
       "We do not collect anything else about you, and every page of figures can be used without giving us any personal information.",
@@ -31,6 +32,7 @@ const SECTIONS = [
     b: [
       [
         "To read and reply to your message, and to fix errors you report (legitimate interests, and steps you ask us to take).",
+        "To run your account, if you make one: to sign you in and keep the figures and alerts you save (to provide the service you ask for).",
         "To keep the site secure and working properly (legitimate interests).",
         "To meet legal obligations where they apply.",
       ],
@@ -46,8 +48,8 @@ const SECTIONS = [
         "Google (Google Sheets) stores messages sent through the Get in Touch form.",
         "MailerLite stores the email addresses of people who subscribed to our former newsletter.",
         "postcodes.io looks up postcodes typed into Find your MP, and postcodes or locations used in the app's My area, under its own privacy policy. UK Parliament's public data services then provide the MP's details.",
-        "Supabase stores the app's anonymous running totals on servers in London. Like most web services it briefly logs the IP address of each request for security. We do not use these logs.",
-        "Google (Apps Script) serves the figures to the app.",
+        "Supabase stores accounts (email addresses and saved figures and alerts) and the app's anonymous running totals on servers in London. Like most web services it briefly logs the IP address of each request for security. We do not use these logs.",
+        "Google (Apps Script) serves the figures to the app. Google Workspace sends sign-in code emails from info@civic10ds.co.uk.",
         "UK Parliament's Bills service and GOV.UK provide the bills and release dates shown in the app.",
       ],
       "Some of these providers are based outside the UK. Where that is the case, they rely on recognised safeguards for international transfers. We may also disclose information if the law requires us to.",
@@ -64,7 +66,7 @@ const SECTIONS = [
   {
     t: "How long we keep it",
     b: [
-      "We keep messages only for as long as needed to deal with them and to keep a record of corrections we have made. Former newsletter subscribers' details are kept until we delete the list or you ask us to remove them. You can ask us to delete either at any time, and we will do so unless the law requires us to keep it.",
+      "We keep messages only for as long as needed to deal with them and to keep a record of corrections we have made. Former newsletter subscribers' details are kept until we delete the list or you ask us to remove them. Accounts are kept until you delete them, which you can do at any time on the Account page of the website or on the You tab in the app; this deletes your email address and everything saved to the account straight away. You can ask us to delete either at any time, and we will do so unless the law requires us to keep it.",
     ],
   },
   {

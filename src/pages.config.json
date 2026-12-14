@@ -365,5 +365,13 @@
    "embed-figure"
   ],
   "bare": true
+ },
+ {
+  "route": "/account",
+  "title": "Sign In | Civic 10DS",
+  "description": "Sign in with your email to keep the figures you follow, on the website and in the Civic 10DS app.",
+  "blocks": [
+   "account"
+  ]
  }
 ]

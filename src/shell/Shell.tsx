@@ -61,6 +61,14 @@ function Dropdown({ item }: { item: Item }) {
   );
 }
 
+// Sign In / Account in the header (14 Dec 2026). Reads only whether a session is saved, so the sign-in code is not
+// loaded on every page.
+function AccountLink({ className }: { className: string }) {
+  const [signed, setSigned] = useState(false);
+  useEffect(() => { try { setSigned(!!localStorage.getItem("c10-auth")); } catch {} }, []);
+  return <a href="/account" className={className}>{signed ? "Account" : "Sign In"}</a>;
+}
+
 export function Header() {
   const [mobile, setMobile] = useState(false);
   return (
@@ -72,6 +80,7 @@ export function Header() {
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {MENU.map((m) => (m.children ? <Dropdown key={m.label} item={m} /> : <a key={m.label} href={m.href} className="px-2.5 py-2 text-sm font-medium text-[var(--c-ink-2)] no-underline hover:text-[var(--c-ink)]">{m.label}</a>))}
           </nav>
+          <AccountLink className="hidden px-2.5 py-2 text-sm font-medium text-[var(--c-ink-2)] no-underline hover:text-[var(--c-ink)] lg:inline-flex" />
           <a href="https://apps.apple.com/gb/app/civic-10ds/id6826836419" className="hidden h-10 items-center rounded-full bg-[var(--c-ink)] px-4 text-sm font-medium text-[var(--c-bg)] no-underline lg:inline-flex">Get the App</a>
           <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--c-line)] lg:hidden" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile((o) => !o)}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">{mobile ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
@@ -90,6 +99,7 @@ export function Header() {
               ) : <a href={m.href} className="block py-2 text-[15px] font-medium text-[var(--c-ink)] no-underline">{m.label}</a>}
             </div>
           ))}
+          <div className="py-2"><AccountLink className="block py-2 text-[15px] font-medium text-[var(--c-ink)] no-underline" /></div>
         </nav>
       ) : null}
     </header>
