@@ -1,8 +1,8 @@
 /since / 301
 /compare / 301
 /data-access /data 301
-/login / 301
-/sign-up / 301
+/login /account 301
+/sign-up /account 301
 /onboarding / 301
 /forgot-password / 301
 /reset-password / 301
