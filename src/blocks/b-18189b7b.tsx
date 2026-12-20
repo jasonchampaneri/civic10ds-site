@@ -1137,15 +1137,15 @@ function Cite({ href, children }: { href: string; children: React.ReactNode }) {
 
 const TFL_URL = "https://tfl.gov.uk/modes/driving/ultra-low-emission-zone";
 const CC_URL = "https://tfl.gov.uk/modes/driving/congestion-charge";
-const TFL_MONTHS = ["Apr 2026", "May 2026", "Jun 2026"];
+const TFL_MONTHS = ["Jul 2026", "Aug 2026", "Sep 2026"];
 const TFL_ROWS: { label: string; v: string[] }[] = [
-  { label: "ULEZ compliance rate (vehicles seen)", v: ["97.7%", "97.7%", "97.7%"] },
-  { label: "Non-compliant vehicles seen a day (average)", v: ["50,531", "51,116", "51,387"] },
-  { label: "Non-compliant vehicles that paid the charge, a day", v: ["21,715", "21,711", "21,410"] },
-  { label: "Penalty charge notices issued a day", v: ["4,259", "4,371", "4,339"] },
-  { label: "Penalty charge notices issued in the month", v: ["127,782", "135,503", "130,169"] },
+  { label: "ULEZ compliance rate (vehicles seen)", v: ["97.7%", "97.7%", "97.8%"] },
+  { label: "Non-compliant vehicles seen a day (average)", v: ["50,906", "47,702", "47,537"] },
+  { label: "Non-compliant vehicles that paid the charge, a day", v: ["21,603", "20,193", "19,946"] },
+  { label: "Penalty charge notices issued a day", v: ["4,352", "3,962", "3,928"] },
+  { label: "Penalty charge notices issued in the month", v: ["134,923", "122,822", "117,841"] },
 ];
-const TFL_TYPES: [string, string][] = [["Cars", "98.2%"], ["Vans", "94.2%"], ["Motorcycles", "96.9%"], ["Minibuses", "88.3%"]];
+const TFL_TYPES: [string, string][] = [["Cars", "98.3%"], ["Vans", "94.6%"], ["Motorcycles", "97.0%"], ["Minibuses", "89.4%"]];
 
 export default function Block() {
   const title = useTextSetting({ name: "title", label: "Section title", initialValue: "Transport and Infrastructure at a Glance" });
@@ -1154,7 +1154,7 @@ export default function Block() {
     name: "footnote",
     label: "Footnote",
     initialValue:
-      "Sources: Department for Transport (DfT) road traffic estimates, reported road casualties, road conditions in England, local road maintenance ratings, vehicle licensing statistics, bus statistics, daily domestic transport use by mode and Transport Statistics Great Britain (public expenditure); Office of Rail and Road (ORR) passenger rail usage and performance tables; Civil Aviation Authority UK airport data; Home Office police powers and procedures (roads policing); Transport for London ULEZ Key Fact Sheet (April to June 2026). Road traffic, casualty and road-condition figures cover Great Britain or England as labelled. Casualty figures for the latest year are provisional. Speeding figures cover England and Wales excluding the Metropolitan Police and are labelled Official Statistics in Development. Rail periods are 13 four-week periods a year. Spending is public expenditure on transport by all levels of government in cash terms unless a chart says real terms; the year shown is the financial year ending in that year. The ULEZ figures are copied by hand from TfL's published fact sheet and updated when TfL publishes a new one.",
+      "Sources: Department for Transport (DfT) road traffic estimates, reported road casualties, road conditions in England, local road maintenance ratings, vehicle licensing statistics, bus statistics, daily domestic transport use by mode and Transport Statistics Great Britain (public expenditure); Office of Rail and Road (ORR) passenger rail usage and performance tables; Civil Aviation Authority UK airport data; Home Office police powers and procedures (roads policing); Transport for London ULEZ Key Fact Sheet (July to September 2026). Road traffic, casualty and road-condition figures cover Great Britain or England as labelled. Casualty figures for the latest year are provisional. Speeding figures cover England and Wales excluding the Metropolitan Police and are labelled Official Statistics in Development. Rail periods are 13 four-week periods a year. Spending is public expenditure on transport by all levels of government in cash terms unless a chart says real terms; the year shown is the financial year ending in that year. The ULEZ figures are copied by hand from TfL's published fact sheet and updated when TfL publishes a new one.",
   });
 
   const kQ = useAll(useRecords({ from: ds.kpis, select: kpiSelect, count: 100 }));
@@ -1438,7 +1438,7 @@ export default function Block() {
             <Section title="London's ULEZ and the congestion charge" intro="The Ultra Low Emission Zone covers all of Greater London (1,500 sq km) and has done since 29 August 2023. These figures are Transport for London's own.">
               <div className="grid gap-4 md:grid-cols-3">
                 <div className="min-w-0 md:col-span-2">
-                  <Panel title="ULEZ key figures, April to June 2026" foot={<span>Source: <Cite href={TFL_URL}>Transport for London, ULEZ Key Fact Sheet, 1 April to 30 June 2026</Cite>. Copied by hand and updated when TfL publishes a new fact sheet.</span>}>
+                  <Panel title="ULEZ key figures, July to September 2026" foot={<span>Source: <Cite href={TFL_URL}>Transport for London, ULEZ Key Fact Sheet, 1 July to 30 September 2026</Cite>. Copied by hand and updated when TfL publishes a new fact sheet.</span>}>
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead>
@@ -1459,7 +1459,7 @@ export default function Block() {
                     </div>
                   </Panel>
                 </div>
-                <Panel title="Compliance by vehicle type, June 2026" sid="ulez-compliance" share={barSpec("ulez-compliance", "London ULEZ compliance by vehicle type, June 2026", "Share of vehicles seen that meet the ULEZ standard", TFL_TYPES.map((t) => ({ label: t[0], v: parseFloat(t[1]), text: t[1] })), "TfL ULEZ Key Fact Sheet", undefined, "", "April to June 2026")} foot="TfL ULEZ Key Fact Sheet, April to June 2026.">
+                <Panel title="Compliance by vehicle type, September 2026" sid="ulez-compliance" share={barSpec("ulez-compliance", "London ULEZ compliance by vehicle type, September 2026", "Share of vehicles seen that meet the ULEZ standard", TFL_TYPES.map((t) => ({ label: t[0], v: parseFloat(t[1]), text: t[1] })), "TfL ULEZ Key Fact Sheet", undefined, "", "July to September 2026")} foot="TfL ULEZ Key Fact Sheet, July to September 2026.">
                   {TFL_TYPES.map((t) => <HBar key={t[0]} label={t[0]} value={parseFloat(t[1])} max={100} text={t[1]} />)}
                   <Note>The daily charge for a vehicle that does not meet the standard is £12.50. The penalty charge is £180, reduced to £90 if paid within 14 days.</Note>
                 </Panel>
